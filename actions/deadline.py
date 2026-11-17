@@ -17,7 +17,7 @@ _DEADLINE = re.compile(
     r"|(?P<before_zh>週[一二三四五六日天]前)"
     r"|(?P<by_en>\bby\s+(?:" + _ENGLISH_DAYS + r")\b)"
     r"|(?P<month_day>([0-9]{1,2})\s*月\s*([0-9]{1,2})\s*日)"
-    r"|(?P<slash>(?<![0-9/])([0-9]{1,2})/([0-9]{1,2})(?![0-9/]))"
+    r"|(?P<slash>(?<![0-9A-Za-z./])([0-9]{1,2})/([0-9]{1,2})(?![0-9/]))"
     r"|(?P<tomorrow>明天)"
     r"|(?P<month_end>月底)",
     re.IGNORECASE,

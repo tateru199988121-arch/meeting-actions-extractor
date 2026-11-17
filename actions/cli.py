@@ -41,7 +41,7 @@ def _run_extract(args: argparse.Namespace) -> int:
     try:
         client = build_client(os.environ)
     except ConfigError as exc:
-        _print_error("{}; set LLM_API_KEY and LLM_MODEL, or use ACTIONS_LLM=mock".format(exc))
+        _print_error(str(exc))
         return 4
 
     validation = validate_lines(lines)
@@ -55,7 +55,7 @@ def _run_extract(args: argparse.Namespace) -> int:
         ) as output:
             temporary_path = output.name
             for row in rows:
-                output.write(json.dumps(row, ensure_ascii=False) + "\n")
+                output.write(json.dumps(row, ensure_ascii=False, allow_nan=False) + "\n")
         os.replace(temporary_path, output_path)
     except (OSError, UnicodeError) as exc:
         _print_error("cannot write {}: {}".format(args.out, exc))

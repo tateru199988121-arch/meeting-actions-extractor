@@ -6,6 +6,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 
 from actions.extract import extract_record
+from actions.io_utils import loads_strict
 from actions.validate import validate_record
 
 
@@ -16,13 +17,42 @@ class _Server(ThreadingHTTPServer):
 
 
 class _Handler(BaseHTTPRequestHandler):
+    def __getattr__(self, name: str) -> Any:
+        if name.startswith("do_"):
+            return self._dispatch
+        raise AttributeError(name)
+
+    def send_error(self, code, message=None, explain=None):
+        """即使 request line 或標頭解析失敗，也回傳完整 JSON 回應。"""
+        errors = {
+            400: "BAD_REQUEST", 404: "NOT_FOUND", 405: "METHOD_NOT_ALLOWED",
+            408: "REQUEST_TIMEOUT", 413: "PAYLOAD_TOO_LARGE", 414: "URI_TOO_LONG",
+            431: "HEADERS_TOO_LARGE", 501: "METHOD_NOT_ALLOWED",
+            505: "HTTP_VERSION_NOT_SUPPORTED",
+        }
+        error = errors.get(code, "HTTP_{}".format(code))
+        if code == 501:
+            code = 405
+        body = json.dumps({"error": error}, ensure_ascii=False, allow_nan=False).encode("utf-8")
+        # BaseHTTPRequestHandler 遇到無效 request line 時會保留 HTTP/0.9，
+        # 但此時仍需送出狀態列與 Content-Type 等標頭。
+        if self.request_version == "HTTP/0.9":
+            self.request_version = self.protocol_version
+        self.close_connection = True
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Connection", "close")
+        self.end_headers()
+        self.wfile.write(body)
+
     def log_message(self, format: str, *args: Any) -> None:
         message = format % args
         print("{} - {}".format(self.address_string(), message.replace("\r", " ").replace("\n", " ")),
               file=sys.stderr)
 
     def _send_json(self, status: int, obj: Any) -> None:
-        body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+        body = json.dumps(obj, ensure_ascii=False, allow_nan=False).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
@@ -62,7 +92,7 @@ class _Handler(BaseHTTPRequestHandler):
             return
         try:
             body = self.rfile.read(length)
-            obj = json.loads(body.decode("utf-8"))
+            obj = loads_strict(body.decode("utf-8"))
         except (UnicodeError, ValueError, RecursionError):
             self._send_json(400, {"errors": ["INVALID_JSON"]})
             return

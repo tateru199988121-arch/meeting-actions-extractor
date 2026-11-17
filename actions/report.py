@@ -1,8 +1,9 @@
 """功能 3：解析擷取結果，依負責人統計待辦事項。"""
-import json
 import re
 from datetime import date
 from typing import Any, Dict, Iterable, List, Optional
+
+from actions.io_utils import loads_strict
 
 
 class ReportInputError(ValueError):
@@ -23,7 +24,7 @@ def parse_result_lines(lines: Iterable[Optional[str]]) -> List[Dict[str, Any]]:
         if line is None:
             raise ReportInputError(line_no, "invalid JSON: not UTF-8")
         try:
-            row = json.loads(line)
+            row = loads_strict(line)
         except (ValueError, RecursionError) as exc:
             raise ReportInputError(line_no, "invalid JSON") from exc
         if not isinstance(row, dict):

@@ -1,9 +1,10 @@
 """功能 1：逐筆及逐行驗證會議紀錄。"""
-import json
 import re
 from dataclasses import dataclass, field
 from datetime import date
 from typing import Any, Dict, List, Optional
+
+from actions.io_utils import loads_strict
 
 
 FIELDS = ("id", "date", "title", "attendees", "notes")
@@ -97,7 +98,7 @@ def validate_lines(lines: List[Optional[str]]) -> ValidationResult:
         obj = None
         if line is not None:
             try:
-                obj = json.loads(line)
+                obj = loads_strict(line)
             except (ValueError, RecursionError):
                 pass
 

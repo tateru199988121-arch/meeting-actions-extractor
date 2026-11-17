@@ -195,13 +195,14 @@ ACTIONS_LLM=mock ACTIONS_MOCK_FILE=mock/mock-llm.json .venv/bin/python -m action
 - owner 比對會做 NFKC 正規化（全形轉半形）並壓縮空白。只寫姓氏或暱稱時是否能對上，取決於 LLM 是否回傳全名。
 - `report` 先檢查 `--today` 再讀檔；結果檔結構不符（例如 items 不是陣列、due 格式錯）也當成第 2 類錯誤，結束碼 2 並指出行號。
 - `serve` 綁定 `0.0.0.0`，沒有驗證、TLS 或速率限制。macOS 上若有其他程式只綁 `127.0.0.1` 的同一個 port，本程式仍可能綁定成功，但 `localhost` 的請求會送到那個程式，請換一個 port。
+- `serve` 不支援 `Transfer-Encoding: chunked` 的請求（沒有 `Content-Length` 時視為空 body，回 400 `INVALID_JSON`）。
 - 真實模式每筆最多 3 次呼叫，每次逾時 30 秒，SDK 內建重試關閉。
 
 ## 9. 使用的 AI 工具與用途
 
 | 角色 | 工具 | 做了什麼 |
 |---|---|---|
-| 規劃與審查 | Claude Code（Claude Opus 5.5） | 拆需求、決定架構與介面、**先寫全部測試**（紅燈）、寫任務單、mock 檔、審查 diff、親自重跑測試、診斷 bug、README、package.sh、commit |
+| 規劃與審查 | Claude Code（Claude Opus 5.5） | 拆需求、決定架構與介面、**先寫全部測試**（紅燈）、寫任務單、mock 檔、審查 diff、親自重跑測試、診斷 bug、README、打包腳本、commit；另開一個獨立的唯讀 Claude 對話做驗收 |
 | 實作 | Codex CLI（`codex exec`，workspace-write 沙箱） | 依任務單實作 `actions/` 下的產品程式碼讓測試變綠，不改測試 |
 
 **設計（Pipeline）**：資料處理題，所以採 Pipeline，每段可單獨測試；`serve` 只是同一條 pipeline 的 HTTP 入口，路由裡沒有商業邏輯。
@@ -216,7 +217,7 @@ meetings.jsonl → read_lines → validate_lines ─┬→ validate 的 stdout
 
 LLM 包在 `actions/llm.py` 的單一介面（`complete(meeting_id, system, user)`），所有外部錯誤都轉成 `LLMError`；extract 由建構時注入 client，測試換成 fake。
 
-**紅綠燈紀錄**（git log 可對照）：
+**紅綠燈紀錄**（commit 歷史見 `logs/git-log.txt`）：
 
 | 需求 | 紅燈 commit | 綠燈 commit | 證據 |
 |---|---|---|---|
