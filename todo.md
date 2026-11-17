@@ -1,0 +1,64 @@
+# TODO：AI 工程師實作考試
+
+考試：2026/11/22（日）08:15–15:00，提早 10 分鐘到。工作規則見 CLAUDE.md。
+做完一項立刻改成 `[x]`，並跟著那段改動一起 commit。
+
+## 考前（11/17–11/21）
+
+- [x] 寫好 CLAUDE.md 與 todo.md，建 git repo 並第一次 commit
+- [x] 確認 Codex CLI 可用（`codex --version` → 0.169.0）
+- [ ] 試跑一次 `codex exec -C "$PWD" -s workspace-write -o logs/codex-test.md "回覆 OK"`，確認登入與額度
+- [ ] Claude Code、Codex 用自己帳號登入，確認可用
+- [ ] 確認 `python3 --version`、`node -v`、`npm -v` 都有版本號
+- [ ] 練一次：`python3 -m venv .venv` → `.venv/bin/pip install openai anthropic google-genai python-dotenv pytest`
+- [ ] 骨架備好：`LLMClient` 介面（真實版 + fake 版）、`tests/`、`package.sh`、README 範本
+- [ ] 練一次接力：Claude 寫測試（紅）→ 任務單 → Claude 用 `codex exec` 派工 → Codex 實作（綠）→ Claude 審查 → 勾 todo → commit
+- [ ] 筆電 email 登入，確認能收信、下載附件（資料與 API Key 現場寄送）
+- [ ] 考前兩天不重度演練
+
+## 考試當天早上
+
+- [ ] 帶：身分證或健保卡、筆電、電源線、外套
+- [ ] 確認 Claude Code 與 Codex 額度
+- [ ] 手機熱點可用
+
+## 考場時間表（以 120 分鐘計，實際時間不同就等比例縮放）
+
+開始鐘點：`__:__`
+
+| 分鐘 | 動作 | 過關條件 | 完成 |
+|---|---|---|---|
+| 0–8 | 記開始鐘點；建 `.venv` 並裝依賴；讀信、資料存 `data/raw/`、Key 寫進 `.env`；依 Key 格式判斷廠商，做最小真實呼叫並存檔；讀題兩遍 | 真實呼叫成功，能不看題目講出每條必做項 | [ ] |
+| 8–12 | 題目全文貼給 Claude，核對需求表與架構選擇 | 需求表與題目逐條對上，架構已決定 | [ ] |
+| 12–40 | 逐條需求：Claude 寫測試（紅）→ commit → `codex exec` 派工 → Codex 實作（綠）→ Claude 審查 → 勾 todo → commit | L1：真實輸入跑出正確輸出 | [ ] |
+| 40–60 | 補齊必做與異常處理（同樣先測試），README 初版，跑 `package.sh` | L2：`package.sh` PASS | [ ] |
+| 60–65 | 第一次驗收（開新 Claude 對話，唯讀）；決定加分項順序（分高、省時先做） | 拿到問題清單 | [ ] |
+| 65–95 | 修阻斷問題，依序做加分項，每項先測試、通過就 commit | 每項有測試、README 有一列 | [ ] |
+| 95–105 | 凍結：真實 API 跑主流程、`--help` 全跑、README 定稿、第二次驗收 | L3 | [ ] |
+| 105–112 | 只修會讓評審跑不起來的問題 | `package.sh` PASS | [ ] |
+| 112–120 | 提交，確認成功，截圖 | 看到成功畫面 | [ ] |
+
+## 需求表（開考後由 Claude 填）
+
+| # | 需求（照抄題目） | 測試檔 | 紅燈 | 綠燈 | commit |
+|---|---|---|---|---|---|
+| 1 | | | [ ] | [ ] | [ ] |
+
+## 加分項（必做全綠後才開始）
+
+| # | 加分項 | 分數 | 預估時間 | 測試 | 完成 |
+|---|---|---|---|---|---|
+| 1 | | | | | [ ] |
+
+## 交件前檢查（沒做到不准交）
+
+- [ ] 開始鐘點有記
+- [ ] 開考時真實 API 呼叫有存檔；凍結前真實主流程輸出已貼進 README
+- [ ] 每個子指令跑過 `--help`；README 每個指令原樣執行過
+- [ ] 全部測試一行跑完全綠，輸出存 `logs/`
+- [ ] 沒有 Key、沒有網路也能跑（fake 模式）
+- [ ] README：需求對照表、設計 5 行 + 流程圖、加分項一節、AI 協作紀錄、未完成項老實寫
+- [ ] README 從零建 venv 的指令可用
+- [ ] 交付包只用 `package.sh` 產生；不含 `.venv/`、`.env`、CLAUDE.md、todo.md、`handoff/`
+- [ ] `git status` 乾淨，todo.md 已勾到最新
+- [ ] 最後 8 分鐘沒有改程式
