@@ -1,0 +1,6 @@
+$ CMD diff sample-output/result.jsonl logs/real-result.jsonl
+{"added": [{"meeting_id": "M006", "owner": "洪麗華", "task": "請外部廠商週五前回覆支援時段", "due": "2026-11-06", "priority": "medium"}, {"meeting_id": "M017", "owner": "施宏達", "task": "看看防火牆規則", "due": null, "priority": "low"}, {"meeting_id": "M022", "owner": "Kevin Lin", "task": "send the API spec", "due": "2026-11-13", "priority": "high"}, {"meeting_id": "M022", "owner": "王小明", "task": "review the API spec", "due": "2026-11-17", "priority": "medium"}, {"meeting_id": "M026", "owner": "蔡宗翰", "task": "完成三家門市巡檢紀錄", "due": "2026-11-18", "priority": "medium"}], "removed": [{"meeting_id": "M006", "owner": "洪麗華", "task": "請外部廠商回覆支援時段", "due": "2026-11-06", "priority": "medium"}, {"meeting_id": "M014", "owner": null, "task": "網路佈線", "due": null, "priority": "low"}, {"meeting_id": "M017", "owner": "施宏達", "task": "查看防火牆規則", "due": null, "priority": "low"}, {"meeting_id": "M022", "owner": "Kevin Lin", "task": "Send the API spec", "due": "2026-11-13", "priority": "high"}, {"meeting_id": "M022", "owner": "王小明", "task": "Review the API spec", "due": "2026-11-17", "priority": "medium"}]}
+exit=5
+$ CMD diff sample-output/result.jsonl sample-output/result.jsonl
+{"added": [], "removed": []}
+exit=0

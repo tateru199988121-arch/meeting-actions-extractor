@@ -1,0 +1,5 @@
+$ cmp b3-workers1.jsonl b3-workers8.jsonl
+相同（exit 0）
+$ CMD extract meetings.jsonl --out x.jsonl --workers 9
+error: --workers must be between 1 and 8
+exit=2

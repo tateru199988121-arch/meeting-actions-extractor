@@ -1,0 +1,13 @@
+# ACTIONS_CACHE_DIR 為全新空目錄
+$ CMD extract meetings.jsonl --out r1.jsonl   # 第 1 次
+{"processed": 15, "ok": 14, "failed": 1, "skipped_invalid": 13, "llm_calls": 19}
+$ CMD extract meetings.jsonl --out r2.jsonl   # 第 2 次：14 筆命中快取；M026 失敗結果不快取，仍重試 3 次
+{"processed": 15, "ok": 14, "failed": 1, "skipped_invalid": 13, "llm_calls": 3}
+$ CMD extract meetings.jsonl --out r3.jsonl --no-cache
+{"processed": 15, "ok": 14, "failed": 1, "skipped_invalid": 13, "llm_calls": 19}
+
+# 只有一筆、全部 ok 的輸入：第二次 llm_calls 為 0
+$ CMD extract one.jsonl --out a.jsonl
+{"processed": 1, "ok": 1, "failed": 0, "skipped_invalid": 0, "llm_calls": 1}
+$ CMD extract one.jsonl --out b.jsonl
+{"processed": 1, "ok": 1, "failed": 0, "skipped_invalid": 0, "llm_calls": 0}

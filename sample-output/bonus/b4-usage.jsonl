@@ -1,0 +1,19 @@
+{"meeting_id": "M001", "attempt": 1, "latency_ms": 0, "ok": true, "error": null}
+{"meeting_id": "M002", "attempt": 1, "latency_ms": 0, "ok": true, "error": null}
+{"meeting_id": "M003", "attempt": 1, "latency_ms": 0, "ok": true, "error": null}
+{"meeting_id": "M004", "attempt": 1, "latency_ms": 0, "ok": true, "error": null}
+{"meeting_id": "M005", "attempt": 1, "latency_ms": 0, "ok": true, "error": null}
+{"meeting_id": "M006", "attempt": 1, "latency_ms": 0, "ok": true, "error": null}
+{"meeting_id": "M007", "attempt": 1, "latency_ms": 0, "ok": true, "error": null}
+{"meeting_id": "M013", "attempt": 1, "latency_ms": 0, "ok": true, "error": null}
+{"meeting_id": "M014", "attempt": 1, "latency_ms": 0, "ok": true, "error": null}
+{"meeting_id": "M017", "attempt": 1, "latency_ms": 0, "ok": false, "error": "invalid JSON: Expecting value: line 1 column 1 (char 0)"}
+{"meeting_id": "M018", "attempt": 1, "latency_ms": 0, "ok": true, "error": null}
+{"meeting_id": "M021", "attempt": 1, "latency_ms": 0, "ok": true, "error": null}
+{"meeting_id": "M022", "attempt": 1, "latency_ms": 0, "ok": true, "error": null}
+{"meeting_id": "M025", "attempt": 1, "latency_ms": 0, "ok": true, "error": null}
+{"meeting_id": "M026", "attempt": 1, "latency_ms": 0, "ok": false, "error": "invalid JSON: Expecting value: line 1 column 1 (char 0)"}
+{"meeting_id": "M017", "attempt": 2, "latency_ms": 0, "ok": false, "error": "invalid JSON: Expecting value: line 1 column 12 (char 11)"}
+{"meeting_id": "M026", "attempt": 2, "latency_ms": 0, "ok": false, "error": "item 1: missing owner, task, due or priority"}
+{"meeting_id": "M017", "attempt": 3, "latency_ms": 0, "ok": true, "error": null}
+{"meeting_id": "M026", "attempt": 3, "latency_ms": 0, "ok": false, "error": "empty response"}

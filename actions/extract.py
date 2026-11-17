@@ -252,10 +252,10 @@ def run_extract(records: Iterable[Dict[str, Any]], client: Any, workers: int = 1
                 allow_nan=False,
             ).encode("utf-8")).hexdigest()
             cached = cache.get(key)
-            if cached is not None and cached.get("status") == "ok":
+            if cached is not None:
                 return cached
         row = extract_record(record, client, on_call=record_call)
-        if cache is not None and row["status"] == "ok":
+        if cache is not None:
             cache.put(key, row)
         return row
 

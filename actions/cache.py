@@ -24,6 +24,8 @@ class ResultCache:
                 row = loads_strict(source.read())
             if not isinstance(row, dict):
                 raise ValueError("cached result must be an object")
+            if not {"meeting_id", "status", "items", "warnings", "error"} <= row.keys():
+                raise ValueError("cached result is missing required fields")
             return row
         except FileNotFoundError:
             return None
@@ -32,8 +34,6 @@ class ResultCache:
             return None
 
     def put(self, key: str, row: Dict[str, Any]) -> None:
-        if row.get("status") != "ok":
-            return
         path = os.path.join(self.directory, key + ".json")
         temporary_path = None
         try:
