@@ -54,7 +54,12 @@
 
 | # | 加分項 | 分數 | 預估時間 | 測試 | 完成 |
 |---|---|---|---|---|---|
-| 1 | | | | | [ ] |
+| B2 | 結果快取 `llm_calls`、`--no-cache` | 3 | 10 分 | tests/test_bonus_extract.py | [ ] |
+| B3 | 並行 `--workers N` | 3 | 5 分 | tests/test_bonus_extract.py | [ ] |
+| B4 | 呼叫紀錄 `--log` | 2 | 5 分 | tests/test_bonus_extract.py | [ ] |
+| B5 | `CMD diff` | 3 | 10 分 | tests/test_bonus_web_diff.py | [ ] |
+| B1 | `GET /` 網頁介面 | 4 | 15 分 | tests/test_bonus_web_diff.py | [ ] |
+| B6 | Dockerfile | 2 | 最後，有時間才做 | — | [ ] |
 
 ## 交件前檢查（沒做到不准交）
 

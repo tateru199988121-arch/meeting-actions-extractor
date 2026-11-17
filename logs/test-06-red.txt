@@ -1,0 +1,293 @@
+FFFF.FFF....FFFF........................................................ [ 28%]
+.................................................FFF....F............... [ 56%]
+........................................................................ [ 85%]
+.....................................                                    [100%]
+=================================== FAILURES ===================================
+______________________ test_cache_second_run_no_llm_calls ______________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-30/test_cache_second_run_no_llm_c0')
+
+    def test_cache_second_run_no_llm_calls(tmp_path):
+        env = env_with_cache(tmp_path)
+        p1 = run_cli("extract", MEETINGS, "--out", tmp_path / "a.jsonl", env_extra=env)
+        p2 = run_cli("extract", MEETINGS, "--out", tmp_path / "b.jsonl", env_extra=env)
+>       assert stdout_json(p1)["llm_calls"] == 19
+E       KeyError: 'llm_calls'
+
+tests/test_bonus_extract.py:23: KeyError
+______________________ test_cache_all_ok_second_run_zero _______________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-30/test_cache_all_ok_second_run_z0')
+
+    def test_cache_all_ok_second_run_zero(tmp_path):
+        rec = json.loads(MEETINGS.read_text(encoding="utf-8").splitlines()[0])
+        inp = write_jsonl(tmp_path / "in.jsonl", [rec])
+        env = env_with_cache(tmp_path)
+>       assert stdout_json(run_cli("extract", inp, "--out", tmp_path / "a.jsonl", env_extra=env))["llm_calls"] == 1
+E       KeyError: 'llm_calls'
+
+tests/test_bonus_extract.py:34: KeyError
+_____________________ test_cache_miss_when_content_changes _____________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-30/test_cache_miss_when_content_c0')
+
+    def test_cache_miss_when_content_changes(tmp_path):
+        rec = json.loads(MEETINGS.read_text(encoding="utf-8").splitlines()[0])
+        mock = tmp_path / "m.json"
+        good_resp = json.loads((ROOT / "mock" / "mock-llm.json").read_text(encoding="utf-8"))["M001"][0]
+        mock.write_text(json.dumps({"M001": [good_resp, good_resp]}, ensure_ascii=False), encoding="utf-8")
+        env = {"ACTIONS_LLM": "mock", "ACTIONS_MOCK_FILE": str(mock), "ACTIONS_CACHE_DIR": str(tmp_path / "c")}
+        write_jsonl(tmp_path / "in.jsonl", [rec])
+>       assert stdout_json(run_cli("extract", tmp_path / "in.jsonl", "--out", tmp_path / "a.jsonl", env_extra=env))["llm_calls"] == 1
+E       KeyError: 'llm_calls'
+
+tests/test_bonus_extract.py:46: KeyError
+______________________________ test_no_cache_flag ______________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-30/test_no_cache_flag0')
+
+    def test_no_cache_flag(tmp_path):
+        env = env_with_cache(tmp_path)
+        run_cli("extract", MEETINGS, "--out", tmp_path / "a.jsonl", env_extra=env)
+        p = run_cli("extract", MEETINGS, "--out", tmp_path / "b.jsonl", "--no-cache", env_extra=env)
+>       assert stdout_json(p)["llm_calls"] == 19
+
+tests/test_bonus_extract.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/conftest.py:32: in stdout_json
+    return json.loads(text)
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/decoder.py:337: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0x109cf5a30>, s = '', idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+            obj, end = self.scan_once(s, idx)
+        except StopIteration as err:
+>           raise JSONDecodeError("Expecting value", s, err.value) from None
+E           json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/decoder.py:355: JSONDecodeError
+______________________ test_workers_same_output_as_one[2] ______________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-30/test_workers_same_output_as_on0')
+n = 2
+
+    @pytest.mark.parametrize("n", [2, 4, 8])
+    def test_workers_same_output_as_one(tmp_path, n):
+        env = env_with_cache(tmp_path)
+        run_cli("extract", MEETINGS, "--out", tmp_path / "one.jsonl", "--workers", "1", "--no-cache", env_extra=env)
+        p = run_cli("extract", MEETINGS, "--out", tmp_path / "n.jsonl", "--workers", str(n), "--no-cache", env_extra=env)
+>       assert p.returncode == 3
+E       AssertionError: assert 2 == 3
+E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/Users/tateru/Desktop...r=b'usage: CMD [-h] {validate,extract,report,serve} ...\nCMD: error: unrecognized arguments: --workers 2 --no-cache\n').returncode
+
+tests/test_bonus_extract.py:79: AssertionError
+______________________ test_workers_same_output_as_one[4] ______________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-30/test_workers_same_output_as_on1')
+n = 4
+
+    @pytest.mark.parametrize("n", [2, 4, 8])
+    def test_workers_same_output_as_one(tmp_path, n):
+        env = env_with_cache(tmp_path)
+        run_cli("extract", MEETINGS, "--out", tmp_path / "one.jsonl", "--workers", "1", "--no-cache", env_extra=env)
+        p = run_cli("extract", MEETINGS, "--out", tmp_path / "n.jsonl", "--workers", str(n), "--no-cache", env_extra=env)
+>       assert p.returncode == 3
+E       AssertionError: assert 2 == 3
+E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/Users/tateru/Desktop...r=b'usage: CMD [-h] {validate,extract,report,serve} ...\nCMD: error: unrecognized arguments: --workers 4 --no-cache\n').returncode
+
+tests/test_bonus_extract.py:79: AssertionError
+______________________ test_workers_same_output_as_one[8] ______________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-30/test_workers_same_output_as_on2')
+n = 8
+
+    @pytest.mark.parametrize("n", [2, 4, 8])
+    def test_workers_same_output_as_one(tmp_path, n):
+        env = env_with_cache(tmp_path)
+        run_cli("extract", MEETINGS, "--out", tmp_path / "one.jsonl", "--workers", "1", "--no-cache", env_extra=env)
+        p = run_cli("extract", MEETINGS, "--out", tmp_path / "n.jsonl", "--workers", str(n), "--no-cache", env_extra=env)
+>       assert p.returncode == 3
+E       AssertionError: assert 2 == 3
+E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/Users/tateru/Desktop...r=b'usage: CMD [-h] {validate,extract,report,serve} ...\nCMD: error: unrecognized arguments: --workers 8 --no-cache\n').returncode
+
+tests/test_bonus_extract.py:79: AssertionError
+______________________________ test_usage_log[1] _______________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-30/test_usage_log_1_0')
+workers = '1'
+
+    @pytest.mark.parametrize("workers", ["1", "4"])
+    def test_usage_log(tmp_path, workers):
+        log = tmp_path / "usage.jsonl"
+        p = run_cli("extract", MEETINGS, "--out", tmp_path / "o.jsonl", "--log", log, "--workers", workers,
+                    "--no-cache", env_extra=env_with_cache(tmp_path))
+>       assert p.returncode == 3
+E       AssertionError: assert 2 == 3
+E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/Users/tateru/Desktop...k/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-30/test_usage_log_1_0/usage.jsonl --workers 1 --no-cache\n').returncode
+
+tests/test_bonus_extract.py:102: AssertionError
+______________________________ test_usage_log[4] _______________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-30/test_usage_log_4_0')
+workers = '4'
+
+    @pytest.mark.parametrize("workers", ["1", "4"])
+    def test_usage_log(tmp_path, workers):
+        log = tmp_path / "usage.jsonl"
+        p = run_cli("extract", MEETINGS, "--out", tmp_path / "o.jsonl", "--log", log, "--workers", workers,
+                    "--no-cache", env_extra=env_with_cache(tmp_path))
+>       assert p.returncode == 3
+E       AssertionError: assert 2 == 3
+E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/Users/tateru/Desktop...k/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-30/test_usage_log_4_0/usage.jsonl --workers 4 --no-cache\n').returncode
+
+tests/test_bonus_extract.py:102: AssertionError
+___________________ test_usage_log_cache_hit_writes_nothing ____________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-30/test_usage_log_cache_hit_write0')
+
+    def test_usage_log_cache_hit_writes_nothing(tmp_path):
+        env = env_with_cache(tmp_path)
+        run_cli("extract", MEETINGS, "--out", tmp_path / "a.jsonl", env_extra=env)
+        log = tmp_path / "usage.jsonl"
+        run_cli("extract", MEETINGS, "--out", tmp_path / "b.jsonl", "--log", log, env_extra=env)
+>       assert {r["meeting_id"] for r in read_log(log)} == {"M026"}
+
+tests/test_bonus_extract.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_bonus_extract.py:94: in read_log
+    return [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1256: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1242: in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-30/test_usage_log_cache_hit_write0/usage.jsonl')
+name = '/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-30/test_usage_log_cache_hit_write0/usage.jsonl'
+flags = 16777216, mode = 438
+
+    def _opener(self, name, flags, mode=0o666):
+        # A stub for the opener argument to built-in open()
+>       return self._accessor.open(self, flags, mode)
+E       FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-30/test_usage_log_cache_hit_write0/usage.jsonl'
+
+/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py:1110: FileNotFoundError
+_______________________ test_usage_log_unwritable_exit_1 _______________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-30/test_usage_log_unwritable_exit0')
+
+    def test_usage_log_unwritable_exit_1(tmp_path):
+        p = run_cli("extract", MEETINGS, "--out", tmp_path / "o.jsonl", "--log", tmp_path / "nodir" / "u.jsonl",
+                    env_extra=env_with_cache(tmp_path))
+>       assert p.returncode == 1 and p.stdout == b"" and b"Traceback" not in p.stderr
+E       AssertionError: assert (2 == 1)
+E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/Users/tateru/Desktop...olders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-30/test_usage_log_unwritable_exit0/nodir/u.jsonl\n').returncode
+
+tests/test_bonus_extract.py:126: AssertionError
+____________________________ test_cli_meetings_mock ____________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-30/test_cli_meetings_mock0')
+
+    def test_cli_meetings_mock(tmp_path):
+        out = tmp_path / "result.jsonl"
+        before = MEETINGS.read_bytes()
+        p = run_cli("extract", MEETINGS, "--out", out, env_extra=MOCK_ENV)
+        assert p.returncode == 3
+>       assert stdout_json(p) == {"processed": 15, "ok": 14, "failed": 1, "skipped_invalid": 13, "llm_calls": 19}
+E       AssertionError: assert {'failed': 1,..._invalid': 13} == {'failed': 1,...sed': 15, ...}
+E         
+E         Omitting 4 identical items, use -vv to show
+E         Right contains 1 more item:
+E         {'llm_calls': 19}
+E         Use -v to get more diff
+
+tests/test_extract.py:348: AssertionError
+____________________________ test_cli_all_ok_exit_0 ____________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-30/test_cli_all_ok_exit_00')
+
+    def test_cli_all_ok_exit_0(tmp_path):
+        inp = write_jsonl(tmp_path / "in.jsonl", [M001])
+        mock = tmp_path / "m.json"
+        mock.write_text(json.dumps({"M001": [GOOD_M001]}, ensure_ascii=False), encoding="utf-8")
+        out = tmp_path / "out.jsonl"
+        p = run_cli("extract", inp, "--out", out, env_extra={"ACTIONS_LLM": "mock", "ACTIONS_MOCK_FILE": str(mock)})
+        assert p.returncode == 0
+>       assert stdout_json(p) == {"processed": 1, "ok": 1, "failed": 0, "skipped_invalid": 0, "llm_calls": 1}
+E       AssertionError: assert {'failed': 0,...d_invalid': 0} == {'failed': 0,...ssed': 1, ...}
+E         
+E         Omitting 4 identical items, use -vv to show
+E         Right contains 1 more item:
+E         {'llm_calls': 1}
+E         Use -v to get more diff
+
+tests/test_extract.py:378: AssertionError
+__________________ test_cli_mock_id_missing_and_file_missing ___________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-30/test_cli_mock_id_missing_and_f0')
+
+    def test_cli_mock_id_missing_and_file_missing(tmp_path):
+        inp = write_jsonl(tmp_path / "in.jsonl", [M001])
+        out = tmp_path / "out.jsonl"
+        p = run_cli("extract", inp, "--out", out,
+                    env_extra={"ACTIONS_LLM": "mock", "ACTIONS_MOCK_FILE": str(tmp_path / "none.json")})
+        assert p.returncode == 3 and b"Traceback" not in p.stderr
+>       assert stdout_json(p) == {"processed": 1, "ok": 0, "failed": 1, "skipped_invalid": 0, "llm_calls": 3}
+E       AssertionError: assert {'failed': 1,...d_invalid': 0} == {'failed': 1,...ssed': 1, ...}
+E         
+E         Omitting 4 identical items, use -vv to show
+E         Right contains 1 more item:
+E         {'llm_calls': 3}
+E         Use -v to get more diff
+
+tests/test_extract.py:388: AssertionError
+_____________________________ test_cli_empty_input _____________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-30/test_cli_empty_input0')
+
+    def test_cli_empty_input(tmp_path):
+        inp = tmp_path / "e.jsonl"
+        inp.write_bytes(b"")
+        out = tmp_path / "out.jsonl"
+        p = run_cli("extract", inp, "--out", out, env_extra=MOCK_ENV)
+        assert p.returncode == 0
+>       assert stdout_json(p) == {"processed": 0, "ok": 0, "failed": 0, "skipped_invalid": 0, "llm_calls": 0}
+E       AssertionError: assert {'failed': 0,...d_invalid': 0} == {'failed': 0,...ssed': 0, ...}
+E         
+E         Omitting 4 identical items, use -vv to show
+E         Right contains 1 more item:
+E         {'llm_calls': 0}
+E         Use -v to get more diff
+
+tests/test_extract.py:412: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_bonus_extract.py::test_cache_second_run_no_llm_calls - KeyE...
+FAILED tests/test_bonus_extract.py::test_cache_all_ok_second_run_zero - KeyEr...
+FAILED tests/test_bonus_extract.py::test_cache_miss_when_content_changes - Ke...
+FAILED tests/test_bonus_extract.py::test_no_cache_flag - json.decoder.JSONDec...
+FAILED tests/test_bonus_extract.py::test_workers_same_output_as_one[2] - Asse...
+FAILED tests/test_bonus_extract.py::test_workers_same_output_as_one[4] - Asse...
+FAILED tests/test_bonus_extract.py::test_workers_same_output_as_one[8] - Asse...
+FAILED tests/test_bonus_extract.py::test_usage_log[1] - AssertionError: asser...
+FAILED tests/test_bonus_extract.py::test_usage_log[4] - AssertionError: asser...
+FAILED tests/test_bonus_extract.py::test_usage_log_cache_hit_writes_nothing
+FAILED tests/test_bonus_extract.py::test_usage_log_unwritable_exit_1 - Assert...
+FAILED tests/test_extract.py::test_cli_meetings_mock - AssertionError: assert...
+FAILED tests/test_extract.py::test_cli_all_ok_exit_0 - AssertionError: assert...
+FAILED tests/test_extract.py::test_cli_mock_id_missing_and_file_missing - Ass...
+FAILED tests/test_extract.py::test_cli_empty_input - AssertionError: assert {...
+15 failed, 238 passed, 1 deselected in 27.09s

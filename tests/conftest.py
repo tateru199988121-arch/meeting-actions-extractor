@@ -15,6 +15,9 @@ def run_cli(*args, env_extra=None, cwd=None):
     env = {k: v for k, v in os.environ.items()
            if not k.startswith("LLM_") and not k.startswith("ACTIONS_")}
     env["PYTHONPATH"] = str(ROOT)
+    # 每次呼叫各用一個新的快取目錄，避免測試之間互相命中快取（B2）
+    import tempfile
+    env["ACTIONS_CACHE_DIR"] = tempfile.mkdtemp(prefix="actions-cache-")
     if env_extra:
         env.update(env_extra)
     return subprocess.run(

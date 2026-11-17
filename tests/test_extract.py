@@ -345,7 +345,7 @@ def test_cli_meetings_mock(tmp_path):
     before = MEETINGS.read_bytes()
     p = run_cli("extract", MEETINGS, "--out", out, env_extra=MOCK_ENV)
     assert p.returncode == 3
-    assert stdout_json(p) == {"processed": 15, "ok": 14, "failed": 1, "skipped_invalid": 13}
+    assert stdout_json(p) == {"processed": 15, "ok": 14, "failed": 1, "skipped_invalid": 13, "llm_calls": 19}
     assert MEETINGS.read_bytes() == before
     text = out.read_text(encoding="utf-8")
     assert "\\u" not in text
@@ -375,7 +375,7 @@ def test_cli_all_ok_exit_0(tmp_path):
     out = tmp_path / "out.jsonl"
     p = run_cli("extract", inp, "--out", out, env_extra={"ACTIONS_LLM": "mock", "ACTIONS_MOCK_FILE": str(mock)})
     assert p.returncode == 0
-    assert stdout_json(p) == {"processed": 1, "ok": 1, "failed": 0, "skipped_invalid": 0}
+    assert stdout_json(p) == {"processed": 1, "ok": 1, "failed": 0, "skipped_invalid": 0, "llm_calls": 1}
     assert read_rows(out)[0]["items"] == EXPECTED_M001_ITEMS
 
 
@@ -385,7 +385,7 @@ def test_cli_mock_id_missing_and_file_missing(tmp_path):
     p = run_cli("extract", inp, "--out", out,
                 env_extra={"ACTIONS_LLM": "mock", "ACTIONS_MOCK_FILE": str(tmp_path / "none.json")})
     assert p.returncode == 3 and b"Traceback" not in p.stderr
-    assert stdout_json(p) == {"processed": 1, "ok": 0, "failed": 1, "skipped_invalid": 0}
+    assert stdout_json(p) == {"processed": 1, "ok": 0, "failed": 1, "skipped_invalid": 0, "llm_calls": 3}
     assert read_rows(out)[0]["status"] == "failed"
 
 
@@ -409,7 +409,7 @@ def test_cli_empty_input(tmp_path):
     out = tmp_path / "out.jsonl"
     p = run_cli("extract", inp, "--out", out, env_extra=MOCK_ENV)
     assert p.returncode == 0
-    assert stdout_json(p) == {"processed": 0, "ok": 0, "failed": 0, "skipped_invalid": 0}
+    assert stdout_json(p) == {"processed": 0, "ok": 0, "failed": 0, "skipped_invalid": 0, "llm_calls": 0}
     assert out.exists() and out.read_text(encoding="utf-8") == ""
 
 
