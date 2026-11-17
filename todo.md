@@ -46,7 +46,7 @@
 | # | 需求（照抄題目） | 測試檔 | 紅燈 | 綠燈 | commit |
 |---|---|---|---|---|---|
 | 1 | `CMD validate <input.jsonl>` 檢查格式、錯誤代碼、結束碼 0/2/1 | tests/test_validate.py | [x] | [x] | [x] |
-| 2 | `CMD extract <input.jsonl> --out <result.jsonl>` LLM 抽取、期限換算、優先度、重試 3 次、結束碼 0/3/1/4 | tests/test_deadline.py、tests/test_extract.py | [x] | [ ] | [ ] |
+| 2 | `CMD extract <input.jsonl> --out <result.jsonl>` LLM 抽取、期限換算、優先度、重試 3 次、結束碼 0/3/1/4 | tests/test_deadline.py、tests/test_extract.py | [x] | [x] | [x] |
 | 3 | `CMD report <result.jsonl> --today YYYY-MM-DD` 依負責人統計、排序、結束碼 0/1/2 | tests/test_report.py | [x] | [ ] | [ ] |
 | 4 | `CMD serve --port <N>` /health、/extract（200/400/422/502）、404、Content-Type | tests/test_server.py | [x] | [ ] | [ ] |
 

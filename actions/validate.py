@@ -98,7 +98,7 @@ def validate_lines(lines: List[Optional[str]]) -> ValidationResult:
         if line is not None:
             try:
                 obj = json.loads(line)
-            except ValueError:
+            except (ValueError, RecursionError):
                 pass
 
         errors = validate_record(obj)
