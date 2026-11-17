@@ -71,5 +71,5 @@
 - [x] README：需求對照表、設計 5 行 + 流程圖、加分項一節、AI 協作紀錄、未完成項老實寫
 - [x] README 從零建 venv 的指令可用
 - [x] 交付包只用 `package.sh` 產生；不含 `.venv/`、`.env`、CLAUDE.md、todo.md、`handoff/`
-- [ ] `git status` 乾淨，todo.md 已勾到最新
+- [x] `git status` 乾淨，todo.md 已勾到最新
 - [ ] 最後 8 分鐘沒有改程式
