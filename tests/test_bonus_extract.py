@@ -22,8 +22,9 @@ def test_cache_second_run_no_llm_calls(tmp_path):
     p2 = run_cli("extract", MEETINGS, "--out", tmp_path / "b.jsonl", env_extra=env)
     assert stdout_json(p1)["llm_calls"] == 19
     out2 = stdout_json(p2)
-    # M026 三次都失敗 → 失敗結果不快取，第二次仍會呼叫 3 次；其餘 14 筆命中快取
-    assert out2 == {"processed": 15, "ok": 14, "failed": 1, "skipped_invalid": 13, "llm_calls": 3}
+    # 題目：內容完全相同時第二次不呼叫 LLM → 連 failed 結果也快取（要重試請用 --no-cache）
+    assert out2 == {"processed": 15, "ok": 14, "failed": 1, "skipped_invalid": 13, "llm_calls": 0}
+    assert p2.returncode == 3
     assert (tmp_path / "a.jsonl").read_bytes() == (tmp_path / "b.jsonl").read_bytes()
 
 
@@ -117,7 +118,7 @@ def test_usage_log_cache_hit_writes_nothing(tmp_path):
     run_cli("extract", MEETINGS, "--out", tmp_path / "a.jsonl", env_extra=env)
     log = tmp_path / "usage.jsonl"
     run_cli("extract", MEETINGS, "--out", tmp_path / "b.jsonl", "--log", log, env_extra=env)
-    assert {r["meeting_id"] for r in read_log(log)} == {"M026"}
+    assert log.exists() and read_log(log) == []
 
 
 def test_usage_log_unwritable_exit_1(tmp_path):
