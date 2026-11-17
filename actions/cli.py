@@ -2,8 +2,10 @@
 import argparse
 import json
 import os
+import re
 import sys
 import tempfile
+from datetime import date
 from typing import List, Optional
 
 from dotenv import load_dotenv
@@ -11,6 +13,8 @@ from dotenv import load_dotenv
 from actions.extract import extract_record
 from actions.io_utils import print_json, read_lines
 from actions.llm import ConfigError, build_client
+from actions.report import ReportInputError, build_report, parse_result_lines
+from actions.server import create_server
 from actions.validate import validate_lines
 
 
@@ -73,6 +77,50 @@ def _print_error(message: str) -> None:
     print("error: " + message.replace("\r", " ").replace("\n", " "), file=sys.stderr)
 
 
+def _run_report(args: argparse.Namespace) -> int:
+    try:
+        if re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", args.today) is None:
+            raise ValueError("invalid date format")
+        today = date.fromisoformat(args.today)
+    except ValueError:
+        _print_error("--today must be YYYY-MM-DD: {}".format(args.today))
+        return 2
+    try:
+        lines = read_lines(args.input)
+    except OSError as exc:
+        _print_error("cannot read {}: {}".format(args.input, exc))
+        return 1
+    try:
+        rows = parse_result_lines(lines)
+    except ReportInputError as exc:
+        _print_error("line {}: {}".format(exc.line_no, exc.reason))
+        return 2
+    print_json(build_report(rows, today))
+    return 0
+
+
+def _run_serve(args: argparse.Namespace) -> int:
+    load_dotenv(os.path.join(os.getcwd(), ".env"), override=False)
+    try:
+        client = build_client(os.environ)
+    except ConfigError as exc:
+        _print_error(str(exc))
+        return 4
+    try:
+        server = create_server("0.0.0.0", args.port, client)
+    except OSError as exc:
+        _print_error("cannot bind port {}: {}".format(args.port, exc))
+        return 1
+    try:
+        print("serving on http://0.0.0.0:{}".format(server.server_address[1]), file=sys.stderr)
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+    return 0
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(prog="CMD")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -86,7 +134,18 @@ def main(argv: Optional[List[str]] = None) -> int:
     extract_parser.add_argument("--out", required=True, help="輸出 JSONL 檔案")
     extract_parser.set_defaults(handler=_run_extract)
 
+    report_parser = commands.add_parser("report", help="依負責人統計待辦事項")
+    report_parser.add_argument("input", help="擷取結果 JSONL 檔案")
+    report_parser.add_argument("--today", required=True, help="統計基準日期 YYYY-MM-DD")
+    report_parser.set_defaults(handler=_run_report)
+
+    serve_parser = commands.add_parser("serve", help="啟動 HTTP API")
+    serve_parser.add_argument("--port", required=True, type=int, help="監聽連接埠（0–65535）")
+    serve_parser.set_defaults(handler=_run_serve)
+
     args = parser.parse_args(argv)
+    if args.command == "serve" and not 0 <= args.port <= 65535:
+        parser.error("--port must be between 0 and 65535")
     try:
         return args.handler(args)
     except Exception as exc:

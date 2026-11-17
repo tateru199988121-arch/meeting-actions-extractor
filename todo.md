@@ -30,7 +30,7 @@
 |---|---|---|---|
 | 0–8 | 記開始鐘點；建 `.venv` 並裝依賴；讀信、資料存 `data/raw/`、Key 寫進 `.env`；依 Key 格式判斷廠商，做最小真實呼叫並存檔；讀題兩遍 | 真實呼叫成功，能不看題目講出每條必做項 | [ ] |
 | 8–12 | 題目全文貼給 Claude，核對需求表與架構選擇 | 需求表與題目逐條對上，架構已決定 | [ ] |
-| 12–40 | 逐條需求：Claude 寫測試（紅）→ commit → `codex exec` 派工 → Codex 實作（綠）→ Claude 審查 → 勾 todo → commit | L1：真實輸入跑出正確輸出 | [ ] |
+| 12–40 | 逐條需求：Claude 寫測試（紅）→ commit → `codex exec` 派工 → Codex 實作（綠）→ Claude 審查 → 勾 todo → commit | L1：真實輸入跑出正確輸出 | [x] |
 | 40–60 | 補齊必做與異常處理（同樣先測試），README 初版，跑 `package.sh` | L2：`package.sh` PASS | [ ] |
 | 60–65 | 第一次驗收（開新 Claude 對話，唯讀）；決定加分項順序（分高、省時先做） | 拿到問題清單 | [ ] |
 | 65–95 | 修阻斷問題，依序做加分項，每項先測試、通過就 commit | 每項有測試、README 有一列 | [ ] |
@@ -41,14 +41,14 @@
 ## 需求表（開考後由 Claude 填）
 
 架構：Pipeline（讀檔 → validate → LLM 抽取 → 後處理 → report），serve 只是同一條 pipeline 的 HTTP 入口。
-真實 API：本機沒有 `LLM_API_KEY`，開考真實呼叫未做（待使用者提供 Key）。
+真實 API：`.env` 在 `~/Documents/ai工程師/exam-workspace/.env`（openai 相容端點、anthropic/claude-haiku-5.5）。21:5x 對 M001 真實呼叫成功，輸出 `logs/real-api-01.txt`，3 筆待辦與預期一致。
 
 | # | 需求（照抄題目） | 測試檔 | 紅燈 | 綠燈 | commit |
 |---|---|---|---|---|---|
 | 1 | `CMD validate <input.jsonl>` 檢查格式、錯誤代碼、結束碼 0/2/1 | tests/test_validate.py | [x] | [x] | [x] |
 | 2 | `CMD extract <input.jsonl> --out <result.jsonl>` LLM 抽取、期限換算、優先度、重試 3 次、結束碼 0/3/1/4 | tests/test_deadline.py、tests/test_extract.py | [x] | [x] | [x] |
-| 3 | `CMD report <result.jsonl> --today YYYY-MM-DD` 依負責人統計、排序、結束碼 0/1/2 | tests/test_report.py | [x] | [ ] | [ ] |
-| 4 | `CMD serve --port <N>` /health、/extract（200/400/422/502）、404、Content-Type | tests/test_server.py | [x] | [ ] | [ ] |
+| 3 | `CMD report <result.jsonl> --today YYYY-MM-DD` 依負責人統計、排序、結束碼 0/1/2 | tests/test_report.py | [x] | [x] | [x] |
+| 4 | `CMD serve --port <N>` /health、/extract（200/400/422/502）、404、Content-Type | tests/test_server.py | [x] | [x] | [x] |
 
 ## 加分項（必做全綠後才開始）
 
@@ -59,7 +59,7 @@
 ## 交件前檢查（沒做到不准交）
 
 - [x] 開始鐘點有記
-- [ ] 開考時真實 API 呼叫有存檔；凍結前真實主流程輸出已貼進 README
+- [ ] （開考真實呼叫已存 logs/real-api-01.txt）凍結前真實主流程輸出已貼進 README
 - [ ] 每個子指令跑過 `--help`；README 每個指令原樣執行過
 - [ ] 全部測試一行跑完全綠，輸出存 `logs/`
 - [ ] 沒有 Key、沒有網路也能跑（fake 模式）

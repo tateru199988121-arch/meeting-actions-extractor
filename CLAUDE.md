@@ -31,7 +31,7 @@
    - `-s workspace-write`：只能寫專案資料夾。不准用 `--dangerously-bypass-approvals-and-sandbox`。
    - 可能超過 2 分鐘，用背景執行，等它結束的通知，不要輪詢。
    - 要裝套件、要連網的步驟由 Claude 先做好，Codex 只寫程式、跑測試。
-   - 退回修正時沿用同一個 Codex 對話：`codex exec resume --last -o logs/codex-NN-fix.md - < handoff/codex-task-NN-fix.md`
+   - 退回修正時沿用同一個 Codex 對話：`codex exec resume --last -c sandbox_mode="workspace-write" -o logs/codex-NN-fix.md - < handoff/codex-task-NN-fix.md`（resume 不吃 `-s`，不加 `-c` 會變唯讀；Codex 沙箱也不能綁 port，server 測試由 Claude 跑）
 4. **Claude 審查**：讀 `logs/codex-NN.md`、看 `git diff`、親自跑全部測試（不信 Codex 的回報）、檢查有沒有偷改測試或寫死答案。
    - 綠燈且合理 → 在 todo.md 勾掉 → commit（見下方「標記與 commit」）。
    - 不過 → 寫 `codex-task-NN-fix.md` 退回，指出失敗測試與原因。

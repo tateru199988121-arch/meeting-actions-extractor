@@ -1,8 +1,116 @@
-"""功能 4：HTTP API（介面樁，待實作）。"""
-from http.server import ThreadingHTTPServer
+"""功能 4：使用標準函式庫提供會議待辦擷取 HTTP API。"""
+import json
+import re
+import sys
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
+
+from actions.extract import extract_record
+from actions.validate import validate_record
+
+
+class _Server(ThreadingHTTPServer):
+    request_queue_size = 128
+    daemon_threads = True
+    allow_reuse_address = True
+
+
+class _Handler(BaseHTTPRequestHandler):
+    def log_message(self, format: str, *args: Any) -> None:
+        message = format % args
+        print("{} - {}".format(self.address_string(), message.replace("\r", " ").replace("\n", " ")),
+              file=sys.stderr)
+
+    def _send_json(self, status: int, obj: Any) -> None:
+        body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(body)
+
+    def _discard_body(self, length: int) -> None:
+        """分塊丟棄超大 body，讓正在傳送的 client 可正常收到 413。"""
+        previous_timeout = self.connection.gettimeout()
+        self.connection.settimeout(1)
+        try:
+            while length:
+                chunk = self.rfile.read(min(length, 65536))
+                if not chunk:
+                    break
+                length -= len(chunk)
+        except OSError:
+            pass
+        finally:
+            self.connection.settimeout(previous_timeout)
+
+    def _extract(self) -> None:
+        raw_length = self.headers.get("Content-Length", "0")
+        try:
+            if re.fullmatch(r"[0-9]+", raw_length) is None:
+                raise ValueError("invalid Content-Length")
+            length = int(raw_length)
+        except ValueError:
+            self.close_connection = True
+            self._send_json(400, {"errors": ["INVALID_JSON"]})
+            return
+        if length > 1_048_576:
+            self.close_connection = True
+            self._send_json(413, {"error": "PAYLOAD_TOO_LARGE"})
+            self._discard_body(length)
+            return
+        try:
+            body = self.rfile.read(length)
+            obj = json.loads(body.decode("utf-8"))
+        except (UnicodeError, ValueError, RecursionError):
+            self._send_json(400, {"errors": ["INVALID_JSON"]})
+            return
+        if not isinstance(obj, dict):
+            self._send_json(400, {"errors": ["INVALID_JSON"]})
+            return
+        errors = validate_record(obj)
+        if errors:
+            self._send_json(422, {"errors": errors})
+            return
+        row = extract_record(obj, self.server.client)
+        if row["status"] == "failed":
+            self._send_json(502, {"error": "LLM_FAILED"})
+        else:
+            self._send_json(200, row)
+
+    def _dispatch(self) -> None:
+        try:
+            path = self.path.split("?", 1)[0]
+            method = "GET" if self.command == "HEAD" else self.command
+            if path == "/health":
+                if method == "GET":
+                    self._send_json(200, {"status": "ok"})
+                else:
+                    self._send_json(405, {"error": "METHOD_NOT_ALLOWED"})
+            elif path == "/extract":
+                if method == "POST":
+                    self._extract()
+                else:
+                    self._send_json(405, {"error": "METHOD_NOT_ALLOWED"})
+            else:
+                self._send_json(404, {"error": "NOT_FOUND"})
+        except Exception as exc:
+            self.close_connection = True
+            self.log_error("unexpected error: %s", exc)
+            self._send_json(500, {"error": "INTERNAL_ERROR"})
+
+    do_GET = _dispatch
+    do_POST = _dispatch
+    do_PUT = _dispatch
+    do_DELETE = _dispatch
+    do_PATCH = _dispatch
+    do_HEAD = _dispatch
+    do_OPTIONS = _dispatch
 
 
 def create_server(host: str, port: int, client: Any) -> ThreadingHTTPServer:
     """建立（尚未啟動的）伺服器；client 為 LLM client。"""
-    raise NotImplementedError
+    server = _Server((host, port), _Handler)
+    server.client = client
+    return server
