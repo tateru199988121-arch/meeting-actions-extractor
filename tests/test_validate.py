@@ -99,6 +99,13 @@ def test_blank_lines_skipped_but_counted():
     assert [r["id"] for r in res.valid_records] == ["M001"]
 
 
+@pytest.mark.parametrize("line", ['{"id": NaN, "date": "2026-11-02"}', '{"id": Infinity}', '{"id": -Infinity}',
+                                  '{"id": 1e400, "date": "2026-11-02"}'])
+def test_nan_infinity_is_invalid_json(line):
+    res = validate_lines([line])
+    assert res.summary["invalid"] == [{"line": 1, "id": None, "errors": ["INVALID_JSON"]}]
+
+
 def test_undecodable_line_is_invalid_json():
     res = validate_lines([None])
     assert res.summary["invalid"] == [{"line": 1, "id": None, "errors": ["INVALID_JSON"]}]

@@ -58,6 +58,8 @@ def test_resolve_due(meeting, text, expected):
     ("2026-11-04", "周一鳴負責整理資料"),   # 姓「周」不是「週」
     ("2026-11-02", "第三季差旅超支 12%"),
     ("2026-11-02", ""),
+    ("2026-11-02", "改用 v1/2 版本"),            # 不是日期
+    ("2026-11-02", "規格書 3.1/4 節"),
 ])
 def test_no_deadline_is_none(meeting, text):
     assert resolve_due(text, D(meeting)) == (None, None)

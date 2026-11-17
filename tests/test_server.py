@@ -126,6 +126,35 @@ def test_method_not_allowed(server, method, path):
     assert (status, body) == (405, {"error": "METHOD_NOT_ALLOWED"})
 
 
+@pytest.mark.parametrize("method,path,status", [("FOO", "/extract", 405), ("TRACE", "/health", 405),
+                                                ("CONNECT", "/nope", 404), ("FOO", "/nope", 404)])
+def test_undefined_methods_return_json(server, method, path, status):
+    s_, body = req(server, method, path)
+    assert s_ == status and "error" in body
+
+
+@pytest.mark.parametrize("raw", [b"GARBAGE\r\n\r\n", b"GET /" + b"a" * 70000 + b" HTTP/1.1\r\n\r\n",
+                                 b"GET /health HTTP/9.9\r\n\r\n"])
+def test_malformed_requests_get_json_error(server, raw):
+    s = socket.create_connection(("127.0.0.1", server), timeout=5)
+    s.sendall(raw)
+    data = b""
+    while True:
+        chunk = s.recv(65536)
+        if not chunk:
+            break
+        data += chunk
+    s.close()
+    head, _, body = data.partition(b"\r\n\r\n")
+    assert b"Content-Type: application/json; charset=utf-8" in head
+    assert "error" in json.loads(body.decode("utf-8"))
+    assert req(server, "GET", "/health")[0] == 200
+
+
+def test_nan_body_is_400(server):
+    assert req(server, "POST", "/extract", '{"id": NaN}') == (400, {"errors": ["INVALID_JSON"]})
+
+
 def test_huge_body_413_and_server_survives(server):
     big = json.dumps(good(notes="字" * 800_000), ensure_ascii=False)
     assert req(server, "POST", "/extract", big) == (413, {"error": "PAYLOAD_TOO_LARGE"})

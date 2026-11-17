@@ -99,7 +99,7 @@ def test_cli_bad_json_line_exit_2_reports_line(tmp_path):
     assert b"3" in p.stderr and b"Traceback" not in p.stderr
 
 
-@pytest.mark.parametrize("bad", ["[1,2]", json.dumps({"meeting_id": "M001", "status": "ok", "items": "x"}),
+@pytest.mark.parametrize("bad", ['{"meeting_id": "M001", "status": "ok", "items": [], "x": NaN}', "[1,2]", json.dumps({"meeting_id": "M001", "status": "ok", "items": "x"}),
                                  json.dumps({"meeting_id": "M001", "status": "ok", "items": [{"owner": "甲", "due": "11/06"}]})])
 def test_cli_bad_structure_exit_2(tmp_path, bad):
     f = write_jsonl(tmp_path / "r.jsonl", [bad])
