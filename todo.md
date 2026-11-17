@@ -7,7 +7,7 @@
 
 - [x] 寫好 CLAUDE.md 與 todo.md，建 git repo 並第一次 commit
 - [x] 確認 Codex CLI 可用（`codex --version` → 0.169.0）
-- [ ] 試跑一次 `codex exec -C "$PWD" -s workspace-write -o logs/codex-test.md "回覆 OK"`，確認登入與額度
+- [x] 試跑一次 `codex exec -C "$PWD" -s workspace-write -o logs/codex-test.md "回覆 OK"`，確認登入與額度（11/17 通過：gpt-6.1-sol，回覆 OK）
 - [ ] Claude Code、Codex 用自己帳號登入，確認可用
 - [ ] 確認 `python3 --version`、`node -v`、`npm -v` 都有版本號
 - [ ] 練一次：`python3 -m venv .venv` → `.venv/bin/pip install openai anthropic google-genai python-dotenv pytest`
