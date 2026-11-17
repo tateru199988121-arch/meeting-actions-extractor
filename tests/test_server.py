@@ -226,3 +226,21 @@ def test_cli_serve_bad_port(tmp_path, port):
     from conftest import run_cli
     p = run_cli("serve", "--port", port, cwd=tmp_path, env_extra={"ACTIONS_LLM": "mock"})
     assert p.returncode == 2 and p.stdout == b"" and b"Traceback" not in p.stderr
+
+
+def test_short_body_times_out_with_json(server):
+    s = socket.create_connection(("127.0.0.1", server), timeout=20)
+    s.sendall(b"POST /extract HTTP/1.1\r\nHost: x\r\nContent-Length: 10\r\n\r\n{}")
+    t0 = time.time()
+    data = b""
+    while True:
+        chunk = s.recv(65536)
+        if not chunk:
+            break
+        data += chunk
+    s.close()
+    assert time.time() - t0 < 15
+    head, _, body = data.partition(b"\r\n\r\n")
+    assert b" 408 " in head.split(b"\r\n")[0] and b"application/json; charset=utf-8" in head
+    assert json.loads(body.decode("utf-8")) == {"error": "REQUEST_TIMEOUT"}
+    assert req(server, "GET", "/health")[0] == 200

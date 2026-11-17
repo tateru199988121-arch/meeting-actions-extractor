@@ -429,3 +429,31 @@ def test_real_llm_extract():
     assert row["status"] == "ok"
     owners = {i["owner"] for i in row["items"]}
     assert {"李佳穎", "陳志豪"} <= owners
+
+
+# ---------- 第二次驗收：同一句兩個期限、輸出檔不可覆寫輸入檔 ----------
+
+TWO_DATES = good(date="2026-11-02", attendees=["王小明"], notes="王小明 11/10 前完成初稿，11/20 前定稿。")
+
+
+def test_two_dates_llm_due_kept_when_among_candidates():
+    row, _ = run(TWO_DATES, resp(item("王小明", "完成初稿", "2026-11-10", "medium"),
+                                 item("王小明", "定稿", "2026-11-20", "medium")))
+    assert [i["due"] for i in row["items"]] == ["2026-11-10", "2026-11-20"]
+
+
+def test_two_dates_wrong_llm_due_uses_nearest_to_task():
+    row, _ = run(TWO_DATES, resp(item("王小明", "完成初稿", None, "low"),
+                                 item("王小明", "定稿", "2026-12-01", "medium")))
+    assert [i["due"] for i in row["items"]] == ["2026-11-10", "2026-11-20"]
+
+
+@pytest.mark.parametrize("flag", ["--out", "--log"])
+def test_cli_refuses_to_overwrite_input(tmp_path, flag):
+    inp = write_jsonl(tmp_path / "in.jsonl", [M001])
+    before = inp.read_bytes()
+    args = ["extract", inp, "--out", tmp_path / "o.jsonl"] if flag == "--log" else ["extract", inp]
+    args += [flag, tmp_path / "." / "in.jsonl"]
+    p = run_cli(*args, env_extra=MOCK_ENV)
+    assert p.returncode == 2 and p.stdout == b"" and b"Traceback" not in p.stderr
+    assert inp.read_bytes() == before

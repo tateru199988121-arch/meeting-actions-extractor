@@ -1,0 +1,84 @@
+........................................................................ [ 26%]
+....................................................................FFFF [ 53%]
+.........................................................F.............. [ 80%]
+....................................................                     [100%]
+=================================== FAILURES ===================================
+______________ test_two_dates_llm_due_kept_when_among_candidates _______________
+
+    def test_two_dates_llm_due_kept_when_among_candidates():
+        row, _ = run(TWO_DATES, resp(item("王小明", "完成初稿", "2026-11-10", "medium"),
+                                     item("王小明", "定稿", "2026-11-20", "medium")))
+>       assert [i["due"] for i in row["items"]] == ["2026-11-10", "2026-11-20"]
+E       AssertionError: assert ['2026-11-10', '2026-11-10'] == ['2026-11-10', '2026-11-20']
+E         
+E         At index 1 diff: '2026-11-10' != '2026-11-20'
+E         Use -v to get more diff
+
+tests/test_extract.py:442: AssertionError
+______________ test_two_dates_wrong_llm_due_uses_nearest_to_task _______________
+
+    def test_two_dates_wrong_llm_due_uses_nearest_to_task():
+        row, _ = run(TWO_DATES, resp(item("王小明", "完成初稿", None, "low"),
+                                     item("王小明", "定稿", "2026-12-01", "medium")))
+>       assert [i["due"] for i in row["items"]] == ["2026-11-10", "2026-11-20"]
+E       AssertionError: assert ['2026-11-10', '2026-11-10'] == ['2026-11-10', '2026-11-20']
+E         
+E         At index 1 diff: '2026-11-10' != '2026-11-20'
+E         Use -v to get more diff
+
+tests/test_extract.py:448: AssertionError
+__________________ test_cli_refuses_to_overwrite_input[--out] __________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-49/test_cli_refuses_to_overwrite_0')
+flag = '--out'
+
+    @pytest.mark.parametrize("flag", ["--out", "--log"])
+    def test_cli_refuses_to_overwrite_input(tmp_path, flag):
+        inp = write_jsonl(tmp_path / "in.jsonl", [M001])
+        before = inp.read_bytes()
+        args = ["extract", inp, "--out", tmp_path / "o.jsonl"] if flag == "--log" else ["extract", inp]
+        args += [flag, tmp_path / "." / "in.jsonl"]
+        p = run_cli(*args, env_extra=MOCK_ENV)
+>       assert p.returncode == 2 and p.stdout == b"" and b"Traceback" not in p.stderr
+E       assert (0 == 2)
+E        +  where 0 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/private/var/folders/...'], returncode=0, stdout=b'{"processed": 1, "ok": 1, "failed": 0, "skipped_invalid": 0, "llm_calls": 1}\n', stderr=b'').returncode
+
+tests/test_extract.py:458: AssertionError
+__________________ test_cli_refuses_to_overwrite_input[--log] __________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-49/test_cli_refuses_to_overwrite_1')
+flag = '--log'
+
+    @pytest.mark.parametrize("flag", ["--out", "--log"])
+    def test_cli_refuses_to_overwrite_input(tmp_path, flag):
+        inp = write_jsonl(tmp_path / "in.jsonl", [M001])
+        before = inp.read_bytes()
+        args = ["extract", inp, "--out", tmp_path / "o.jsonl"] if flag == "--log" else ["extract", inp]
+        args += [flag, tmp_path / "." / "in.jsonl"]
+        p = run_cli(*args, env_extra=MOCK_ENV)
+>       assert p.returncode == 2 and p.stdout == b"" and b"Traceback" not in p.stderr
+E       assert (0 == 2)
+E        +  where 0 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/private/var/folders/...'], returncode=0, stdout=b'{"processed": 1, "ok": 1, "failed": 0, "skipped_invalid": 0, "llm_calls": 1}\n', stderr=b'').returncode
+
+tests/test_extract.py:458: AssertionError
+_____________________ test_short_body_times_out_with_json ______________________
+
+server = 62319
+
+    def test_short_body_times_out_with_json(server):
+        s = socket.create_connection(("127.0.0.1", server), timeout=20)
+        s.sendall(b"POST /extract HTTP/1.1\r\nHost: x\r\nContent-Length: 10\r\n\r\n{}")
+        t0 = time.time()
+        data = b""
+        while True:
+>           chunk = s.recv(65536)
+E           socket.timeout: timed out
+
+tests/test_server.py:237: timeout
+=========================== short test summary info ============================
+FAILED tests/test_extract.py::test_two_dates_llm_due_kept_when_among_candidates
+FAILED tests/test_extract.py::test_two_dates_wrong_llm_due_uses_nearest_to_task
+FAILED tests/test_extract.py::test_cli_refuses_to_overwrite_input[--out] - as...
+FAILED tests/test_extract.py::test_cli_refuses_to_overwrite_input[--log] - as...
+FAILED tests/test_server.py::test_short_body_times_out_with_json - socket.tim...
+5 failed, 263 passed, 1 deselected in 50.02s
