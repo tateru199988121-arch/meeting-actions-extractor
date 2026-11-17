@@ -1,0 +1,1346 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF           [100%]
+=================================== FAILURES ===================================
+_______________________ test_valid_record_has_no_errors ________________________
+
+    def test_valid_record_has_no_errors():
+>       assert validate_record(good()) == []
+
+tests/test_validate.py:13: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '李佳穎'], 'date': '2026-11-02', 'id': 'M001', 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+__________________________ test_extra_fields_ignored ___________________________
+
+    def test_extra_fields_ignored():
+>       assert validate_record(good(location="台北")) == []
+
+tests/test_validate.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '李佳穎'], 'date': '2026-11-02', 'id': 'M001', 'location': '台北', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+___________________ test_non_object_is_invalid_json[value0] ____________________
+
+value = [1, 2]
+
+    @pytest.mark.parametrize("value", [[1, 2], "str", 3, None, True])
+    def test_non_object_is_invalid_json(value):
+>       assert validate_record(value) == ["INVALID_JSON"]
+
+tests/test_validate.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = [1, 2]
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+_____________________ test_non_object_is_invalid_json[str] _____________________
+
+value = 'str'
+
+    @pytest.mark.parametrize("value", [[1, 2], "str", 3, None, True])
+    def test_non_object_is_invalid_json(value):
+>       assert validate_record(value) == ["INVALID_JSON"]
+
+tests/test_validate.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = 'str'
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+______________________ test_non_object_is_invalid_json[3] ______________________
+
+value = 3
+
+    @pytest.mark.parametrize("value", [[1, 2], "str", 3, None, True])
+    def test_non_object_is_invalid_json(value):
+>       assert validate_record(value) == ["INVALID_JSON"]
+
+tests/test_validate.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = 3
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+____________________ test_non_object_is_invalid_json[None] _____________________
+
+value = None
+
+    @pytest.mark.parametrize("value", [[1, 2], "str", 3, None, True])
+    def test_non_object_is_invalid_json(value):
+>       assert validate_record(value) == ["INVALID_JSON"]
+
+tests/test_validate.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = None
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+____________________ test_non_object_is_invalid_json[True] _____________________
+
+value = True
+
+    @pytest.mark.parametrize("value", [[1, 2], "str", 3, None, True])
+    def test_non_object_is_invalid_json(value):
+>       assert validate_record(value) == ["INVALID_JSON"]
+
+tests/test_validate.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = True
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+__________________ test_missing_fields_listed_in_field_order ___________________
+
+    def test_missing_fields_listed_in_field_order():
+>       assert validate_record({"title": "x"}) == [
+            "MISSING_FIELD:id", "MISSING_FIELD:date", "MISSING_FIELD:attendees", "MISSING_FIELD:notes"]
+
+tests/test_validate.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'title': 'x'}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+_______________________ test_bad_id_is_type_error[M1000] _______________________
+
+bad_id = 'M1000'
+
+    @pytest.mark.parametrize("bad_id", ["M1000", "m001", "M01", "M0011", "M001\n", 27, None, True, "Ｍ001", "M٠٠١"])
+    def test_bad_id_is_type_error(bad_id):
+>       assert validate_record(good(id=bad_id)) == ["TYPE_ERROR:id"]
+
+tests/test_validate.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '李佳穎'], 'date': '2026-11-02', 'id': 'M1000', 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+_______________________ test_bad_id_is_type_error[m001] ________________________
+
+bad_id = 'm001'
+
+    @pytest.mark.parametrize("bad_id", ["M1000", "m001", "M01", "M0011", "M001\n", 27, None, True, "Ｍ001", "M٠٠١"])
+    def test_bad_id_is_type_error(bad_id):
+>       assert validate_record(good(id=bad_id)) == ["TYPE_ERROR:id"]
+
+tests/test_validate.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '李佳穎'], 'date': '2026-11-02', 'id': 'm001', 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+________________________ test_bad_id_is_type_error[M01] ________________________
+
+bad_id = 'M01'
+
+    @pytest.mark.parametrize("bad_id", ["M1000", "m001", "M01", "M0011", "M001\n", 27, None, True, "Ｍ001", "M٠٠١"])
+    def test_bad_id_is_type_error(bad_id):
+>       assert validate_record(good(id=bad_id)) == ["TYPE_ERROR:id"]
+
+tests/test_validate.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '李佳穎'], 'date': '2026-11-02', 'id': 'M01', 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+_______________________ test_bad_id_is_type_error[M0011] _______________________
+
+bad_id = 'M0011'
+
+    @pytest.mark.parametrize("bad_id", ["M1000", "m001", "M01", "M0011", "M001\n", 27, None, True, "Ｍ001", "M٠٠١"])
+    def test_bad_id_is_type_error(bad_id):
+>       assert validate_record(good(id=bad_id)) == ["TYPE_ERROR:id"]
+
+tests/test_validate.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '李佳穎'], 'date': '2026-11-02', 'id': 'M0011', 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+______________________ test_bad_id_is_type_error[M001\n] _______________________
+
+bad_id = 'M001\n'
+
+    @pytest.mark.parametrize("bad_id", ["M1000", "m001", "M01", "M0011", "M001\n", 27, None, True, "Ｍ001", "M٠٠١"])
+    def test_bad_id_is_type_error(bad_id):
+>       assert validate_record(good(id=bad_id)) == ["TYPE_ERROR:id"]
+
+tests/test_validate.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '李佳穎'], 'date': '2026-11-02', 'id': 'M001\n', 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+________________________ test_bad_id_is_type_error[27] _________________________
+
+bad_id = 27
+
+    @pytest.mark.parametrize("bad_id", ["M1000", "m001", "M01", "M0011", "M001\n", 27, None, True, "Ｍ001", "M٠٠١"])
+    def test_bad_id_is_type_error(bad_id):
+>       assert validate_record(good(id=bad_id)) == ["TYPE_ERROR:id"]
+
+tests/test_validate.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '李佳穎'], 'date': '2026-11-02', 'id': 27, 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+_______________________ test_bad_id_is_type_error[None] ________________________
+
+bad_id = None
+
+    @pytest.mark.parametrize("bad_id", ["M1000", "m001", "M01", "M0011", "M001\n", 27, None, True, "Ｍ001", "M٠٠١"])
+    def test_bad_id_is_type_error(bad_id):
+>       assert validate_record(good(id=bad_id)) == ["TYPE_ERROR:id"]
+
+tests/test_validate.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '李佳穎'], 'date': '2026-11-02', 'id': None, 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+_______________________ test_bad_id_is_type_error[True] ________________________
+
+bad_id = True
+
+    @pytest.mark.parametrize("bad_id", ["M1000", "m001", "M01", "M0011", "M001\n", 27, None, True, "Ｍ001", "M٠٠١"])
+    def test_bad_id_is_type_error(bad_id):
+>       assert validate_record(good(id=bad_id)) == ["TYPE_ERROR:id"]
+
+tests/test_validate.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '李佳穎'], 'date': '2026-11-02', 'id': True, 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+_____________________ test_bad_id_is_type_error[\uff2d001] _____________________
+
+bad_id = 'Ｍ001'
+
+    @pytest.mark.parametrize("bad_id", ["M1000", "m001", "M01", "M0011", "M001\n", 27, None, True, "Ｍ001", "M٠٠١"])
+    def test_bad_id_is_type_error(bad_id):
+>       assert validate_record(good(id=bad_id)) == ["TYPE_ERROR:id"]
+
+tests/test_validate.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '李佳穎'], 'date': '2026-11-02', 'id': 'Ｍ001', 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+________________ test_bad_id_is_type_error[M\u0660\u0660\u0661] ________________
+
+bad_id = 'M٠٠١'
+
+    @pytest.mark.parametrize("bad_id", ["M1000", "m001", "M01", "M0011", "M001\n", 27, None, True, "Ｍ001", "M٠٠١"])
+    def test_bad_id_is_type_error(bad_id):
+>       assert validate_record(good(id=bad_id)) == ["TYPE_ERROR:id"]
+
+tests/test_validate.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '李佳穎'], 'date': '2026-11-02', 'id': 'M٠٠١', 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+_____________________ test_bad_date[2026/11/06-expected0] ______________________
+
+value = '2026/11/06', expected = ['INVALID_DATE']
+
+    @pytest.mark.parametrize("value,expected", [
+        ("2026/11/06", ["INVALID_DATE"]),
+        ("2026-02-30", ["INVALID_DATE"]),
+        ("2026-02-29", ["INVALID_DATE"]),
+        ("2026-1-05", ["INVALID_DATE"]),
+        ("", ["INVALID_DATE"]),
+        (20261106, ["TYPE_ERROR:date"]),
+        (None, ["TYPE_ERROR:date"]),
+    ])
+    def test_bad_date(value, expected):
+>       assert validate_record(good(date=value)) == expected
+
+tests/test_validate.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '李佳穎'], 'date': '2026/11/06', 'id': 'M001', 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+_____________________ test_bad_date[2026-02-30-expected1] ______________________
+
+value = '2026-02-30', expected = ['INVALID_DATE']
+
+    @pytest.mark.parametrize("value,expected", [
+        ("2026/11/06", ["INVALID_DATE"]),
+        ("2026-02-30", ["INVALID_DATE"]),
+        ("2026-02-29", ["INVALID_DATE"]),
+        ("2026-1-05", ["INVALID_DATE"]),
+        ("", ["INVALID_DATE"]),
+        (20261106, ["TYPE_ERROR:date"]),
+        (None, ["TYPE_ERROR:date"]),
+    ])
+    def test_bad_date(value, expected):
+>       assert validate_record(good(date=value)) == expected
+
+tests/test_validate.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '李佳穎'], 'date': '2026-02-30', 'id': 'M001', 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+_____________________ test_bad_date[2026-02-29-expected2] ______________________
+
+value = '2026-02-29', expected = ['INVALID_DATE']
+
+    @pytest.mark.parametrize("value,expected", [
+        ("2026/11/06", ["INVALID_DATE"]),
+        ("2026-02-30", ["INVALID_DATE"]),
+        ("2026-02-29", ["INVALID_DATE"]),
+        ("2026-1-05", ["INVALID_DATE"]),
+        ("", ["INVALID_DATE"]),
+        (20261106, ["TYPE_ERROR:date"]),
+        (None, ["TYPE_ERROR:date"]),
+    ])
+    def test_bad_date(value, expected):
+>       assert validate_record(good(date=value)) == expected
+
+tests/test_validate.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '李佳穎'], 'date': '2026-02-29', 'id': 'M001', 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+______________________ test_bad_date[2026-1-05-expected3] ______________________
+
+value = '2026-1-05', expected = ['INVALID_DATE']
+
+    @pytest.mark.parametrize("value,expected", [
+        ("2026/11/06", ["INVALID_DATE"]),
+        ("2026-02-30", ["INVALID_DATE"]),
+        ("2026-02-29", ["INVALID_DATE"]),
+        ("2026-1-05", ["INVALID_DATE"]),
+        ("", ["INVALID_DATE"]),
+        (20261106, ["TYPE_ERROR:date"]),
+        (None, ["TYPE_ERROR:date"]),
+    ])
+    def test_bad_date(value, expected):
+>       assert validate_record(good(date=value)) == expected
+
+tests/test_validate.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '李佳穎'], 'date': '2026-1-05', 'id': 'M001', 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+__________________________ test_bad_date[-expected4] ___________________________
+
+value = '', expected = ['INVALID_DATE']
+
+    @pytest.mark.parametrize("value,expected", [
+        ("2026/11/06", ["INVALID_DATE"]),
+        ("2026-02-30", ["INVALID_DATE"]),
+        ("2026-02-29", ["INVALID_DATE"]),
+        ("2026-1-05", ["INVALID_DATE"]),
+        ("", ["INVALID_DATE"]),
+        (20261106, ["TYPE_ERROR:date"]),
+        (None, ["TYPE_ERROR:date"]),
+    ])
+    def test_bad_date(value, expected):
+>       assert validate_record(good(date=value)) == expected
+
+tests/test_validate.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '李佳穎'], 'date': '', 'id': 'M001', 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+______________________ test_bad_date[20261106-expected5] _______________________
+
+value = 20261106, expected = ['TYPE_ERROR:date']
+
+    @pytest.mark.parametrize("value,expected", [
+        ("2026/11/06", ["INVALID_DATE"]),
+        ("2026-02-30", ["INVALID_DATE"]),
+        ("2026-02-29", ["INVALID_DATE"]),
+        ("2026-1-05", ["INVALID_DATE"]),
+        ("", ["INVALID_DATE"]),
+        (20261106, ["TYPE_ERROR:date"]),
+        (None, ["TYPE_ERROR:date"]),
+    ])
+    def test_bad_date(value, expected):
+>       assert validate_record(good(date=value)) == expected
+
+tests/test_validate.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '李佳穎'], 'date': 20261106, 'id': 'M001', 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+________________________ test_bad_date[None-expected6] _________________________
+
+value = None, expected = ['TYPE_ERROR:date']
+
+    @pytest.mark.parametrize("value,expected", [
+        ("2026/11/06", ["INVALID_DATE"]),
+        ("2026-02-30", ["INVALID_DATE"]),
+        ("2026-02-29", ["INVALID_DATE"]),
+        ("2026-1-05", ["INVALID_DATE"]),
+        ("", ["INVALID_DATE"]),
+        (20261106, ["TYPE_ERROR:date"]),
+        (None, ["TYPE_ERROR:date"]),
+    ])
+    def test_bad_date(value, expected):
+>       assert validate_record(good(date=value)) == expected
+
+tests/test_validate.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '李佳穎'], 'date': None, 'id': 'M001', 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+_____________________________ test_leap_day_valid ______________________________
+
+    def test_leap_day_valid():
+>       assert validate_record(good(date="2028-02-29")) == []
+
+tests/test_validate.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '李佳穎'], 'date': '2028-02-29', 'id': 'M001', 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+_ test_title_bounds[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-True] _
+
+title = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+ok = True
+
+    @pytest.mark.parametrize("title,ok", [("a" * 80, True), ("a" * 81, False), ("  " + "a" * 80 + "  ", True),
+                                          ("   ", False), (12345, False), (None, False), ({"a": 1}, False)])
+    def test_title_bounds(title, ok):
+>       assert validate_record(good(title=title)) == ([] if ok else ["TYPE_ERROR:title"])
+
+tests/test_validate.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '李佳穎'], 'date': '2026-11-02', 'id': 'M001', 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+_ test_title_bounds[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-False] _
+
+title = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+ok = False
+
+    @pytest.mark.parametrize("title,ok", [("a" * 80, True), ("a" * 81, False), ("  " + "a" * 80 + "  ", True),
+                                          ("   ", False), (12345, False), (None, False), ({"a": 1}, False)])
+    def test_title_bounds(title, ok):
+>       assert validate_record(good(title=title)) == ([] if ok else ["TYPE_ERROR:title"])
+
+tests/test_validate.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '李佳穎'], 'date': '2026-11-02', 'id': 'M001', 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+_ test_title_bounds[  aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  -True] _
+
+title = '  aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  '
+ok = True
+
+    @pytest.mark.parametrize("title,ok", [("a" * 80, True), ("a" * 81, False), ("  " + "a" * 80 + "  ", True),
+                                          ("   ", False), (12345, False), (None, False), ({"a": 1}, False)])
+    def test_title_bounds(title, ok):
+>       assert validate_record(good(title=title)) == ([] if ok else ["TYPE_ERROR:title"])
+
+tests/test_validate.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '李佳穎'], 'date': '2026-11-02', 'id': 'M001', 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+_________________________ test_title_bounds[   -False] _________________________
+
+title = '   ', ok = False
+
+    @pytest.mark.parametrize("title,ok", [("a" * 80, True), ("a" * 81, False), ("  " + "a" * 80 + "  ", True),
+                                          ("   ", False), (12345, False), (None, False), ({"a": 1}, False)])
+    def test_title_bounds(title, ok):
+>       assert validate_record(good(title=title)) == ([] if ok else ["TYPE_ERROR:title"])
+
+tests/test_validate.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '李佳穎'], 'date': '2026-11-02', 'id': 'M001', 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+________________________ test_title_bounds[12345-False] ________________________
+
+title = 12345, ok = False
+
+    @pytest.mark.parametrize("title,ok", [("a" * 80, True), ("a" * 81, False), ("  " + "a" * 80 + "  ", True),
+                                          ("   ", False), (12345, False), (None, False), ({"a": 1}, False)])
+    def test_title_bounds(title, ok):
+>       assert validate_record(good(title=title)) == ([] if ok else ["TYPE_ERROR:title"])
+
+tests/test_validate.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '李佳穎'], 'date': '2026-11-02', 'id': 'M001', 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+________________________ test_title_bounds[None-False] _________________________
+
+title = None, ok = False
+
+    @pytest.mark.parametrize("title,ok", [("a" * 80, True), ("a" * 81, False), ("  " + "a" * 80 + "  ", True),
+                                          ("   ", False), (12345, False), (None, False), ({"a": 1}, False)])
+    def test_title_bounds(title, ok):
+>       assert validate_record(good(title=title)) == ([] if ok else ["TYPE_ERROR:title"])
+
+tests/test_validate.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '李佳穎'], 'date': '2026-11-02', 'id': 'M001', 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+_______________________ test_title_bounds[title6-False] ________________________
+
+title = {'a': 1}, ok = False
+
+    @pytest.mark.parametrize("title,ok", [("a" * 80, True), ("a" * 81, False), ("  " + "a" * 80 + "  ", True),
+                                          ("   ", False), (12345, False), (None, False), ({"a": 1}, False)])
+    def test_title_bounds(title, ok):
+>       assert validate_record(good(title=title)) == ([] if ok else ["TYPE_ERROR:title"])
+
+tests/test_validate.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '李佳穎'], 'date': '2026-11-02', 'id': 'M001', 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+_ test_notes_bounds[\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57-expected0] _
+
+notes = '字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字...字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字'
+expected = []
+
+    @pytest.mark.parametrize("notes,expected", [
+        ("字" * 2000, []),
+        ("字" * 2001, ["TYPE_ERROR:notes"]),
+        ("   ", ["EMPTY_NOTES"]),
+        ("", ["EMPTY_NOTES"]),
+        (None, ["TYPE_ERROR:notes"]),
+        (False, ["TYPE_ERROR:notes"]),
+    ])
+    def test_notes_bounds(notes, expected):
+>       assert validate_record(good(notes=notes)) == expected
+
+tests/test_validate.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '李佳穎'], 'date': '2026-11-02', 'id': 'M001', 'notes': '字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字...字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+_ test_notes_bounds[\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57-expected1] _
+
+notes = '字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字...字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字'
+expected = ['TYPE_ERROR:notes']
+
+    @pytest.mark.parametrize("notes,expected", [
+        ("字" * 2000, []),
+        ("字" * 2001, ["TYPE_ERROR:notes"]),
+        ("   ", ["EMPTY_NOTES"]),
+        ("", ["EMPTY_NOTES"]),
+        (None, ["TYPE_ERROR:notes"]),
+        (False, ["TYPE_ERROR:notes"]),
+    ])
+    def test_notes_bounds(notes, expected):
+>       assert validate_record(good(notes=notes)) == expected
+
+tests/test_validate.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '李佳穎'], 'date': '2026-11-02', 'id': 'M001', 'notes': '字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字...字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+_______________________ test_notes_bounds[   -expected2] _______________________
+
+notes = '   ', expected = ['EMPTY_NOTES']
+
+    @pytest.mark.parametrize("notes,expected", [
+        ("字" * 2000, []),
+        ("字" * 2001, ["TYPE_ERROR:notes"]),
+        ("   ", ["EMPTY_NOTES"]),
+        ("", ["EMPTY_NOTES"]),
+        (None, ["TYPE_ERROR:notes"]),
+        (False, ["TYPE_ERROR:notes"]),
+    ])
+    def test_notes_bounds(notes, expected):
+>       assert validate_record(good(notes=notes)) == expected
+
+tests/test_validate.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '李佳穎'], 'date': '2026-11-02', 'id': 'M001', 'notes': '   ', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+________________________ test_notes_bounds[-expected3] _________________________
+
+notes = '', expected = ['EMPTY_NOTES']
+
+    @pytest.mark.parametrize("notes,expected", [
+        ("字" * 2000, []),
+        ("字" * 2001, ["TYPE_ERROR:notes"]),
+        ("   ", ["EMPTY_NOTES"]),
+        ("", ["EMPTY_NOTES"]),
+        (None, ["TYPE_ERROR:notes"]),
+        (False, ["TYPE_ERROR:notes"]),
+    ])
+    def test_notes_bounds(notes, expected):
+>       assert validate_record(good(notes=notes)) == expected
+
+tests/test_validate.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '李佳穎'], 'date': '2026-11-02', 'id': 'M001', 'notes': '', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+______________________ test_notes_bounds[None-expected4] _______________________
+
+notes = None, expected = ['TYPE_ERROR:notes']
+
+    @pytest.mark.parametrize("notes,expected", [
+        ("字" * 2000, []),
+        ("字" * 2001, ["TYPE_ERROR:notes"]),
+        ("   ", ["EMPTY_NOTES"]),
+        ("", ["EMPTY_NOTES"]),
+        (None, ["TYPE_ERROR:notes"]),
+        (False, ["TYPE_ERROR:notes"]),
+    ])
+    def test_notes_bounds(notes, expected):
+>       assert validate_record(good(notes=notes)) == expected
+
+tests/test_validate.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '李佳穎'], 'date': '2026-11-02', 'id': 'M001', 'notes': None, ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+______________________ test_notes_bounds[False-expected5] ______________________
+
+notes = False, expected = ['TYPE_ERROR:notes']
+
+    @pytest.mark.parametrize("notes,expected", [
+        ("字" * 2000, []),
+        ("字" * 2001, ["TYPE_ERROR:notes"]),
+        ("   ", ["EMPTY_NOTES"]),
+        ("", ["EMPTY_NOTES"]),
+        (None, ["TYPE_ERROR:notes"]),
+        (False, ["TYPE_ERROR:notes"]),
+    ])
+    def test_notes_bounds(notes, expected):
+>       assert validate_record(good(notes=notes)) == expected
+
+tests/test_validate.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '李佳穎'], 'date': '2026-11-02', 'id': 'M001', 'notes': False, ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+_____________________ test_attendees[attendees0-expected0] _____________________
+
+attendees = [], expected = ['EMPTY_ATTENDEES']
+
+    @pytest.mark.parametrize("attendees,expected", [
+        ([], ["EMPTY_ATTENDEES"]),
+        ("王小明, 李佳穎", ["TYPE_ERROR:attendees"]),
+        (["王小明", 3], ["TYPE_ERROR:attendees"]),
+        (["王小明", "  "], ["TYPE_ERROR:attendees"]),
+        (["王小明", ""], ["TYPE_ERROR:attendees"]),
+        (None, ["TYPE_ERROR:attendees"]),
+        (["周子涵", "吳建宏", "周子涵"], ["DUPLICATE_ATTENDEE"]),
+        (["周子涵", " 周子涵 "], ["DUPLICATE_ATTENDEE"]),
+    ])
+    def test_attendees(attendees, expected):
+>       assert validate_record(good(attendees=attendees)) == expected
+
+tests/test_validate.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': [], 'date': '2026-11-02', 'id': 'M001', 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+_______ test_attendees[\u738b\u5c0f\u660e, \u674e\u4f73\u7a4e-expected1] _______
+
+attendees = '王小明, 李佳穎', expected = ['TYPE_ERROR:attendees']
+
+    @pytest.mark.parametrize("attendees,expected", [
+        ([], ["EMPTY_ATTENDEES"]),
+        ("王小明, 李佳穎", ["TYPE_ERROR:attendees"]),
+        (["王小明", 3], ["TYPE_ERROR:attendees"]),
+        (["王小明", "  "], ["TYPE_ERROR:attendees"]),
+        (["王小明", ""], ["TYPE_ERROR:attendees"]),
+        (None, ["TYPE_ERROR:attendees"]),
+        (["周子涵", "吳建宏", "周子涵"], ["DUPLICATE_ATTENDEE"]),
+        (["周子涵", " 周子涵 "], ["DUPLICATE_ATTENDEE"]),
+    ])
+    def test_attendees(attendees, expected):
+>       assert validate_record(good(attendees=attendees)) == expected
+
+tests/test_validate.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': '王小明, 李佳穎', 'date': '2026-11-02', 'id': 'M001', 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+_____________________ test_attendees[attendees2-expected2] _____________________
+
+attendees = ['王小明', 3], expected = ['TYPE_ERROR:attendees']
+
+    @pytest.mark.parametrize("attendees,expected", [
+        ([], ["EMPTY_ATTENDEES"]),
+        ("王小明, 李佳穎", ["TYPE_ERROR:attendees"]),
+        (["王小明", 3], ["TYPE_ERROR:attendees"]),
+        (["王小明", "  "], ["TYPE_ERROR:attendees"]),
+        (["王小明", ""], ["TYPE_ERROR:attendees"]),
+        (None, ["TYPE_ERROR:attendees"]),
+        (["周子涵", "吳建宏", "周子涵"], ["DUPLICATE_ATTENDEE"]),
+        (["周子涵", " 周子涵 "], ["DUPLICATE_ATTENDEE"]),
+    ])
+    def test_attendees(attendees, expected):
+>       assert validate_record(good(attendees=attendees)) == expected
+
+tests/test_validate.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', 3], 'date': '2026-11-02', 'id': 'M001', 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+_____________________ test_attendees[attendees3-expected3] _____________________
+
+attendees = ['王小明', '  '], expected = ['TYPE_ERROR:attendees']
+
+    @pytest.mark.parametrize("attendees,expected", [
+        ([], ["EMPTY_ATTENDEES"]),
+        ("王小明, 李佳穎", ["TYPE_ERROR:attendees"]),
+        (["王小明", 3], ["TYPE_ERROR:attendees"]),
+        (["王小明", "  "], ["TYPE_ERROR:attendees"]),
+        (["王小明", ""], ["TYPE_ERROR:attendees"]),
+        (None, ["TYPE_ERROR:attendees"]),
+        (["周子涵", "吳建宏", "周子涵"], ["DUPLICATE_ATTENDEE"]),
+        (["周子涵", " 周子涵 "], ["DUPLICATE_ATTENDEE"]),
+    ])
+    def test_attendees(attendees, expected):
+>       assert validate_record(good(attendees=attendees)) == expected
+
+tests/test_validate.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', '  '], 'date': '2026-11-02', 'id': 'M001', 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+_____________________ test_attendees[attendees4-expected4] _____________________
+
+attendees = ['王小明', ''], expected = ['TYPE_ERROR:attendees']
+
+    @pytest.mark.parametrize("attendees,expected", [
+        ([], ["EMPTY_ATTENDEES"]),
+        ("王小明, 李佳穎", ["TYPE_ERROR:attendees"]),
+        (["王小明", 3], ["TYPE_ERROR:attendees"]),
+        (["王小明", "  "], ["TYPE_ERROR:attendees"]),
+        (["王小明", ""], ["TYPE_ERROR:attendees"]),
+        (None, ["TYPE_ERROR:attendees"]),
+        (["周子涵", "吳建宏", "周子涵"], ["DUPLICATE_ATTENDEE"]),
+        (["周子涵", " 周子涵 "], ["DUPLICATE_ATTENDEE"]),
+    ])
+    def test_attendees(attendees, expected):
+>       assert validate_record(good(attendees=attendees)) == expected
+
+tests/test_validate.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['王小明', ''], 'date': '2026-11-02', 'id': 'M001', 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+________________________ test_attendees[None-expected5] ________________________
+
+attendees = None, expected = ['TYPE_ERROR:attendees']
+
+    @pytest.mark.parametrize("attendees,expected", [
+        ([], ["EMPTY_ATTENDEES"]),
+        ("王小明, 李佳穎", ["TYPE_ERROR:attendees"]),
+        (["王小明", 3], ["TYPE_ERROR:attendees"]),
+        (["王小明", "  "], ["TYPE_ERROR:attendees"]),
+        (["王小明", ""], ["TYPE_ERROR:attendees"]),
+        (None, ["TYPE_ERROR:attendees"]),
+        (["周子涵", "吳建宏", "周子涵"], ["DUPLICATE_ATTENDEE"]),
+        (["周子涵", " 周子涵 "], ["DUPLICATE_ATTENDEE"]),
+    ])
+    def test_attendees(attendees, expected):
+>       assert validate_record(good(attendees=attendees)) == expected
+
+tests/test_validate.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': None, 'date': '2026-11-02', 'id': 'M001', 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+_____________________ test_attendees[attendees6-expected6] _____________________
+
+attendees = ['周子涵', '吳建宏', '周子涵'], expected = ['DUPLICATE_ATTENDEE']
+
+    @pytest.mark.parametrize("attendees,expected", [
+        ([], ["EMPTY_ATTENDEES"]),
+        ("王小明, 李佳穎", ["TYPE_ERROR:attendees"]),
+        (["王小明", 3], ["TYPE_ERROR:attendees"]),
+        (["王小明", "  "], ["TYPE_ERROR:attendees"]),
+        (["王小明", ""], ["TYPE_ERROR:attendees"]),
+        (None, ["TYPE_ERROR:attendees"]),
+        (["周子涵", "吳建宏", "周子涵"], ["DUPLICATE_ATTENDEE"]),
+        (["周子涵", " 周子涵 "], ["DUPLICATE_ATTENDEE"]),
+    ])
+    def test_attendees(attendees, expected):
+>       assert validate_record(good(attendees=attendees)) == expected
+
+tests/test_validate.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['周子涵', '吳建宏', '周子涵'], 'date': '2026-11-02', 'id': 'M001', 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+_____________________ test_attendees[attendees7-expected7] _____________________
+
+attendees = ['周子涵', ' 周子涵 '], expected = ['DUPLICATE_ATTENDEE']
+
+    @pytest.mark.parametrize("attendees,expected", [
+        ([], ["EMPTY_ATTENDEES"]),
+        ("王小明, 李佳穎", ["TYPE_ERROR:attendees"]),
+        (["王小明", 3], ["TYPE_ERROR:attendees"]),
+        (["王小明", "  "], ["TYPE_ERROR:attendees"]),
+        (["王小明", ""], ["TYPE_ERROR:attendees"]),
+        (None, ["TYPE_ERROR:attendees"]),
+        (["周子涵", "吳建宏", "周子涵"], ["DUPLICATE_ATTENDEE"]),
+        (["周子涵", " 周子涵 "], ["DUPLICATE_ATTENDEE"]),
+    ])
+    def test_attendees(attendees, expected):
+>       assert validate_record(good(attendees=attendees)) == expected
+
+tests/test_validate.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': ['周子涵', ' 周子涵 '], 'date': '2026-11-02', 'id': 'M001', 'notes': '李佳穎負責在 11/06 前交付切版。', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+_____________________ test_multiple_errors_in_table_order ______________________
+
+    def test_multiple_errors_in_table_order():
+        rec = {"id": 5, "date": "2026-13-01", "title": "x", "attendees": [], "notes": " "}
+>       assert validate_record(rec) == ["TYPE_ERROR:id", "INVALID_DATE", "EMPTY_NOTES", "EMPTY_ATTENDEES"]
+
+tests/test_validate.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = {'attendees': [], 'date': '2026-13-01', 'id': 5, 'notes': ' ', ...}
+
+    def validate_record(obj: Any) -> List[str]:
+        """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:14: NotImplementedError
+_____________________ test_blank_lines_skipped_but_counted _____________________
+
+    def test_blank_lines_skipped_but_counted():
+>       res = validate_lines(lines_of(good(), "", "   ", "{bad"))
+
+tests/test_validate.py:96: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+lines = ['{"id": "M001", "date": "2026-11-02", "title": "週會", "attendees": ["王小明", "李佳穎"], "notes": "李佳穎負責在 11/06 前交付切版。"}', '', '   ', '{bad']
+
+    def validate_lines(lines: List[Optional[str]]) -> ValidationResult:
+        """lines[i] 是第 i+1 行文字；None 表示該行無法以 UTF-8 解碼。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:19: NotImplementedError
+____________________ test_undecodable_line_is_invalid_json _____________________
+
+    def test_undecodable_line_is_invalid_json():
+>       res = validate_lines([None])
+
+tests/test_validate.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+lines = [None]
+
+    def validate_lines(lines: List[Optional[str]]) -> ValidationResult:
+        """lines[i] 是第 i+1 行文字；None 表示該行無法以 UTF-8 解碼。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:19: NotImplementedError
+_____________________ test_duplicate_id_keeps_first_valid ______________________
+
+    def test_duplicate_id_keeps_first_valid():
+>       res = validate_lines(lines_of(good(), good(), good()))
+
+tests/test_validate.py:108: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+lines = ['{"id": "M001", "date": "2026-11-02", "title": "週會", "attendees": ["王小明", "李佳穎"], "notes": "李佳穎負責在 11/06 前交付切版。"}', '...}', '{"id": "M001", "date": "2026-11-02", "title": "週會", "attendees": ["王小明", "李佳穎"], "notes": "李佳穎負責在 11/06 前交付切版。"}']
+
+    def validate_lines(lines: List[Optional[str]]) -> ValidationResult:
+        """lines[i] 是第 i+1 行文字；None 表示該行無法以 UTF-8 解碼。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:19: NotImplementedError
+__________________ test_duplicate_of_invalid_record_is_valid ___________________
+
+    def test_duplicate_of_invalid_record_is_valid():
+>       res = validate_lines(lines_of(good(notes=" "), good()))
+
+tests/test_validate.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+lines = ['{"id": "M001", "date": "2026-11-02", "title": "週會", "attendees": ["王小明", "李佳穎"], "notes": " "}', '{"id": "M001", "date": "2026-11-02", "title": "週會", "attendees": ["王小明", "李佳穎"], "notes": "李佳穎負責在 11/06 前交付切版。"}']
+
+    def validate_lines(lines: List[Optional[str]]) -> ValidationResult:
+        """lines[i] 是第 i+1 行文字；None 表示該行無法以 UTF-8 解碼。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:19: NotImplementedError
+______________ test_id_null_when_missing_and_raw_when_wrong_type _______________
+
+    def test_id_null_when_missing_and_raw_when_wrong_type():
+>       res = validate_lines(lines_of({"date": "2026-11-02"}, good(id=27)))
+
+tests/test_validate.py:124: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+lines = ['{"date": "2026-11-02"}', '{"id": 27, "date": "2026-11-02", "title": "週會", "attendees": ["王小明", "李佳穎"], "notes": "李佳穎負責在 11/06 前交付切版。"}']
+
+    def validate_lines(lines: List[Optional[str]]) -> ValidationResult:
+        """lines[i] 是第 i+1 行文字；None 表示該行無法以 UTF-8 解碼。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/validate.py:19: NotImplementedError
+___________________________ test_cli_meetings_jsonl ____________________________
+
+    def test_cli_meetings_jsonl():
+        before = MEETINGS.read_bytes()
+        p = run_cli("validate", MEETINGS)
+>       assert p.returncode == 2
+E       assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'validate', '/Users/tateru/Deskto...sktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+
+tests/test_validate.py:151: AssertionError
+__________________________ test_cli_all_valid_exit_0 ___________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-1/test_cli_all_valid_exit_00')
+
+    def test_cli_all_valid_exit_0(tmp_path):
+        f = write_jsonl(tmp_path / "a.jsonl", [good(), good(id="M002")])
+        p = run_cli("validate", f)
+>       assert p.returncode == 0
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'validate', '/private/var/folders...sktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+
+tests/test_validate.py:159: AssertionError
+_________________________ test_cli_missing_file_exit_1 _________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-1/test_cli_missing_file_exit_10')
+
+    def test_cli_missing_file_exit_1(tmp_path):
+        p = run_cli("validate", tmp_path / "nope.jsonl")
+        assert p.returncode == 1
+        assert p.stdout == b""
+        assert p.stderr.strip() != b""
+>       assert b"Traceback" not in p.stderr
+E       assert b'Traceback' not in b'Traceback (most recent call last):\n  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework...esktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n'
+E        +  where b'Traceback (most recent call last):\n  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework...esktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n' = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'validate', '/private/var/folders...sktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n').stderr
+
+tests/test_validate.py:168: AssertionError
+__________________________ test_cli_directory_exit_1 ___________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-1/test_cli_directory_exit_10')
+
+    def test_cli_directory_exit_1(tmp_path):
+        p = run_cli("validate", tmp_path)
+>       assert p.returncode == 1 and p.stdout == b"" and b"Traceback" not in p.stderr
+E       assert (1 == 1 and b'' == b''
+E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'validate', '/private/var/folders...sktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E         )
+E         Use -v to get more diff and b'Traceback' not in b'Traceback (most recent call last):\n  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework...esktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n'
+E        +  and   b'Traceback (most recent call last):\n  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework...esktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n' = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'validate', '/private/var/folders...sktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n').stderr
+
+tests/test_validate.py:173: AssertionError
+________________________ test_cli_empty_or_blank_file[] ________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-1/test_cli_empty_or_blank_file__0')
+content = b''
+
+    @pytest.mark.parametrize("content", [b"", b"\n\n  \n"])
+    def test_cli_empty_or_blank_file(tmp_path, content):
+        f = tmp_path / "e.jsonl"
+        f.write_bytes(content)
+        p = run_cli("validate", f)
+>       assert p.returncode == 0
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'validate', '/private/var/folders...sktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+
+tests/test_validate.py:181: AssertionError
+____________________ test_cli_empty_or_blank_file[\n\n  \n] ____________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-1/test_cli_empty_or_blank_file__1')
+content = b'\n\n  \n'
+
+    @pytest.mark.parametrize("content", [b"", b"\n\n  \n"])
+    def test_cli_empty_or_blank_file(tmp_path, content):
+        f = tmp_path / "e.jsonl"
+        f.write_bytes(content)
+        p = run_cli("validate", f)
+>       assert p.returncode == 0
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'validate', '/private/var/folders...sktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+
+tests/test_validate.py:181: AssertionError
+__________________ test_cli_non_utf8_and_no_trailing_newline ___________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-1/test_cli_non_utf8_and_no_trail0')
+
+    def test_cli_non_utf8_and_no_trailing_newline(tmp_path):
+        f = tmp_path / "b.jsonl"
+        f.write_bytes(json.dumps(good(), ensure_ascii=False).encode() + b"\n" + "{\"id\": \"M002\"}".encode("big5") + b"\xff\xfe\n"
+                      + json.dumps(good(id="M003"), ensure_ascii=False).encode())
+        p = run_cli("validate", f)
+>       assert p.returncode == 2
+E       assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'validate', '/private/var/folders...sktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+
+tests/test_validate.py:190: AssertionError
+_________________________ test_cli_utf8_bom_first_line _________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-1/test_cli_utf8_bom_first_line0')
+
+    def test_cli_utf8_bom_first_line(tmp_path):
+        f = tmp_path / "bom.jsonl"
+        f.write_bytes(b"\xef\xbb\xbf" + json.dumps(good(), ensure_ascii=False).encode() + b"\n")
+        p = run_cli("validate", f)
+>       assert p.returncode == 0 and stdout_json(p)["valid"] == 1
+E       assert (1 == 0)
+E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'validate', '/private/var/folders...sktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+
+tests/test_validate.py:200: AssertionError
+______________________________ test_cli_huge_line ______________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-1/test_cli_huge_line0')
+
+    def test_cli_huge_line(tmp_path):
+        f = write_jsonl(tmp_path / "h.jsonl", [good(notes="字" * 600_000)])
+        p = run_cli("validate", f)
+>       assert p.returncode == 2
+E       assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'validate', '/private/var/folders...sktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+
+tests/test_validate.py:206: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_validate.py::test_valid_record_has_no_errors - NotImplement...
+FAILED tests/test_validate.py::test_extra_fields_ignored - NotImplementedError
+FAILED tests/test_validate.py::test_non_object_is_invalid_json[value0] - NotI...
+FAILED tests/test_validate.py::test_non_object_is_invalid_json[str] - NotImpl...
+FAILED tests/test_validate.py::test_non_object_is_invalid_json[3] - NotImplem...
+FAILED tests/test_validate.py::test_non_object_is_invalid_json[None] - NotImp...
+FAILED tests/test_validate.py::test_non_object_is_invalid_json[True] - NotImp...
+FAILED tests/test_validate.py::test_missing_fields_listed_in_field_order - No...
+FAILED tests/test_validate.py::test_bad_id_is_type_error[M1000] - NotImplemen...
+FAILED tests/test_validate.py::test_bad_id_is_type_error[m001] - NotImplement...
+FAILED tests/test_validate.py::test_bad_id_is_type_error[M01] - NotImplemente...
+FAILED tests/test_validate.py::test_bad_id_is_type_error[M0011] - NotImplemen...
+FAILED tests/test_validate.py::test_bad_id_is_type_error[M001\n] - NotImpleme...
+FAILED tests/test_validate.py::test_bad_id_is_type_error[27] - NotImplemented...
+FAILED tests/test_validate.py::test_bad_id_is_type_error[None] - NotImplement...
+FAILED tests/test_validate.py::test_bad_id_is_type_error[True] - NotImplement...
+FAILED tests/test_validate.py::test_bad_id_is_type_error[\uff2d001] - NotImpl...
+FAILED tests/test_validate.py::test_bad_id_is_type_error[M\u0660\u0660\u0661]
+FAILED tests/test_validate.py::test_bad_date[2026/11/06-expected0] - NotImple...
+FAILED tests/test_validate.py::test_bad_date[2026-02-30-expected1] - NotImple...
+FAILED tests/test_validate.py::test_bad_date[2026-02-29-expected2] - NotImple...
+FAILED tests/test_validate.py::test_bad_date[2026-1-05-expected3] - NotImplem...
+FAILED tests/test_validate.py::test_bad_date[-expected4] - NotImplementedError
+FAILED tests/test_validate.py::test_bad_date[20261106-expected5] - NotImpleme...
+FAILED tests/test_validate.py::test_bad_date[None-expected6] - NotImplemented...
+FAILED tests/test_validate.py::test_leap_day_valid - NotImplementedError
+FAILED tests/test_validate.py::test_title_bounds[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-True]
+FAILED tests/test_validate.py::test_title_bounds[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-False]
+FAILED tests/test_validate.py::test_title_bounds[  aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  -True]
+FAILED tests/test_validate.py::test_title_bounds[   -False] - NotImplementedE...
+FAILED tests/test_validate.py::test_title_bounds[12345-False] - NotImplemente...
+FAILED tests/test_validate.py::test_title_bounds[None-False] - NotImplemented...
+FAILED tests/test_validate.py::test_title_bounds[title6-False] - NotImplement...
+FAILED tests/test_validate.py::test_notes_bounds[\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57-expected0]
+FAILED tests/test_validate.py::test_notes_bounds[\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57\u5b57-expected1]
+FAILED tests/test_validate.py::test_notes_bounds[   -expected2] - NotImplemen...
+FAILED tests/test_validate.py::test_notes_bounds[-expected3] - NotImplemented...
+FAILED tests/test_validate.py::test_notes_bounds[None-expected4] - NotImpleme...
+FAILED tests/test_validate.py::test_notes_bounds[False-expected5] - NotImplem...
+FAILED tests/test_validate.py::test_attendees[attendees0-expected0] - NotImpl...
+FAILED tests/test_validate.py::test_attendees[\u738b\u5c0f\u660e, \u674e\u4f73\u7a4e-expected1]
+FAILED tests/test_validate.py::test_attendees[attendees2-expected2] - NotImpl...
+FAILED tests/test_validate.py::test_attendees[attendees3-expected3] - NotImpl...
+FAILED tests/test_validate.py::test_attendees[attendees4-expected4] - NotImpl...
+FAILED tests/test_validate.py::test_attendees[None-expected5] - NotImplemente...
+FAILED tests/test_validate.py::test_attendees[attendees6-expected6] - NotImpl...
+FAILED tests/test_validate.py::test_attendees[attendees7-expected7] - NotImpl...
+FAILED tests/test_validate.py::test_multiple_errors_in_table_order - NotImple...
+FAILED tests/test_validate.py::test_blank_lines_skipped_but_counted - NotImpl...
+FAILED tests/test_validate.py::test_undecodable_line_is_invalid_json - NotImp...
+FAILED tests/test_validate.py::test_duplicate_id_keeps_first_valid - NotImple...
+FAILED tests/test_validate.py::test_duplicate_of_invalid_record_is_valid - No...
+FAILED tests/test_validate.py::test_id_null_when_missing_and_raw_when_wrong_type
+FAILED tests/test_validate.py::test_cli_meetings_jsonl - assert 1 == 2
+FAILED tests/test_validate.py::test_cli_all_valid_exit_0 - assert 1 == 0
+FAILED tests/test_validate.py::test_cli_missing_file_exit_1 - assert b'Traceb...
+FAILED tests/test_validate.py::test_cli_directory_exit_1 - assert (1 == 1 and...
+FAILED tests/test_validate.py::test_cli_empty_or_blank_file[] - assert 1 == 0
+FAILED tests/test_validate.py::test_cli_empty_or_blank_file[\n\n  \n] - asser...
+FAILED tests/test_validate.py::test_cli_non_utf8_and_no_trailing_newline - as...
+FAILED tests/test_validate.py::test_cli_utf8_bom_first_line - assert (1 == 0)
+FAILED tests/test_validate.py::test_cli_huge_line - assert 1 == 2
+62 failed in 0.57s

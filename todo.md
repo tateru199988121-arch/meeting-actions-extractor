@@ -24,7 +24,7 @@
 
 ## 考場時間表（以 120 分鐘計，實際時間不同就等比例縮放）
 
-開始鐘點：`__:__`
+開始鐘點：`21:12`（2026-11-17 模擬考，以 120 分鐘計）
 
 | 分鐘 | 動作 | 過關條件 | 完成 |
 |---|---|---|---|
@@ -40,9 +40,15 @@
 
 ## 需求表（開考後由 Claude 填）
 
+架構：Pipeline（讀檔 → validate → LLM 抽取 → 後處理 → report），serve 只是同一條 pipeline 的 HTTP 入口。
+真實 API：本機沒有 `LLM_API_KEY`，開考真實呼叫未做（待使用者提供 Key）。
+
 | # | 需求（照抄題目） | 測試檔 | 紅燈 | 綠燈 | commit |
 |---|---|---|---|---|---|
-| 1 | | | [ ] | [ ] | [ ] |
+| 1 | `CMD validate <input.jsonl>` 檢查格式、錯誤代碼、結束碼 0/2/1 | tests/test_validate.py | [x] | [ ] | [ ] |
+| 2 | `CMD extract <input.jsonl> --out <result.jsonl>` LLM 抽取、期限換算、優先度、重試 3 次、結束碼 0/3/1/4 | tests/test_deadline.py、tests/test_extract.py | [ ] | [ ] | [ ] |
+| 3 | `CMD report <result.jsonl> --today YYYY-MM-DD` 依負責人統計、排序、結束碼 0/1/2 | tests/test_report.py | [ ] | [ ] | [ ] |
+| 4 | `CMD serve --port <N>` /health、/extract（200/400/422/502）、404、Content-Type | tests/test_server.py | [ ] | [ ] | [ ] |
 
 ## 加分項（必做全綠後才開始）
 
@@ -52,7 +58,7 @@
 
 ## 交件前檢查（沒做到不准交）
 
-- [ ] 開始鐘點有記
+- [x] 開始鐘點有記
 - [ ] 開考時真實 API 呼叫有存檔；凍結前真實主流程輸出已貼進 README
 - [ ] 每個子指令跑過 `--help`；README 每個指令原樣執行過
 - [ ] 全部測試一行跑完全綠，輸出存 `logs/`
