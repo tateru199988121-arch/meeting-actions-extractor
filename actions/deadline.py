@@ -1,8 +1,8 @@
-"""依會議日期換算內文中最左邊的期限。"""
+"""依會議日期尋找並換算內文中的期限。"""
 import calendar
 import re
 from datetime import date, timedelta
-from typing import Optional, Tuple
+from typing import List, Optional, Tuple
 
 
 _CHINESE_DAYS = "一二三四五六日天"
@@ -32,6 +32,16 @@ def resolve_due(text: str, meeting_date: date) -> Tuple[Optional[str], Optional[
     match = _DEADLINE.search(text)
     if match is None:
         return None, None
+    return _resolve_match(match, meeting_date)
+
+
+def find_dues(text: str, meeting_date: date) -> List[Tuple[int, int, Optional[str], Optional[str]]]:
+    """依出現位置回傳所有期限的區間、換算日期與警告。"""
+    return [(match.start(), match.end(), *_resolve_match(match, meeting_date))
+            for match in _DEADLINE.finditer(text)]
+
+
+def _resolve_match(match: re.Match, meeting_date: date) -> Tuple[Optional[str], Optional[str]]:
     kind = match.lastgroup
     raw = match.group(0)
     try:

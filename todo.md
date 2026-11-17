@@ -34,7 +34,7 @@
 | 40–60 | 補齊必做與異常處理（同樣先測試），README 初版，跑 `package.sh` | L2：`package.sh` PASS | [x] |
 | 60–65 | 第一次驗收（開新 Claude 對話，唯讀）；決定加分項順序（分高、省時先做） | 拿到問題清單 | [x] |
 | 65–95 | 修阻斷問題，依序做加分項，每項先測試、通過就 commit | 每項有測試、README 有一列 | [x] |
-| 95–105 | 凍結：真實 API 跑主流程、`--help` 全跑、README 定稿、第二次驗收 | L3 | [ ] |
+| 95–105 | 凍結：真實 API 跑主流程、`--help` 全跑、README 定稿、第二次驗收 | L3 | [x] |
 | 105–112 | 只修會讓評審跑不起來的問題 | `package.sh` PASS | [ ] |
 | 112–120 | 提交，確認成功，截圖 | 看到成功畫面 | [ ] |
 
@@ -68,8 +68,8 @@
 - [x] 每個子指令跑過 `--help`；README 每個指令原樣執行過
 - [x] 全部測試一行跑完全綠，輸出存 `logs/`
 - [x] 沒有 Key、沒有網路也能跑（fake 模式）
-- [ ] README：需求對照表、設計 5 行 + 流程圖、加分項一節、AI 協作紀錄、未完成項老實寫
+- [x] README：需求對照表、設計 5 行 + 流程圖、加分項一節、AI 協作紀錄、未完成項老實寫
 - [x] README 從零建 venv 的指令可用
-- [ ] 交付包只用 `package.sh` 產生；不含 `.venv/`、`.env`、CLAUDE.md、todo.md、`handoff/`
+- [x] 交付包只用 `package.sh` 產生；不含 `.venv/`、`.env`、CLAUDE.md、todo.md、`handoff/`
 - [ ] `git status` 乾淨，todo.md 已勾到最新
 - [ ] 最後 8 分鐘沒有改程式

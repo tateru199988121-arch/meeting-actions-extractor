@@ -1,6 +1,7 @@
 """功能 4：使用標準函式庫提供會議待辦擷取 HTTP API。"""
 import json
 import re
+import socket
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
@@ -18,6 +19,8 @@ class _Server(ThreadingHTTPServer):
 
 
 class _Handler(BaseHTTPRequestHandler):
+    timeout = 5
+
     def __getattr__(self, name: str) -> Any:
         if name.startswith("do_"):
             return self._dispatch
@@ -102,6 +105,15 @@ class _Handler(BaseHTTPRequestHandler):
             return
         try:
             body = self.rfile.read(length)
+        except (socket.timeout, TimeoutError):
+            self.close_connection = True
+            self._send_json(408, {"error": "REQUEST_TIMEOUT"})
+            return
+        if len(body) < length:
+            self.close_connection = True
+            self._send_json(408, {"error": "REQUEST_TIMEOUT"})
+            return
+        try:
             obj = loads_strict(body.decode("utf-8"))
         except (UnicodeError, ValueError, RecursionError):
             self._send_json(400, {"errors": ["INVALID_JSON"]})

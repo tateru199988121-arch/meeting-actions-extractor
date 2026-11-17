@@ -11,7 +11,7 @@ from datetime import date
 from typing import Any, Callable, Dict, Iterable, List, Optional, Tuple
 
 from actions.cache import ResultCache
-from actions.deadline import resolve_due
+from actions.deadline import find_dues, resolve_due
 from actions.io_utils import loads_strict
 from actions.llm import LLMError
 
@@ -178,7 +178,21 @@ def _postprocess(record: Dict[str, Any], parsed: List[Dict[str, Any]]) -> Tuple[
             if due_text and due_text.strip() and due_text in sentence:
                 due, warning = resolve_due(due_text, meeting_date)
             if due is None and warning is None:
-                due, warning = resolve_due(sentence, meeting_date)
+                candidates = find_dues(sentence, meeting_date)
+                if candidates:
+                    chosen = candidates[0]
+                    if len(candidates) > 1:
+                        llm_match = next((candidate for candidate in candidates
+                                          if item["due"] is not None and candidate[2] == item["due"]), None)
+                        task = item["task"].strip()
+                        task_start = sentence.find(task)
+                        if llm_match is not None:
+                            chosen = llm_match
+                        elif task and task_start >= 0:
+                            # 以 task 起點選最近期限，避免貼近 task 結尾的下一個期限搶配。
+                            chosen = min(candidates, key=lambda candidate: max(
+                                candidate[0] - task_start, task_start - candidate[1], 0))
+                    due, warning = chosen[2:]
             high = _URGENT.search(sentence) is not None
         else:
             high = item["priority"] == "high"

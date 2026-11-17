@@ -179,7 +179,7 @@ ACTIONS_LLM=mock ACTIONS_MOCK_FILE=mock/mock-llm.json .venv/bin/python -m action
 .venv/bin/python -m pytest -q
 ```
 
-不需網路與金鑰（測試會清掉 `LLM_*`、`ACTIONS_*` 環境變數，全部用 fake／mock LLM）。目前結果：`263 passed, 1 deselected`（見 `logs/test-*.txt`）。被排除的 1 個是真實 API 測試，另外用 `.venv/bin/python -m pytest -m real -q` 執行（需設定 `LLM_API_KEY`、`LLM_MODEL`）。
+不需網路與金鑰（測試會清掉 `LLM_*`、`ACTIONS_*` 環境變數，全部用 fake／mock LLM）。目前結果：`268 passed, 1 deselected`（見 `logs/test-*.txt`）。被排除的 1 個是真實 API 測試，另外用 `.venv/bin/python -m pytest -m real -q` 執行（需設定 `LLM_API_KEY`、`LLM_MODEL`）。
 
 | 測試檔 | 涵蓋 |
 |---|---|
@@ -211,11 +211,13 @@ B1–B5 合計 15 分（達上限）。B6 未做：本機沒有 Docker，無法�
 ## 8. 已知限制
 
 - **期限與優先度由程式依規則決定**：LLM 回傳 `evidence`（原句）與 `due_text`（期限原文）時，程式確認 evidence 確實出現在 notes 中，再用 `actions/deadline.py` 依題目規則重算 `due` 與 `priority`，不盲信 LLM。evidence 不在內文中（可能是編造或被注入）時，改用 LLM 給的 `due`／`priority`，只做「不是 high 時，due 為 null → low，否則 medium」的一致性校正，這時無法產生 `INVALID_DUE` 警告。
-- 期限說法只認題目列出的格式。「週五」（沒有「前」）、「周五」（「周」是常見姓氏）、「tomorrow」、「下個月」等都視為沒有期限。同一句有多個期限時，優先用 LLM 指出的 `due_text`，否則取最左邊的。
+- 期限說法只認題目列出的格式。「週五」（沒有「前」）、「周五」（「周」是常見姓氏）、「tomorrow」、「下個月」等都視為沒有期限。同一句有多個期限時：優先用 LLM 指出的 `due_text`；否則 LLM 給的 due 若是其中一個候選就採用；再否則取離 task 文字最近的期限；都不行才取最左邊的。
 - `title`、`notes` 超出長度上限時，題目沒有專屬代碼，回報 `TYPE_ERROR:<欄位>`。`attendees` 元素去除空白後比對重複。
 - owner 比對會做 NFKC 正規化（全形轉半形）並壓縮空白。只寫姓氏或暱稱時是否能對上，取決於 LLM 是否回傳全名。
 - `report` 先檢查 `--today` 再讀檔；結果檔結構不符（例如 items 不是陣列、due 格式錯）也當成第 2 類錯誤，結束碼 2 並指出行號。
 - `serve` 綁定 `0.0.0.0`，沒有驗證、TLS 或速率限制。macOS 上若有其他程式只綁 `127.0.0.1` 的同一個 port，本程式仍可能綁定成功，但 `localhost` 的請求會送到那個程式，請換一個 port。
+- `extract` 的 `--out` 或 `--log` 指向輸入檔（或兩者相同）時，拒絕執行、結束碼 2，避免覆寫輸入檔。
+- `serve` 讀 body 逾時 5 秒（`Content-Length` 大於實際送出的資料）回 408 `{"error": "REQUEST_TIMEOUT"}`。
 - `serve` 不支援 `Transfer-Encoding: chunked` 的請求（沒有 `Content-Length` 時視為空 body，回 400 `INVALID_JSON`）。
 - 真實模式每筆最多 3 次呼叫，每次逾時 30 秒，SDK 內建重試關閉。
 
@@ -246,4 +248,4 @@ LLM 包在 `actions/llm.py` 的單一介面（`complete(meeting_id, system, user
 | 2 extract | `test: 需求2 extract 紅燈` | `feat: 需求2 extract` | `logs/test-02-red.txt`、`logs/test-02-green.txt` |
 | 3、4 report／serve | `test: 需求3 report、需求4 serve 紅燈` | `feat: 需求3 report、需求4 serve` | `logs/test-03-04-red.txt`、`logs/test-03-04-green.txt` |
 
-審查時抓到並修正的問題：`serve` 被 10 個並行連線同時打時出現 connection reset（`ThreadingHTTPServer` 預設 listen backlog 只有 5），改成 128。
+兩次獨立驗收：第一次抓到 9 項（沒有 evidence 時不套規則、未定義方法回 HTML、NaN、回應前後有說明文字等），第二次抓到 3 項（同句兩期限、覆寫輸入檔、body 不足卡住），都先補測試再修正。其他審查時抓到並修正的問題：`serve` 被 10 個並行連線同時打時出現 connection reset（`ThreadingHTTPServer` 預設 listen backlog 只有 5），改成 128。

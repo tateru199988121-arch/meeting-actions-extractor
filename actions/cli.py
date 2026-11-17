@@ -35,6 +35,12 @@ def _run_validate(args: argparse.Namespace) -> int:
 
 
 def _run_extract(args: argparse.Namespace) -> int:
+    input_path = os.path.realpath(args.input)
+    output_path = os.path.realpath(args.out)
+    log_path = os.path.realpath(args.log) if args.log is not None else None
+    if output_path == input_path or (log_path is not None and log_path in (input_path, output_path)):
+        _print_error("--out/--log must not be the input file")
+        return 2
     load_dotenv(os.path.join(os.getcwd(), ".env"), override=False)
     try:
         lines = read_lines(args.input)
