@@ -57,9 +57,9 @@
 | B2 | 結果快取 `llm_calls`、`--no-cache` | 3 | 10 分 | tests/test_bonus_extract.py | [x] |
 | B3 | 並行 `--workers N` | 3 | 5 分 | tests/test_bonus_extract.py | [x] |
 | B4 | 呼叫紀錄 `--log` | 2 | 5 分 | tests/test_bonus_extract.py | [x] |
-| B5 | `CMD diff` | 3 | 10 分 | tests/test_bonus_web_diff.py | [ ] |
-| B1 | `GET /` 網頁介面 | 4 | 15 分 | tests/test_bonus_web_diff.py | [ ] |
-| B6 | Dockerfile | 2 | 最後，有時間才做 | — | [ ] |
+| B5 | `CMD diff` | 3 | 10 分 | tests/test_bonus_web_diff.py | [x] |
+| B1 | `GET /` 網頁介面 | 4 | 15 分 | tests/test_bonus_web_diff.py | [x] |
+| B6 | Dockerfile | 2 | 本機沒有 Docker 無法驗證；B1–B5 已達 15 分上限，不做 | — | [ ] |
 
 ## 交件前檢查（沒做到不准交）
 

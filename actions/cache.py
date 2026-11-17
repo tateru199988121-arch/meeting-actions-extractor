@@ -25,6 +25,8 @@ class ResultCache:
             if not isinstance(row, dict):
                 raise ValueError("cached result must be an object")
             return row
+        except FileNotFoundError:
+            return None
         except (OSError, ValueError, UnicodeError, RecursionError) as exc:
             self._warn("cannot read {}: {}".format(path, exc))
             return None

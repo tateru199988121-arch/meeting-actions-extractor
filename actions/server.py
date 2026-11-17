@@ -8,6 +8,7 @@ from typing import Any
 from actions.extract import extract_record
 from actions.io_utils import loads_strict
 from actions.validate import validate_record
+from actions.web import HTML
 
 
 class _Server(ThreadingHTTPServer):
@@ -55,6 +56,15 @@ class _Handler(BaseHTTPRequestHandler):
         body = json.dumps(obj, ensure_ascii=False, allow_nan=False).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(body)
+
+    def _send_html(self) -> None:
+        body = HTML.encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         if self.command != "HEAD":
@@ -113,7 +123,12 @@ class _Handler(BaseHTTPRequestHandler):
         try:
             path = self.path.split("?", 1)[0]
             method = "GET" if self.command == "HEAD" else self.command
-            if path == "/health":
+            if path == "/":
+                if method == "GET":
+                    self._send_html()
+                else:
+                    self._send_json(405, {"error": "METHOD_NOT_ALLOWED"})
+            elif path == "/health":
                 if method == "GET":
                     self._send_json(200, {"status": "ok"})
                 else:

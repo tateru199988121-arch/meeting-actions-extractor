@@ -12,6 +12,7 @@ from typing import List, Optional
 from dotenv import load_dotenv
 
 from actions.cache import ResultCache
+from actions.diff import diff_results
 from actions.extract import run_extract
 from actions.io_utils import print_json, read_lines
 from actions.llm import ConfigError, build_client
@@ -119,6 +120,24 @@ def _run_report(args: argparse.Namespace) -> int:
     return 0
 
 
+def _run_diff(args: argparse.Namespace) -> int:
+    inputs = []
+    for path in (args.old, args.new):
+        try:
+            lines = read_lines(path)
+        except OSError as exc:
+            _print_error("cannot read {}: {}".format(path, exc))
+            return 1
+        try:
+            inputs.append(parse_result_lines(lines))
+        except ReportInputError as exc:
+            _print_error("{} line {}: {}".format(path, exc.line_no, exc.reason))
+            return 2
+    result = diff_results(inputs[0], inputs[1])
+    print_json(result)
+    return 5 if result["added"] or result["removed"] else 0
+
+
 def _run_serve(args: argparse.Namespace) -> int:
     load_dotenv(os.path.join(os.getcwd(), ".env"), override=False)
     try:
@@ -161,6 +180,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     report_parser.add_argument("input", help="擷取結果 JSONL 檔案")
     report_parser.add_argument("--today", required=True, help="統計基準日期 YYYY-MM-DD")
     report_parser.set_defaults(handler=_run_report)
+
+    diff_parser = commands.add_parser("diff", help="比對兩個擷取結果 JSONL 檔案")
+    diff_parser.add_argument("old", help="舊結果 JSONL 檔案")
+    diff_parser.add_argument("new", help="新結果 JSONL 檔案")
+    diff_parser.set_defaults(handler=_run_diff)
 
     serve_parser = commands.add_parser("serve", help="啟動 HTTP API")
     serve_parser.add_argument("--port", required=True, type=int, help="監聽連接埠（0–65535）")
