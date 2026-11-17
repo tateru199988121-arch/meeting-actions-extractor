@@ -9,11 +9,13 @@
 - [x] 確認 Codex CLI 可用（`codex --version` → 0.169.0）
 - [x] 試跑一次 `codex exec -C "$PWD" -s workspace-write -o logs/codex-test.md "回覆 OK"`，確認登入與額度（11/17 通過：gpt-6.1-sol，回覆 OK）
 - [ ] Claude Code、Codex 用自己帳號登入，確認可用
-- [ ] 確認 `python3 --version`、`node -v`、`npm -v` 都有版本號
-- [ ] 練一次：`python3 -m venv .venv` → `.venv/bin/pip install openai anthropic google-genai python-dotenv pytest`
+- [x] 確認 `python3 --version`、`node -v`、`npm -v` 都有版本號（11/17：Python 3.9.6、node 26.13.0、npm 11.20.0）
+- [x] 練一次：`python3 -m venv .venv` → `.venv/bin/pip install openai anthropic google-genai python-dotenv pytest`
 - [ ] 骨架備好：`LLMClient` 介面（真實版 + fake 版）、`tests/`、`package.sh`、README 範本
-- [ ] 練一次接力：Claude 寫測試（紅）→ 任務單 → Claude 用 `codex exec` 派工 → Codex 實作（綠）→ Claude 審查 → 勾 todo → commit
+- [x] 練一次接力（11/17 模擬考 `actions`，99／100，見 `檢討-2026-11-17-模擬考.md`）：Claude 寫測試（紅）→ 任務單 → Claude 用 `codex exec` 派工 → Codex 實作（綠）→ Claude 審查 → 勾 todo → commit
 - [ ] 筆電 email 登入，確認能收信、下載附件（資料與 API Key 現場寄送）
+- [ ] 開考前封存模擬考產物（`actions/`、`tests/`、`README.md`、`mock/`、`sample-output/` 等），資料夾只留 CLAUDE.md、todo.md、檢討檔、package.sh；todo.md 的時間表、需求表、加分表重置成空白
+- [ ] 確認 `.env` 放哪裡（模擬考時在 `~/Documents/ai工程師/exam-workspace/.env`），當天 Key 寫進專案根目錄的 `.env` 或記下路徑
 - [ ] 考前兩天不重度演練
 
 ## 考試當天早上
