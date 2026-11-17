@@ -1,0 +1,768 @@
+FFFFFFFF.....FFFFFEEEEEEEEEEEEEEEEEEEEEEEEEFF...                         [100%]
+==================================== ERRORS ====================================
+________________________ ERROR at setup of test_health _________________________
+
+    @pytest.fixture
+    def server():
+        client = KeyedFake({"M001": [OK] * 50, "M002": ["bad", "bad", "bad", OK]})
+>       srv = create_server("127.0.0.1", 0, client)
+
+tests/test_server.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = '127.0.0.1', port = 0
+client = <test_server.KeyedFake object at 0x10a2632e0>
+
+    def create_server(host: str, port: int, client: Any) -> ThreadingHTTPServer:
+        """建立（尚未啟動的）伺服器；client 為 LLM client。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/server.py:8: NotImplementedError
+______________ ERROR at setup of test_extract_ok_same_as_cli_row _______________
+
+    @pytest.fixture
+    def server():
+        client = KeyedFake({"M001": [OK] * 50, "M002": ["bad", "bad", "bad", OK]})
+>       srv = create_server("127.0.0.1", 0, client)
+
+tests/test_server.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = '127.0.0.1', port = 0
+client = <test_server.KeyedFake object at 0x10a2eda30>
+
+    def create_server(host: str, port: int, client: Any) -> ThreadingHTTPServer:
+        """建立（尚未啟動的）伺服器；client 為 LLM client。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/server.py:8: NotImplementedError
+__________ ERROR at setup of test_extract_same_id_twice_not_duplicate __________
+
+    @pytest.fixture
+    def server():
+        client = KeyedFake({"M001": [OK] * 50, "M002": ["bad", "bad", "bad", OK]})
+>       srv = create_server("127.0.0.1", 0, client)
+
+tests/test_server.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = '127.0.0.1', port = 0
+client = <test_server.KeyedFake object at 0x10a2143d0>
+
+    def create_server(host: str, port: int, client: Any) -> ThreadingHTTPServer:
+        """建立（尚未啟動的）伺服器；client 為 LLM client。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/server.py:8: NotImplementedError
+________________ ERROR at setup of test_extract_not_json_400[] _________________
+
+    @pytest.fixture
+    def server():
+        client = KeyedFake({"M001": [OK] * 50, "M002": ["bad", "bad", "bad", OK]})
+>       srv = create_server("127.0.0.1", 0, client)
+
+tests/test_server.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = '127.0.0.1', port = 0
+client = <test_server.KeyedFake object at 0x10a23abe0>
+
+    def create_server(host: str, port: int, client: Any) -> ThreadingHTTPServer:
+        """建立（尚未啟動的）伺服器；client 為 LLM client。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/server.py:8: NotImplementedError
+______________ ERROR at setup of test_extract_not_json_400[{bad] _______________
+
+    @pytest.fixture
+    def server():
+        client = KeyedFake({"M001": [OK] * 50, "M002": ["bad", "bad", "bad", OK]})
+>       srv = create_server("127.0.0.1", 0, client)
+
+tests/test_server.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = '127.0.0.1', port = 0
+client = <test_server.KeyedFake object at 0x10a109970>
+
+    def create_server(host: str, port: int, client: Any) -> ThreadingHTTPServer:
+        """建立（尚未啟動的）伺服器；client 為 LLM client。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/server.py:8: NotImplementedError
+______________ ERROR at setup of test_extract_not_json_400[[1,2]] ______________
+
+    @pytest.fixture
+    def server():
+        client = KeyedFake({"M001": [OK] * 50, "M002": ["bad", "bad", "bad", OK]})
+>       srv = create_server("127.0.0.1", 0, client)
+
+tests/test_server.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = '127.0.0.1', port = 0
+client = <test_server.KeyedFake object at 0x10a2ed820>
+
+    def create_server(host: str, port: int, client: Any) -> ThreadingHTTPServer:
+        """建立（尚未啟動的）伺服器；client 為 LLM client。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/server.py:8: NotImplementedError
+______________ ERROR at setup of test_extract_not_json_400["str"] ______________
+
+    @pytest.fixture
+    def server():
+        client = KeyedFake({"M001": [OK] * 50, "M002": ["bad", "bad", "bad", OK]})
+>       srv = create_server("127.0.0.1", 0, client)
+
+tests/test_server.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = '127.0.0.1', port = 0
+client = <test_server.KeyedFake object at 0x10a316760>
+
+    def create_server(host: str, port: int, client: Any) -> ThreadingHTTPServer:
+        """建立（尚未啟動的）伺服器；client 為 LLM client。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/server.py:8: NotImplementedError
+______________ ERROR at setup of test_extract_not_json_400[null] _______________
+
+    @pytest.fixture
+    def server():
+        client = KeyedFake({"M001": [OK] * 50, "M002": ["bad", "bad", "bad", OK]})
+>       srv = create_server("127.0.0.1", 0, client)
+
+tests/test_server.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = '127.0.0.1', port = 0
+client = <test_server.KeyedFake object at 0x10a02f400>
+
+    def create_server(host: str, port: int, client: Any) -> ThreadingHTTPServer:
+        """建立（尚未啟動的）伺服器；client 為 LLM client。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/server.py:8: NotImplementedError
+____________ ERROR at setup of test_extract_not_json_400[\xff\xfe] _____________
+
+    @pytest.fixture
+    def server():
+        client = KeyedFake({"M001": [OK] * 50, "M002": ["bad", "bad", "bad", OK]})
+>       srv = create_server("127.0.0.1", 0, client)
+
+tests/test_server.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = '127.0.0.1', port = 0
+client = <test_server.KeyedFake object at 0x10a1090d0>
+
+    def create_server(host: str, port: int, client: Any) -> ThreadingHTTPServer:
+        """建立（尚未啟動的）伺服器；client 為 LLM client。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/server.py:8: NotImplementedError
+________ ERROR at setup of test_extract_wrong_content_type_still_parsed ________
+
+    @pytest.fixture
+    def server():
+        client = KeyedFake({"M001": [OK] * 50, "M002": ["bad", "bad", "bad", OK]})
+>       srv = create_server("127.0.0.1", 0, client)
+
+tests/test_server.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = '127.0.0.1', port = 0
+client = <test_server.KeyedFake object at 0x10a033ac0>
+
+    def create_server(host: str, port: int, client: Any) -> ThreadingHTTPServer:
+        """建立（尚未啟動的）伺服器；client 為 LLM client。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/server.py:8: NotImplementedError
+________________ ERROR at setup of test_extract_validation_422 _________________
+
+    @pytest.fixture
+    def server():
+        client = KeyedFake({"M001": [OK] * 50, "M002": ["bad", "bad", "bad", OK]})
+>       srv = create_server("127.0.0.1", 0, client)
+
+tests/test_server.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = '127.0.0.1', port = 0
+client = <test_server.KeyedFake object at 0x10a316af0>
+
+    def create_server(host: str, port: int, client: Any) -> ThreadingHTTPServer:
+        """建立（尚未啟動的）伺服器；client 為 LLM client。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/server.py:8: NotImplementedError
+_______________ ERROR at setup of test_extract_missing_field_422 _______________
+
+    @pytest.fixture
+    def server():
+        client = KeyedFake({"M001": [OK] * 50, "M002": ["bad", "bad", "bad", OK]})
+>       srv = create_server("127.0.0.1", 0, client)
+
+tests/test_server.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = '127.0.0.1', port = 0
+client = <test_server.KeyedFake object at 0x10a305070>
+
+    def create_server(host: str, port: int, client: Any) -> ThreadingHTTPServer:
+        """建立（尚未啟動的）伺服器；client 為 LLM client。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/server.py:8: NotImplementedError
+________________ ERROR at setup of test_extract_llm_failed_502 _________________
+
+    @pytest.fixture
+    def server():
+        client = KeyedFake({"M001": [OK] * 50, "M002": ["bad", "bad", "bad", OK]})
+>       srv = create_server("127.0.0.1", 0, client)
+
+tests/test_server.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = '127.0.0.1', port = 0
+client = <test_server.KeyedFake object at 0x10a0878b0>
+
+    def create_server(host: str, port: int, client: Any) -> ThreadingHTTPServer:
+        """建立（尚未啟動的）伺服器；client 為 LLM client。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/server.py:8: NotImplementedError
+______________ ERROR at setup of test_extract_unknown_mock_id_502 ______________
+
+    @pytest.fixture
+    def server():
+        client = KeyedFake({"M001": [OK] * 50, "M002": ["bad", "bad", "bad", OK]})
+>       srv = create_server("127.0.0.1", 0, client)
+
+tests/test_server.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = '127.0.0.1', port = 0
+client = <test_server.KeyedFake object at 0x10a316970>
+
+    def create_server(host: str, port: int, client: Any) -> ThreadingHTTPServer:
+        """建立（尚未啟動的）伺服器；client 為 LLM client。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/server.py:8: NotImplementedError
+_________________ ERROR at setup of test_not_found[GET-/nope] __________________
+
+    @pytest.fixture
+    def server():
+        client = KeyedFake({"M001": [OK] * 50, "M002": ["bad", "bad", "bad", OK]})
+>       srv = create_server("127.0.0.1", 0, client)
+
+tests/test_server.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = '127.0.0.1', port = 0
+client = <test_server.KeyedFake object at 0x10a2fd940>
+
+    def create_server(host: str, port: int, client: Any) -> ThreadingHTTPServer:
+        """建立（尚未啟動的）伺服器；client 為 LLM client。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/server.py:8: NotImplementedError
+_________________ ERROR at setup of test_not_found[POST-/nope] _________________
+
+    @pytest.fixture
+    def server():
+        client = KeyedFake({"M001": [OK] * 50, "M002": ["bad", "bad", "bad", OK]})
+>       srv = create_server("127.0.0.1", 0, client)
+
+tests/test_server.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = '127.0.0.1', port = 0
+client = <test_server.KeyedFake object at 0x10a291850>
+
+    def create_server(host: str, port: int, client: Any) -> ThreadingHTTPServer:
+        """建立（尚未啟動的）伺服器；client 為 LLM client。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/server.py:8: NotImplementedError
+_______________ ERROR at setup of test_not_found[GET-/extract/x] _______________
+
+    @pytest.fixture
+    def server():
+        client = KeyedFake({"M001": [OK] * 50, "M002": ["bad", "bad", "bad", OK]})
+>       srv = create_server("127.0.0.1", 0, client)
+
+tests/test_server.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = '127.0.0.1', port = 0
+client = <test_server.KeyedFake object at 0x10a23af10>
+
+    def create_server(host: str, port: int, client: Any) -> ThreadingHTTPServer:
+        """建立（尚未啟動的）伺服器；client 為 LLM client。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/server.py:8: NotImplementedError
+___________ ERROR at setup of test_method_not_allowed[GET-/extract] ____________
+
+    @pytest.fixture
+    def server():
+        client = KeyedFake({"M001": [OK] * 50, "M002": ["bad", "bad", "bad", OK]})
+>       srv = create_server("127.0.0.1", 0, client)
+
+tests/test_server.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = '127.0.0.1', port = 0
+client = <test_server.KeyedFake object at 0x10a316a30>
+
+    def create_server(host: str, port: int, client: Any) -> ThreadingHTTPServer:
+        """建立（尚未啟動的）伺服器；client 為 LLM client。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/server.py:8: NotImplementedError
+___________ ERROR at setup of test_method_not_allowed[PUT-/extract] ____________
+
+    @pytest.fixture
+    def server():
+        client = KeyedFake({"M001": [OK] * 50, "M002": ["bad", "bad", "bad", OK]})
+>       srv = create_server("127.0.0.1", 0, client)
+
+tests/test_server.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = '127.0.0.1', port = 0
+client = <test_server.KeyedFake object at 0x10a23af10>
+
+    def create_server(host: str, port: int, client: Any) -> ThreadingHTTPServer:
+        """建立（尚未啟動的）伺服器；client 為 LLM client。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/server.py:8: NotImplementedError
+__________ ERROR at setup of test_method_not_allowed[DELETE-/health] ___________
+
+    @pytest.fixture
+    def server():
+        client = KeyedFake({"M001": [OK] * 50, "M002": ["bad", "bad", "bad", OK]})
+>       srv = create_server("127.0.0.1", 0, client)
+
+tests/test_server.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = '127.0.0.1', port = 0
+client = <test_server.KeyedFake object at 0x10a2914f0>
+
+    def create_server(host: str, port: int, client: Any) -> ThreadingHTTPServer:
+        """建立（尚未啟動的）伺服器；client 為 LLM client。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/server.py:8: NotImplementedError
+__________ ERROR at setup of test_method_not_allowed[PATCH-/extract] ___________
+
+    @pytest.fixture
+    def server():
+        client = KeyedFake({"M001": [OK] * 50, "M002": ["bad", "bad", "bad", OK]})
+>       srv = create_server("127.0.0.1", 0, client)
+
+tests/test_server.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = '127.0.0.1', port = 0
+client = <test_server.KeyedFake object at 0x10a2f91c0>
+
+    def create_server(host: str, port: int, client: Any) -> ThreadingHTTPServer:
+        """建立（尚未啟動的）伺服器；client 為 LLM client。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/server.py:8: NotImplementedError
+___________ ERROR at setup of test_method_not_allowed[POST-/health] ____________
+
+    @pytest.fixture
+    def server():
+        client = KeyedFake({"M001": [OK] * 50, "M002": ["bad", "bad", "bad", OK]})
+>       srv = create_server("127.0.0.1", 0, client)
+
+tests/test_server.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = '127.0.0.1', port = 0
+client = <test_server.KeyedFake object at 0x10a291760>
+
+    def create_server(host: str, port: int, client: Any) -> ThreadingHTTPServer:
+        """建立（尚未啟動的）伺服器；client 為 LLM client。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/server.py:8: NotImplementedError
+___________ ERROR at setup of test_huge_body_413_and_server_survives ___________
+
+    @pytest.fixture
+    def server():
+        client = KeyedFake({"M001": [OK] * 50, "M002": ["bad", "bad", "bad", OK]})
+>       srv = create_server("127.0.0.1", 0, client)
+
+tests/test_server.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = '127.0.0.1', port = 0
+client = <test_server.KeyedFake object at 0x10a2fdbe0>
+
+    def create_server(host: str, port: int, client: Any) -> ThreadingHTTPServer:
+        """建立（尚未啟動的）伺服器；client 為 LLM client。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/server.py:8: NotImplementedError
+________________ ERROR at setup of test_bad_content_length_400 _________________
+
+    @pytest.fixture
+    def server():
+        client = KeyedFake({"M001": [OK] * 50, "M002": ["bad", "bad", "bad", OK]})
+>       srv = create_server("127.0.0.1", 0, client)
+
+tests/test_server.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = '127.0.0.1', port = 0
+client = <test_server.KeyedFake object at 0x10a28c250>
+
+    def create_server(host: str, port: int, client: Any) -> ThreadingHTTPServer:
+        """建立（尚未啟動的）伺服器；client 為 LLM client。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/server.py:8: NotImplementedError
+__________________ ERROR at setup of test_concurrent_requests __________________
+
+    @pytest.fixture
+    def server():
+        client = KeyedFake({"M001": [OK] * 50, "M002": ["bad", "bad", "bad", OK]})
+>       srv = create_server("127.0.0.1", 0, client)
+
+tests/test_server.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = '127.0.0.1', port = 0
+client = <test_server.KeyedFake object at 0x10a28cbb0>
+
+    def create_server(host: str, port: int, client: Any) -> ThreadingHTTPServer:
+        """建立（尚未啟動的）伺服器；client 為 LLM client。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/server.py:8: NotImplementedError
+=================================== FAILURES ===================================
+__________________________ test_counts_and_boundaries __________________________
+
+    def test_counts_and_boundaries():
+        rows = [row("M001", [it("甲", "2026-11-15"),   # overdue
+                             it("甲", "2026-11-16"),   # == today → within
+                             it("甲", "2026-11-23"),   # today+7 → within
+                             it("甲", "2026-11-24"),   # today+8 → 都不算
+                             it("甲", None)])]
+>       assert build_report(rows, TODAY) == {"today": "2026-11-16", "excluded_meetings": 0, "owners": [
+            {"owner": "甲", "total": 5, "overdue": 1, "due_within_7_days": 2, "no_due": 1}]}
+
+tests/test_report.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = [{'error': None, 'items': [{'due': '2026-11-15', 'owner': '甲', 'priority': 'medium', 'task': 't'}, {'due': '2026-11-16...'task': 't'}, {'due': None, 'owner': '甲', 'priority': 'low', 'task': 't'}], 'meeting_id': 'M001', 'status': 'ok', ...}]
+today = datetime.date(2026, 11, 16)
+
+    def build_report(rows: List[Dict[str, Any]], today: date) -> Dict[str, Any]:
+        """rows 是 extract 結果檔每一行；回傳 report 的 stdout JSON。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/report.py:8: NotImplementedError
+___________________ test_failed_excluded_and_unassigned_last ___________________
+
+    def test_failed_excluded_and_unassigned_last():
+        rows = [row("M001", [it(None, "2026-11-01"), it(None, "2026-11-02"), it("乙", None)]),
+                row("M002", [], status="failed"),
+                row("M003", [], status="failed")]
+>       out = build_report(rows, TODAY)
+
+tests/test_report.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = [{'error': None, 'items': [{'due': '2026-11-01', 'owner': None, 'priority': 'medium', 'task': 't'}, {'due': '2026-11-0... 'M002', 'status': 'failed', ...}, {'error': 'LLM_FAILED', 'items': [], 'meeting_id': 'M003', 'status': 'failed', ...}]
+today = datetime.date(2026, 11, 16)
+
+    def build_report(rows: List[Dict[str, Any]], today: date) -> Dict[str, Any]:
+        """rows 是 extract 結果檔每一行；回傳 report 的 stdout JSON。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/report.py:8: NotImplementedError
+_____________________ test_sorting_overdue_total_codepoint _____________________
+
+    def test_sorting_overdue_total_codepoint():
+        rows = [row("M001", [it("王", None), it("王", None), it("王", None),
+                             it("李", "2026-11-01"),
+                             it("陳", "2026-11-01"), it("陳", None),
+                             it("B", "2026-11-01"), it("A", "2026-11-01")])]
+>       owners = [o["owner"] for o in build_report(rows, TODAY)["owners"]]
+
+tests/test_report.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = [{'error': None, 'items': [{'due': None, 'owner': '王', 'priority': 'low', 'task': 't'}, {'due': None, 'owner': '王', 'p...': 't'}, {'due': None, 'owner': '陳', 'priority': 'low', 'task': 't'}, ...], 'meeting_id': 'M001', 'status': 'ok', ...}]
+today = datetime.date(2026, 11, 16)
+
+    def build_report(rows: List[Dict[str, Any]], today: date) -> Dict[str, Any]:
+        """rows 是 extract 結果檔每一行；回傳 report 的 stdout JSON。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/report.py:8: NotImplementedError
+__________________________ test_all_failed_and_empty ___________________________
+
+    def test_all_failed_and_empty():
+>       assert build_report([row("M001", [], "failed")], TODAY) == {"today": "2026-11-16", "excluded_meetings": 1, "owners": []}
+
+tests/test_report.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = [{'error': 'LLM_FAILED', 'items': [], 'meeting_id': 'M001', 'status': 'failed', ...}]
+today = datetime.date(2026, 11, 16)
+
+    def build_report(rows: List[Dict[str, Any]], today: date) -> Dict[str, Any]:
+        """rows 是 extract 結果檔每一行；回傳 report 的 stdout JSON。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/report.py:8: NotImplementedError
+_________________________________ test_cli_ok __________________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-5/test_cli_ok0')
+
+    def test_cli_ok(tmp_path):
+        f = write_jsonl(tmp_path / "r.jsonl", [row("M001", [it("李佳穎", "2026-11-06"), it("李佳穎", "2026-11-20")]),
+                                               row("M002", [], "failed")])
+        p = run_cli("report", f, "--today", "2026-11-16")
+>       assert p.returncode == 0
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...r=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n").returncode
+
+tests/test_report.py:63: AssertionError
+_____________________________ test_cli_empty_file ______________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-5/test_cli_empty_file0')
+
+    def test_cli_empty_file(tmp_path):
+        f = tmp_path / "r.jsonl"
+        f.write_bytes(b"")
+        p = run_cli("report", f, "--today", "2026-11-16")
+>       assert p.returncode == 0
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...r=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n").returncode
+
+tests/test_report.py:72: AssertionError
+___________________________ test_cli_blank_lines_ok ____________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-5/test_cli_blank_lines_ok0')
+
+    def test_cli_blank_lines_ok(tmp_path):
+        f = tmp_path / "r.jsonl"
+        f.write_text("\n" + json.dumps(row("M001", [it("甲", None)]), ensure_ascii=False) + "\n\n", encoding="utf-8")
+        p = run_cli("report", f, "--today", "2026-11-16")
+>       assert p.returncode == 0 and stdout_json(p)["owners"][0]["no_due"] == 1
+E       assert (2 == 0)
+E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...r=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n").returncode
+
+tests/test_report.py:80: AssertionError
+_________________________ test_cli_missing_file_exit_1 _________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-5/test_cli_missing_file_exit_10')
+
+    def test_cli_missing_file_exit_1(tmp_path):
+        p = run_cli("report", tmp_path / "nope.jsonl", "--today", "2026-11-16")
+>       assert p.returncode == 1 and p.stdout == b"" and p.stderr.strip() and b"Traceback" not in p.stderr
+E       assert (2 == 1)
+E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...r=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n").returncode
+
+tests/test_report.py:85: AssertionError
+__________________ test_cli_bad_json_line_exit_2_reports_line __________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-5/test_cli_bad_json_line_exit_2_0')
+
+    def test_cli_bad_json_line_exit_2_reports_line(tmp_path):
+        f = write_jsonl(tmp_path / "r.jsonl", [row("M001", []), "", "{broken"])
+        p = run_cli("report", f, "--today", "2026-11-16")
+        assert p.returncode == 2 and p.stdout == b""
+>       assert b"3" in p.stderr and b"Traceback" not in p.stderr
+E       assert (b'3' in b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n")
+E        +  where b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n" = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...r=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n").stderr
+
+tests/test_report.py:99: AssertionError
+_____________________ test_cli_bad_structure_exit_2[[1,2]] _____________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-5/test_cli_bad_structure_exit_2_0')
+bad = '[1,2]'
+
+    @pytest.mark.parametrize("bad", ["[1,2]", json.dumps({"meeting_id": "M001", "status": "ok", "items": "x"}),
+                                     json.dumps({"meeting_id": "M001", "status": "ok", "items": [{"owner": "甲", "due": "11/06"}]})])
+    def test_cli_bad_structure_exit_2(tmp_path, bad):
+        f = write_jsonl(tmp_path / "r.jsonl", [bad])
+        p = run_cli("report", f, "--today", "2026-11-16")
+>       assert p.returncode == 2 and p.stdout == b"" and b"1" in p.stderr and b"Traceback" not in p.stderr
+E       assert (2 == 2 and b'' == b''
+E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...r=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n").returncode
+E         )
+E         Use -v to get more diff and b'1' in b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n"
+E        +  and   b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n" = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...r=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n").stderr
+
+tests/test_report.py:107: AssertionError
+_ test_cli_bad_structure_exit_2[{"meeting_id": "M001", "status": "ok", "items": "x"}] _
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-5/test_cli_bad_structure_exit_2_1')
+bad = '{"meeting_id": "M001", "status": "ok", "items": "x"}'
+
+    @pytest.mark.parametrize("bad", ["[1,2]", json.dumps({"meeting_id": "M001", "status": "ok", "items": "x"}),
+                                     json.dumps({"meeting_id": "M001", "status": "ok", "items": [{"owner": "甲", "due": "11/06"}]})])
+    def test_cli_bad_structure_exit_2(tmp_path, bad):
+        f = write_jsonl(tmp_path / "r.jsonl", [bad])
+        p = run_cli("report", f, "--today", "2026-11-16")
+>       assert p.returncode == 2 and p.stdout == b"" and b"1" in p.stderr and b"Traceback" not in p.stderr
+E       assert (2 == 2 and b'' == b''
+E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...r=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n").returncode
+E         )
+E         Use -v to get more diff and b'1' in b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n"
+E        +  and   b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n" = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...r=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n").stderr
+
+tests/test_report.py:107: AssertionError
+_ test_cli_bad_structure_exit_2[{"meeting_id": "M001", "status": "ok", "items": [{"owner": "\\u7532", "due": "11/06"}]}] _
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-5/test_cli_bad_structure_exit_2_2')
+bad = '{"meeting_id": "M001", "status": "ok", "items": [{"owner": "\\u7532", "due": "11/06"}]}'
+
+    @pytest.mark.parametrize("bad", ["[1,2]", json.dumps({"meeting_id": "M001", "status": "ok", "items": "x"}),
+                                     json.dumps({"meeting_id": "M001", "status": "ok", "items": [{"owner": "甲", "due": "11/06"}]})])
+    def test_cli_bad_structure_exit_2(tmp_path, bad):
+        f = write_jsonl(tmp_path / "r.jsonl", [bad])
+        p = run_cli("report", f, "--today", "2026-11-16")
+>       assert p.returncode == 2 and p.stdout == b"" and b"1" in p.stderr and b"Traceback" not in p.stderr
+E       assert (2 == 2 and b'' == b''
+E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...r=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n").returncode
+E         )
+E         Use -v to get more diff and b'1' in b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n"
+E        +  and   b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n" = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...r=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n").stderr
+
+tests/test_report.py:107: AssertionError
+_______________________ test_cli_end_to_end_with_extract _______________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-5/test_cli_end_to_end_with_extra0')
+
+    def test_cli_end_to_end_with_extract(tmp_path):
+        from conftest import MEETINGS, ROOT
+        out = tmp_path / "result.jsonl"
+        env = {"ACTIONS_LLM": "mock", "ACTIONS_MOCK_FILE": str(ROOT / "mock" / "mock-llm.json")}
+>       assert run_cli("extract", MEETINGS, "--out", out, env_extra=env).returncode == 3
+E       assert 2 == 3
+E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/Users/tateru/Desktop...=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'extract' (choose from 'validate')\n").returncode
+E        +    where CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/Users/tateru/Desktop...=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'extract' (choose from 'validate')\n") = run_cli('extract', PosixPath('/Users/tateru/Desktop/光寶/meetings.jsonl'), '--out', PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-5/test_cli_end_to_end_with_extra0/result.jsonl'), env_extra={'ACTIONS_LLM': 'mock', 'ACTIONS_MOCK_FILE': '/Users/tateru/Desktop/光寶/mock/mock-llm.json'})
+
+tests/test_report.py:114: AssertionError
+_____________________________ test_cli_serve_mock ______________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-5/test_cli_serve_mock0')
+
+    def test_cli_serve_mock(tmp_path):
+        import os
+        port = free_port()
+        env = {k: v for k, v in os.environ.items() if not k.startswith(("LLM_", "ACTIONS_"))}
+        env.update({"PYTHONPATH": str(ROOT), "ACTIONS_LLM": "mock",
+                    "ACTIONS_MOCK_FILE": str(ROOT / "mock" / "mock-llm.json")})
+        proc = subprocess.Popen([sys.executable, "-m", "actions", "serve", "--port", str(port)],
+                                cwd=tmp_path, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        try:
+            for _ in range(100):
+                try:
+                    status, body = req(port, "GET", "/health")
+                    break
+                except (ConnectionRefusedError, OSError):
+                    time.sleep(0.1)
+            else:
+>               pytest.fail("server did not start")
+E               Failed: server did not start
+
+tests/test_server.py:177: Failed
+_________________________ test_cli_serve_no_key_exit_4 _________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-5/test_cli_serve_no_key_exit_40')
+
+    def test_cli_serve_no_key_exit_4(tmp_path):
+        from conftest import run_cli
+        p = run_cli("serve", "--port", str(free_port()), cwd=tmp_path)
+>       assert p.returncode == 4 and p.stdout == b"" and b"Traceback" not in p.stderr
+E       assert (2 == 4)
+E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'serve', '--port', '58803'], retu...rr=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'serve' (choose from 'validate')\n").returncode
+
+tests/test_server.py:192: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_report.py::test_counts_and_boundaries - NotImplementedError
+FAILED tests/test_report.py::test_failed_excluded_and_unassigned_last - NotIm...
+FAILED tests/test_report.py::test_sorting_overdue_total_codepoint - NotImplem...
+FAILED tests/test_report.py::test_all_failed_and_empty - NotImplementedError
+FAILED tests/test_report.py::test_cli_ok - assert 2 == 0
+FAILED tests/test_report.py::test_cli_empty_file - assert 2 == 0
+FAILED tests/test_report.py::test_cli_blank_lines_ok - assert (2 == 0)
+FAILED tests/test_report.py::test_cli_missing_file_exit_1 - assert (2 == 1)
+FAILED tests/test_report.py::test_cli_bad_json_line_exit_2_reports_line - ass...
+FAILED tests/test_report.py::test_cli_bad_structure_exit_2[[1,2]] - assert (2...
+FAILED tests/test_report.py::test_cli_bad_structure_exit_2[{"meeting_id": "M001", "status": "ok", "items": "x"}]
+FAILED tests/test_report.py::test_cli_bad_structure_exit_2[{"meeting_id": "M001", "status": "ok", "items": [{"owner": "\\u7532", "due": "11/06"}]}]
+FAILED tests/test_report.py::test_cli_end_to_end_with_extract - assert 2 == 3
+FAILED tests/test_server.py::test_cli_serve_mock - Failed: server did not start
+FAILED tests/test_server.py::test_cli_serve_no_key_exit_4 - assert (2 == 4)
+ERROR tests/test_server.py::test_health - NotImplementedError
+ERROR tests/test_server.py::test_extract_ok_same_as_cli_row - NotImplementedE...
+ERROR tests/test_server.py::test_extract_same_id_twice_not_duplicate - NotImp...
+ERROR tests/test_server.py::test_extract_not_json_400[] - NotImplementedError
+ERROR tests/test_server.py::test_extract_not_json_400[{bad] - NotImplementedE...
+ERROR tests/test_server.py::test_extract_not_json_400[[1,2]] - NotImplemented...
+ERROR tests/test_server.py::test_extract_not_json_400["str"] - NotImplemented...
+ERROR tests/test_server.py::test_extract_not_json_400[null] - NotImplementedE...
+ERROR tests/test_server.py::test_extract_not_json_400[\xff\xfe] - NotImplemen...
+ERROR tests/test_server.py::test_extract_wrong_content_type_still_parsed - No...
+ERROR tests/test_server.py::test_extract_validation_422 - NotImplementedError
+ERROR tests/test_server.py::test_extract_missing_field_422 - NotImplementedError
+ERROR tests/test_server.py::test_extract_llm_failed_502 - NotImplementedError
+ERROR tests/test_server.py::test_extract_unknown_mock_id_502 - NotImplemented...
+ERROR tests/test_server.py::test_not_found[GET-/nope] - NotImplementedError
+ERROR tests/test_server.py::test_not_found[POST-/nope] - NotImplementedError
+ERROR tests/test_server.py::test_not_found[GET-/extract/x] - NotImplementedError
+ERROR tests/test_server.py::test_method_not_allowed[GET-/extract] - NotImplem...
+ERROR tests/test_server.py::test_method_not_allowed[PUT-/extract] - NotImplem...
+ERROR tests/test_server.py::test_method_not_allowed[DELETE-/health] - NotImpl...
+ERROR tests/test_server.py::test_method_not_allowed[PATCH-/extract] - NotImpl...
+ERROR tests/test_server.py::test_method_not_allowed[POST-/health] - NotImplem...
+ERROR tests/test_server.py::test_huge_body_413_and_server_survives - NotImple...
+ERROR tests/test_server.py::test_bad_content_length_400 - NotImplementedError
+ERROR tests/test_server.py::test_concurrent_requests - NotImplementedError
+15 failed, 8 passed, 25 errors in 11.40s
