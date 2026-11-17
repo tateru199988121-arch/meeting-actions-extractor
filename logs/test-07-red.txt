@@ -1,0 +1,145 @@
+FFFFFFFFF.                                                               [100%]
+=================================== FAILURES ===================================
+_______________________ test_diff_by_meeting_owner_task ________________________
+
+    def test_diff_by_meeting_owner_task():
+>       out = diff_results(OLD, NEW)
+
+tests/test_bonus_web_diff.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+old_rows = [{'error': None, 'items': [{'due': '2026-11-06', 'owner': '甲', 'priority': 'medium', 'task': '寫報告'}, {'due': None, 'ow...'items': [{'due': None, 'owner': None, 'priority': 'low', 'task': '網路佈線'}], 'meeting_id': 'M002', 'status': 'ok', ...}]
+new_rows = [{'error': None, 'items': [{'due': '2026-11-20', 'owner': '甲', 'priority': 'medium', 'task': '寫報告'}, {'due': None, 'ow...e, 'items': [{'due': None, 'owner': '丁', 'priority': 'low', 'task': '回信'}], 'meeting_id': 'M003', 'status': 'ok', ...}]
+
+    def diff_results(old_rows: List[Dict[str, Any]], new_rows: List[Dict[str, Any]]) -> Dict[str, Any]:
+        """以 meeting_id + owner + task 判定同一件；回傳 {"added": [...], "removed": [...]}。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/diff.py:7: NotImplementedError
+_________________________ test_diff_identical_is_empty _________________________
+
+    def test_diff_identical_is_empty():
+>       assert diff_results(OLD, OLD) == {"added": [], "removed": []}
+
+tests/test_bonus_web_diff.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+old_rows = [{'error': None, 'items': [{'due': '2026-11-06', 'owner': '甲', 'priority': 'medium', 'task': '寫報告'}, {'due': None, 'ow...'items': [{'due': None, 'owner': None, 'priority': 'low', 'task': '網路佈線'}], 'meeting_id': 'M002', 'status': 'ok', ...}]
+new_rows = [{'error': None, 'items': [{'due': '2026-11-06', 'owner': '甲', 'priority': 'medium', 'task': '寫報告'}, {'due': None, 'ow...'items': [{'due': None, 'owner': None, 'priority': 'low', 'task': '網路佈線'}], 'meeting_id': 'M002', 'status': 'ok', ...}]
+
+    def diff_results(old_rows: List[Dict[str, Any]], new_rows: List[Dict[str, Any]]) -> Dict[str, Any]:
+        """以 meeting_id + owner + task 判定同一件；回傳 {"added": [...], "removed": [...]}。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/diff.py:7: NotImplementedError
+_____________________ test_diff_failed_rows_have_no_items ______________________
+
+    def test_diff_failed_rows_have_no_items():
+        old = [row("M001", [it("甲", "寫報告")])]
+        new = [row("M001", [], status="failed")]
+>       assert diff_results(old, new)["removed"] == [{"meeting_id": "M001", "owner": "甲", "task": "寫報告",
+                                                       "due": None, "priority": "low"}]
+
+tests/test_bonus_web_diff.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+old_rows = [{'error': None, 'items': [{'due': None, 'owner': '甲', 'priority': 'low', 'task': '寫報告'}], 'meeting_id': 'M001', 'status': 'ok', ...}]
+new_rows = [{'error': None, 'items': [], 'meeting_id': 'M001', 'status': 'failed', ...}]
+
+    def diff_results(old_rows: List[Dict[str, Any]], new_rows: List[Dict[str, Any]]) -> Dict[str, Any]:
+        """以 meeting_id + owner + task 判定同一件；回傳 {"added": [...], "removed": [...]}。"""
+>       raise NotImplementedError
+E       NotImplementedError
+
+actions/diff.py:7: NotImplementedError
+___________________________ test_cli_diff_exit_codes ___________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-31/test_cli_diff_exit_codes0')
+
+    def test_cli_diff_exit_codes(tmp_path):
+        a = write_jsonl(tmp_path / "a.jsonl", OLD)
+        b = write_jsonl(tmp_path / "b.jsonl", NEW)
+        p = run_cli("diff", a, a)
+>       assert p.returncode == 0 and stdout_json(p) == {"added": [], "removed": []}
+E       assert (2 == 0)
+E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'diff', '/private/var/folders/zk/...e} ...\nCMD: error: argument command: invalid choice: 'diff' (choose from 'validate', 'extract', 'report', 'serve')\n").returncode
+
+tests/test_bonus_web_diff.py:55: AssertionError
+__________________________ test_cli_diff_empty_files ___________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-31/test_cli_diff_empty_files0')
+
+    def test_cli_diff_empty_files(tmp_path):
+        a = tmp_path / "a.jsonl"
+        a.write_bytes(b"")
+        b = write_jsonl(tmp_path / "b.jsonl", OLD)
+        p = run_cli("diff", a, a)
+>       assert p.returncode == 0 and stdout_json(p) == {"added": [], "removed": []}
+E       assert (2 == 0)
+E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'diff', '/private/var/folders/zk/...e} ...\nCMD: error: argument command: invalid choice: 'diff' (choose from 'validate', 'extract', 'report', 'serve')\n").returncode
+
+tests/test_bonus_web_diff.py:67: AssertionError
+______________________ test_cli_diff_missing_file_exit_1 _______________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-31/test_cli_diff_missing_file_exi0')
+
+    def test_cli_diff_missing_file_exit_1(tmp_path):
+        a = write_jsonl(tmp_path / "a.jsonl", OLD)
+        p = run_cli("diff", a, tmp_path / "nope.jsonl")
+>       assert p.returncode == 1 and p.stdout == b"" and p.stderr.strip() and b"Traceback" not in p.stderr
+E       assert (2 == 1)
+E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'diff', '/private/var/folders/zk/...e} ...\nCMD: error: argument command: invalid choice: 'diff' (choose from 'validate', 'extract', 'report', 'serve')\n").returncode
+
+tests/test_bonus_web_diff.py:75: AssertionError
+________________________ test_cli_diff_bad_json_exit_2 _________________________
+
+tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-31/test_cli_diff_bad_json_exit_20')
+
+    def test_cli_diff_bad_json_exit_2(tmp_path):
+        a = write_jsonl(tmp_path / "a.jsonl", OLD)
+        b = write_jsonl(tmp_path / "b.jsonl", ["{broken"])
+        p = run_cli("diff", a, b)
+>       assert p.returncode == 2 and p.stdout == b"" and b"1" in p.stderr and b"Traceback" not in p.stderr
+E       assert (2 == 2 and b'' == b''
+E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'diff', '/private/var/folders/zk/...e} ...\nCMD: error: argument command: invalid choice: 'diff' (choose from 'validate', 'extract', 'report', 'serve')\n").returncode
+E         )
+E         Use -v to get more diff and b'1' in b"usage: CMD [-h] {validate,extract,report,serve} ...\nCMD: error: argument command: invalid choice: 'diff' (choose from 'validate', 'extract', 'report', 'serve')\n"
+E        +  and   b"usage: CMD [-h] {validate,extract,report,serve} ...\nCMD: error: argument command: invalid choice: 'diff' (choose from 'validate', 'extract', 'report', 'serve')\n" = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'diff', '/private/var/folders/zk/...e} ...\nCMD: error: argument command: invalid choice: 'diff' (choose from 'validate', 'extract', 'report', 'serve')\n").stderr
+
+tests/test_bonus_web_diff.py:82: AssertionError
+_______________________________ test_index_html ________________________________
+
+port = 61005
+
+    def test_index_html(port):
+        status, ct, body = get(port, "/")
+>       assert status == 200 and ct == "text/html; charset=utf-8"
+E       assert (404 == 200)
+
+tests/test_bonus_web_diff.py:111: AssertionError
+----------------------------- Captured stderr call -----------------------------
+127.0.0.1 - "GET / HTTP/1.1" 404 -
+_________________________ test_index_with_query_string _________________________
+
+port = 61007
+
+    def test_index_with_query_string(port):
+>       assert get(port, "/?x=1")[0] == 200
+E       assert 404 == 200
+
+tests/test_bonus_web_diff.py:121: AssertionError
+----------------------------- Captured stderr call -----------------------------
+127.0.0.1 - "GET /?x=1 HTTP/1.1" 404 -
+=========================== short test summary info ============================
+FAILED tests/test_bonus_web_diff.py::test_diff_by_meeting_owner_task - NotImp...
+FAILED tests/test_bonus_web_diff.py::test_diff_identical_is_empty - NotImplem...
+FAILED tests/test_bonus_web_diff.py::test_diff_failed_rows_have_no_items - No...
+FAILED tests/test_bonus_web_diff.py::test_cli_diff_exit_codes - assert (2 == 0)
+FAILED tests/test_bonus_web_diff.py::test_cli_diff_empty_files - assert (2 == 0)
+FAILED tests/test_bonus_web_diff.py::test_cli_diff_missing_file_exit_1 - asse...
+FAILED tests/test_bonus_web_diff.py::test_cli_diff_bad_json_exit_2 - assert (...
+FAILED tests/test_bonus_web_diff.py::test_index_html - assert (404 == 200)
+FAILED tests/test_bonus_web_diff.py::test_index_with_query_string - assert 40...
+9 failed, 1 passed in 1.91s
