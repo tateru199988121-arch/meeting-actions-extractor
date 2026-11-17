@@ -1,4 +1,5 @@
 """LLM 介面層。SDK 延遲載入，重試由 extract 控制。"""
+import hashlib
 import json
 import sys
 import threading
@@ -17,6 +18,12 @@ class MockLLM:
     """每筆會議各自依序消耗 mock 回應，錯誤延後至呼叫時回報。"""
 
     def __init__(self, path: str):
+        self.cache_identity = "mock:unreadable"
+        try:
+            with open(path, "rb") as source:
+                self.cache_identity = "mock:" + hashlib.sha256(source.read()).hexdigest()
+        except OSError:
+            pass
         self._lock = threading.Lock()
         self._responses = {}
         self._counts = {}
@@ -64,6 +71,7 @@ class AnthropicLLM:
     """Anthropic Messages API adapter."""
 
     def __init__(self, api_key, model, base_url=None, timeout=30):
+        self.cache_identity = "anthropic:{}:{}".format(model, base_url or "")
         self.model = model
         try:
             from anthropic import Anthropic
@@ -91,6 +99,7 @@ class OpenAILLM:
     """OpenAI Chat Completions API adapter."""
 
     def __init__(self, api_key, model, base_url=None, timeout=30):
+        self.cache_identity = "openai:{}:{}".format(model, base_url or "")
         self.model = model
         try:
             from openai import OpenAI

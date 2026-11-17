@@ -5,12 +5,14 @@ import os
 import re
 import sys
 import tempfile
+from contextlib import ExitStack
 from datetime import date
 from typing import List, Optional
 
 from dotenv import load_dotenv
 
-from actions.extract import extract_record
+from actions.cache import ResultCache
+from actions.extract import run_extract
 from actions.io_utils import print_json, read_lines
 from actions.llm import ConfigError, build_client
 from actions.report import ReportInputError, build_report, parse_result_lines
@@ -45,7 +47,25 @@ def _run_extract(args: argparse.Namespace) -> int:
         return 4
 
     validation = validate_lines(lines)
-    rows = [extract_record(record, client) for record in validation.valid_records]
+    with ExitStack() as stack:
+        usage_log = None
+        if args.log is not None:
+            try:
+                usage_log = stack.enter_context(open(args.log, "w", encoding="utf-8"))
+            except OSError as exc:
+                _print_error("cannot write {}: {}".format(args.log, exc))
+                return 1
+
+        def on_call(event):
+            # run_extract 的鎖同時保護計數與這個回呼的寫入、flush。
+            if usage_log is not None:
+                usage_log.write(json.dumps(event, ensure_ascii=False, allow_nan=False) + "\n")
+                usage_log.flush()
+
+        cache = None if args.no_cache else ResultCache(
+            os.environ.get("ACTIONS_CACHE_DIR", os.path.join(os.getcwd(), ".actions-cache")))
+        rows, llm_calls = run_extract(validation.valid_records, client, workers=args.workers,
+                                     cache=cache, on_call=on_call)
     temporary_path = None
     try:
         output_path = os.path.abspath(args.out)
@@ -69,7 +89,7 @@ def _run_extract(args: argparse.Namespace) -> int:
 
     failed = sum(row["status"] == "failed" for row in rows)
     print_json({"processed": len(rows), "ok": len(rows) - failed, "failed": failed,
-                "skipped_invalid": len(validation.summary["invalid"])})
+                "skipped_invalid": len(validation.summary["invalid"]), "llm_calls": llm_calls})
     return 3 if failed else 0
 
 
@@ -132,6 +152,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     extract_parser = commands.add_parser("extract", help="使用 LLM 抽取有效會議的待辦事項")
     extract_parser.add_argument("input", help="輸入 JSONL 檔案")
     extract_parser.add_argument("--out", required=True, help="輸出 JSONL 檔案")
+    extract_parser.add_argument("--workers", type=int, default=1, help="並行數（1–8）")
+    extract_parser.add_argument("--no-cache", action="store_true", help="停用結果快取")
+    extract_parser.add_argument("--log", help="LLM 呼叫紀錄 JSONL 檔案")
     extract_parser.set_defaults(handler=_run_extract)
 
     report_parser = commands.add_parser("report", help="依負責人統計待辦事項")
@@ -144,6 +167,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     serve_parser.set_defaults(handler=_run_serve)
 
     args = parser.parse_args(argv)
+    if args.command == "extract" and not 1 <= args.workers <= 8:
+        _print_error("--workers must be between 1 and 8")
+        return 2
     if args.command == "serve" and not 0 <= args.port <= 65535:
         parser.error("--port must be between 0 and 65535")
     try:

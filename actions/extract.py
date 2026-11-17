@@ -1,11 +1,16 @@
 """驗證 LLM 回應並依會議原文校正待辦事項。"""
+import hashlib
 import json
 import re
 import sys
+import threading
+import time
 import unicodedata
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, Iterable, List, Optional, Tuple
 
+from actions.cache import ResultCache
 from actions.deadline import resolve_due
 from actions.io_utils import loads_strict
 from actions.llm import LLMError
@@ -184,17 +189,33 @@ def _postprocess(record: Dict[str, Any], parsed: List[Dict[str, Any]]) -> Tuple[
     return items, warnings
 
 
-def extract_record(record: Dict[str, Any], client: Any, max_attempts: int = 3) -> Dict[str, Any]:
+def extract_record(record: Dict[str, Any], client: Any, max_attempts: int = 3,
+                   on_call: Optional[Callable[[Dict[str, Any]], None]] = None) -> Dict[str, Any]:
     """回傳結果檔的一行：meeting_id、status、items、warnings、error。"""
     meeting_id = record["id"]
     system, user = build_prompt(record)
     last_error = "no attempts allowed"
     for attempt in range(1, max_attempts + 1):
+        error = None
+        ok = False
+        started = time.perf_counter()
         try:
-            raw = client.complete(meeting_id, system, user)
+            try:
+                raw = client.complete(meeting_id, system, user)
+            finally:
+                latency_ms = int(round((time.perf_counter() - started) * 1000))
             parsed = parse_response(raw)
-        except (LLMError, ResponseError) as exc:
-            last_error = str(exc) or type(exc).__name__
+            ok = True
+        except Exception as exc:
+            error = str(exc) or type(exc).__name__
+            if not isinstance(exc, (LLMError, ResponseError)):
+                raise
+        finally:
+            if on_call is not None:
+                on_call({"meeting_id": meeting_id, "attempt": attempt,
+                         "latency_ms": latency_ms, "ok": ok, "error": error})
+        if error is not None:
+            last_error = error
             message = "{} attempt {}: {}".format(meeting_id, attempt, last_error)
             print(message.replace("\r", " ").replace("\n", " "), file=sys.stderr)
             continue
@@ -202,3 +223,42 @@ def extract_record(record: Dict[str, Any], client: Any, max_attempts: int = 3) -
         return {"meeting_id": meeting_id, "status": "ok", "items": items, "warnings": warnings, "error": None}
     return {"meeting_id": meeting_id, "status": "failed", "items": [], "warnings": [],
             "error": "LLM_FAILED after {} attempts: {}".format(max_attempts, last_error)}
+
+
+def run_extract(records: Iterable[Dict[str, Any]], client: Any, workers: int = 1,
+                cache: Optional[ResultCache] = None,
+                on_call: Optional[Callable[[Dict[str, Any]], None]] = None
+                ) -> Tuple[List[Dict[str, Any]], int]:
+    """在 worker 內查快取、抽取，依輸入順序收集結果並統計實際呼叫。"""
+    if not 1 <= workers <= 8:
+        raise ValueError("--workers must be between 1 and 8")
+    llm_calls = 0
+    call_lock = threading.Lock()
+
+    def record_call(event: Dict[str, Any]) -> None:
+        nonlocal llm_calls
+        with call_lock:
+            llm_calls += 1
+            if on_call is not None:
+                on_call(event)
+
+    def extract(record: Dict[str, Any]) -> Dict[str, Any]:
+        key = None
+        if cache is not None:
+            payload = {"record": record, "prompt": build_prompt(record)[0],
+                       "llm": getattr(client, "cache_identity", type(client).__name__)}
+            key = hashlib.sha256(json.dumps(
+                payload, sort_keys=True, ensure_ascii=False, separators=(",", ":"),
+                allow_nan=False,
+            ).encode("utf-8")).hexdigest()
+            cached = cache.get(key)
+            if cached is not None and cached.get("status") == "ok":
+                return cached
+        row = extract_record(record, client, on_call=record_call)
+        if cache is not None and row["status"] == "ok":
+            cache.put(key, row)
+        return row
+
+    with ThreadPoolExecutor(max_workers=workers) as executor:
+        rows = list(executor.map(extract, records))
+    return rows, llm_calls
