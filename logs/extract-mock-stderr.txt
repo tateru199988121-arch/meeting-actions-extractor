@@ -1,0 +1,5 @@
+M017 attempt 1: invalid JSON: Expecting value: line 1 column 1 (char 0)
+M017 attempt 2: invalid JSON: Expecting value: line 1 column 12 (char 11)
+M026 attempt 1: invalid JSON: Expecting value: line 1 column 1 (char 0)
+M026 attempt 2: item 1: missing owner, task, due or priority
+M026 attempt 3: empty response

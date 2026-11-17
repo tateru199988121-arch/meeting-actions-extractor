@@ -1,0 +1,20 @@
+$ curl -si localhost:8766/health
+HTTP/1.0 200 OK
+Content-Type: application/json; charset=utf-8
+{"status": "ok"}
+
+$ curl -s -X POST localhost:8766/extract --data-binary "$(sed -n 1p meetings.jsonl)"
+{"meeting_id": "M001", "status": "ok", "items": [{"owner": "李佳穎", "task": "交付行動版切版", "due": "2026-11-06", "priority": "medium"}, {"owner": "陳志豪", "task": "整理舊頁面轉址清單", "due": "2026-11-11", "priority": "medium"}, {"owner": "王小明", "task": "跟法務確認隱私權條款", "due": null, "priority": "low"}], "warnings": [], "error": null}
+HTTP 200
+$ curl -s -X POST localhost:8766/extract -d "{bad"
+{"errors": ["INVALID_JSON"]}
+HTTP 400
+$ curl -s -X POST localhost:8766/extract --data-binary "$(sed -n 12p meetings.jsonl)"
+{"errors": ["EMPTY_NOTES"]}
+HTTP 422
+$ curl -s -X POST localhost:8766/extract --data-binary "$(sed -n 26p meetings.jsonl)"
+{"error": "LLM_FAILED"}
+HTTP 502
+$ curl -s localhost:8766/nope
+{"error": "NOT_FOUND"}
+HTTP 404

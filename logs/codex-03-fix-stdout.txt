@@ -1,0 +1,287 @@
+OpenAI Codex v0.169.0
+--------
+workdir: /Users/tateru/Desktop/光寶
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 01a1e9af-2d5e-70e2-9416-5280e9495c68
+--------
+user
+# Codex 任務單 03-fix：serve 併發連線被 reset
+
+失敗測試：`tests/test_server.py::test_concurrent_requests`（10 個 thread 同時送 20 個 POST /extract）→ `ConnectionResetError: [Errno 54]`。
+
+根因（Claude 已診斷）：`ThreadingHTTPServer` 預設 `request_queue_size = 5`，macOS listen backlog 滿了直接 reset。
+
+修法：在 `actions/server.py` 定義子類別（例如 `class _Server(ThreadingHTTPServer)`），設 `request_queue_size = 128`、`daemon_threads = True`、`allow_reuse_address = True`，`create_server` 改用它。不要改其他行為。
+
+可以改：`actions/server.py`。不准改：`tests/` 與其他檔案。用 `.venv/bin/python`，Python 3.9 相容。
+你的沙箱不能綁 port，server 測試由 Claude 在外面跑；你只需確認 `.venv/bin/python -m pytest tests/test_report.py tests/test_validate.py tests/test_extract.py tests/test_deadline.py -q` 仍全綠。
+
+不要 commit，完成後回報改了哪些檔案與測試輸出。
+
+codex
+我會先確認 `server.py`；目前環境為唯讀，可能無法套用修改。我會檢查現況並執行指定的回歸測試。
+
+exec
+/bin/zsh -lc 'cat actions/server.py; git status --short' in /Users/tateru/Desktop/光寶
+ succeeded in 0ms:
+"""功能 4：使用標準函式庫提供會議待辦擷取 HTTP API。"""
+import json
+import re
+import sys
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from typing import Any
+
+from actions.extract import extract_record
+from actions.validate import validate_record
+
+
+class _Handler(BaseHTTPRequestHandler):
+    def log_message(self, format: str, *args: Any) -> None:
+        message = format % args
+        print("{} - {}".format(self.address_string(), message.replace("\r", " ").replace("\n", " ")),
+              file=sys.stderr)
+
+    def _send_json(self, status: int, obj: Any) -> None:
+        body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(body)
+
+    def _discard_body(self, length: int) -> None:
+        """分塊丟棄超大 body，讓正在傳送的 client 可正常收到 413。"""
+        previous_timeout = self.connection.gettimeout()
+        self.connection.settimeout(1)
+        try:
+            while length:
+                chunk = self.rfile.read(min(length, 65536))
+                if not chunk:
+                    break
+                length -= len(chunk)
+        except OSError:
+            pass
+        finally:
+            self.connection.settimeout(previous_timeout)
+
+    def _extract(self) -> None:
+        raw_length = self.headers.get("Content-Length", "0")
+        try:
+            if re.fullmatch(r"[0-9]+", raw_length) is None:
+                raise ValueError("invalid Content-Length")
+            length = int(raw_length)
+        except ValueError:
+            self.close_connection = True
+            self._send_json(400, {"errors": ["INVALID_JSON"]})
+            return
+        if length > 1_048_576:
+            self.close_connection = True
+            self._send_json(413, {"error": "PAYLOAD_TOO_LARGE"})
+            self._discard_body(length)
+            return
+        try:
+            body = self.rfile.read(length)
+            obj = json.loads(body.decode("utf-8"))
+        except (UnicodeError, ValueError, RecursionError):
+            self._send_json(400, {"errors": ["INVALID_JSON"]})
+            return
+        if not isinstance(obj, dict):
+            self._send_json(400, {"errors": ["INVALID_JSON"]})
+            return
+        errors = validate_record(obj)
+        if errors:
+            self._send_json(422, {"errors": errors})
+            return
+        row = extract_record(obj, self.server.client)
+        if row["status"] == "failed":
+            self._send_json(502, {"error": "LLM_FAILED"})
+        else:
+            self._send_json(200, row)
+
+    def _dispatch(self) -> None:
+        try:
+            path = self.path.split("?", 1)[0]
+            method = "GET" if self.command == "HEAD" else self.command
+            if path == "/health":
+                if method == "GET":
+                    self._send_json(200, {"status": "ok"})
+                else:
+                    self._send_json(405, {"error": "METHOD_NOT_ALLOWED"})
+            elif path == "/extract":
+                if method == "POST":
+                    self._extract()
+                else:
+                    self._send_json(405, {"error": "METHOD_NOT_ALLOWED"})
+            else:
+                self._send_json(404, {"error": "NOT_FOUND"})
+        except Exception as exc:
+            self.close_connection = True
+            self.log_error("unexpected error: %s", exc)
+            self._send_json(500, {"error": "INTERNAL_ERROR"})
+
+    do_GET = _dispatch
+    do_POST = _dispatch
+    do_PUT = _dispatch
+    do_DELETE = _dispatch
+    do_PATCH = _dispatch
+    do_HEAD = _dispatch
+    do_OPTIONS = _dispatch
+
+
+def create_server(host: str, port: int, client: Any) -> ThreadingHTTPServer:
+    """建立（尚未啟動的）伺服器；client 為 LLM client。"""
+    server = ThreadingHTTPServer((host, port), _Handler)
+    server.daemon_threads = True
+    server.client = client
+    return server
+git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+git: error: couldn't create cache file '/tmp/xcrun_db-kFSDQSK6' (errno=Operation not permitted)
+git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+git: error: couldn't create cache file '/tmp/xcrun_db-lIwV4ENM' (errno=Operation not permitted)
+ M actions/cli.py
+ M actions/report.py
+ M actions/server.py
+ M todo.md
+?? README.md
+?? handoff/codex-task-03-fix.md
+?? handoff/codex-task-03.md
+?? logs/codex-01-stdout.txt
+?? logs/codex-02-stdout.txt
+?? logs/codex-03-fix-stdout.txt
+?? logs/codex-03-fix.md
+?? logs/codex-03-stdout.txt
+?? logs/codex-03.md
+?? logs/real-api-01.txt
+
+exec
+/bin/zsh -lc '.venv/bin/python -B -m pytest tests/test_report.py tests/test_validate.py tests/test_extract.py tests/test_deadline.py -q -p no:cacheprovider' in /Users/tateru/Desktop/光寶
+ exited 1 in 103ms:
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 197, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/pytest/__main__.py", line 9, in <module>
+    raise SystemExit(pytest.console_main())
+  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/config/__init__.py", line 201, in console_main
+    code = main()
+  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/config/__init__.py", line 156, in main
+    config = _prepareconfig(args, plugins)
+  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/config/__init__.py", line 342, in _prepareconfig
+    config = pluginmanager.hook.pytest_cmdline_parse(
+  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/pluggy/_hooks.py", line 512, in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/pluggy/_manager.py", line 120, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/pluggy/_callers.py", line 167, in _multicall
+    raise exception
+  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/pluggy/_callers.py", line 139, in _multicall
+    teardown.throw(exception)
+  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/helpconfig.py", line 112, in pytest_cmdline_parse
+    config = yield
+  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/pluggy/_callers.py", line 121, in _multicall
+    res = hook_impl.function(*args)
+  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/config/__init__.py", line 1146, in pytest_cmdline_parse
+    self.parse(args)
+  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/config/__init__.py", line 1527, in parse
+    self._preparse(args, addopts=addopts)
+  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/config/__init__.py", line 1431, in _preparse
+    self.hook.pytest_load_initial_conftests(
+  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/pluggy/_hooks.py", line 512, in __call__
+    return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
+  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/pluggy/_manager.py", line 120, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/pluggy/_callers.py", line 167, in _multicall
+    raise exception
+  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/pluggy/_callers.py", line 139, in _multicall
+    teardown.throw(exception)
+  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/warnings.py", line 129, in pytest_load_initial_conftests
+    return (yield)
+  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/pluggy/_callers.py", line 116, in _multicall
+    next(function_gen)  # first yield
+  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/capture.py", line 170, in pytest_load_initial_conftests
+    capman.start_global_capturing()
+  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/capture.py", line 773, in start_global_capturing
+    self._global_capturing = _get_multicapture(self._method)
+  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/capture.py", line 714, in _get_multicapture
+    return MultiCapture(in_=FDCapture(0), out=FDCapture(1), err=FDCapture(2))
+  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/capture.py", line 493, in __init__
+    TemporaryFile(buffering=0),
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/tempfile.py", line 581, in TemporaryFile
+    prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/tempfile.py", line 118, in _sanitize_params
+    dir = gettempdir()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/tempfile.py", line 287, in gettempdir
+    tempdir = _get_default_tempdir()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/tempfile.py", line 219, in _get_default_tempdir
+    raise FileNotFoundError(_errno.ENOENT,
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/tateru/Desktop/光寶']
+
+exec
+/bin/zsh -lc ".venv/bin/python -B -c 'from pathlib import Path
+source = Path(\"actions/server.py\").read_text(encoding=\"utf-8\")
+addition = \"class _Server(ThreadingHTTPServer):\\n    request_queue_size = 128\\n    daemon_threads = True\\n    allow_reuse_address = True\\n\\n\\n\"
+updated = source.replace(\"class _Handler(BaseHTTPRequestHandler):\", addition + \"class _Handler(BaseHTTPRequestHandler):\", 1)
+updated = updated.replace(\"server = ThreadingHTTPServer((host, port), _Handler)\\n    server.daemon_threads = True\", \"server = _Server((host, port), _Handler)\", 1)
+namespace = {\"__name__\": \"actions.server_candidate\"}
+exec(compile(updated, \"actions/server.py\", \"exec\"), namespace)
+server_class = namespace[\"_Server\"]
+assert server_class.request_queue_size == 128
+assert server_class.daemon_threads is True
+assert server_class.allow_reuse_address is True
+print(\"Python 3.9 syntax and class attributes: PASS (in memory only)\")
+'" in /Users/tateru/Desktop/光寶
+ succeeded in 0ms:
+Python 3.9 syntax and class attributes: PASS (in memory only)
+
+codex
+目前沙箱為 **唯讀**，本次未修改檔案、未 commit。已在記憶體確認以下修正通過 Python 3.9 語法與屬性檢查：
+
+```diff
++class _Server(ThreadingHTTPServer):
++    request_queue_size = 128
++    daemon_threads = True
++    allow_reuse_address = True
++
++
+ class _Handler(BaseHTTPRequestHandler):
+```
+
+`create_server` 改為：
+
+```diff
+-    server = ThreadingHTTPServer((host, port), _Handler)
+-    server.daemon_threads = True
++    server = _Server((host, port), _Handler)
+```
+
+回歸測試無法啟動：唯讀環境禁止建立 pytest 暫存檔，輸出為 `FileNotFoundError: No usable temporary directory found`。修正仍待可寫環境套用及驗收。
+tokens used
+63,232
+目前沙箱為 **唯讀**，本次未修改檔案、未 commit。已在記憶體確認以下修正通過 Python 3.9 語法與屬性檢查：
+
+```diff
++class _Server(ThreadingHTTPServer):
++    request_queue_size = 128
++    daemon_threads = True
++    allow_reuse_address = True
++
++
+ class _Handler(BaseHTTPRequestHandler):
+```
+
+`create_server` 改為：
+
+```diff
+-    server = ThreadingHTTPServer((host, port), _Handler)
+-    server.daemon_threads = True
++    server = _Server((host, port), _Handler)
+```
+
+回歸測試無法啟動：唯讀環境禁止建立 pytest 暫存檔，輸出為 `FileNotFoundError: No usable temporary directory found`。修正仍待可寫環境套用及驗收。

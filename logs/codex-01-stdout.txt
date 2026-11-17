@@ -1,0 +1,873 @@
+OpenAI Codex v0.169.0
+--------
+workdir: /Users/tateru/Desktop/光寶
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a1e9a7-0b40-7013-8e7c-c457a37c70f0
+--------
+user
+# Codex 任務單 01：功能 1 `validate`
+
+## 目標需求（照抄題目）
+
+`CMD validate <input.jsonl>`：逐行檢查輸入檔。行號從 1 開始，空白行跳過但仍計入行號。
+
+| 欄位 | 規則 |
+|---|---|
+| `id` | 字串，完全符合 `^M\d{3}$` |
+| `date` | 字串，格式 `YYYY-MM-DD`，且是真實存在的日期 |
+| `title` | 字串，去除前後空白後長度 1–80 |
+| `attendees` | 陣列，至少 1 個元素；每個元素都是去除空白後非空的字串，且不得重複 |
+| `notes` | 字串，去除前後空白後長度 1–2000 |
+
+上表以外的欄位一律忽略，不算錯誤。
+
+錯誤代碼（只能用這些，同一筆所有錯誤都列出，依此順序）：
+`INVALID_JSON`（該行不是合法 JSON 物件，出現時只回報這一個）、`MISSING_FIELD:<欄位>`、`TYPE_ERROR:<欄位>`（id 是字串但不符格式也算）、`INVALID_DATE`、`EMPTY_NOTES`、`EMPTY_ATTENDEES`、`DUPLICATE_ATTENDEE`、`DUPLICATE_ID`（與前面某筆「本身有效」的紀錄 id 相同；第一筆保留，之後都無效）。
+
+stdout：`{"total": 28, "valid": 16, "invalid": [{"line": 8, "id": "M003", "errors": ["DUPLICATE_ID"]}]}`
+`invalid` 依 line 遞增；讀不到 id（缺欄位或 JSON 無效）填 `null`；id 存在但型別錯時原值照填。
+結束碼：0 全部有效；2 至少一筆無效；1 檔案不存在或無法讀取（stdout 為空，stderr 一行錯誤訊息）。
+
+## 要讓哪些測試變綠
+
+`tests/test_validate.py` 全部（validate_record、validate_lines、CLI 子行程測試）。
+
+## 可以改／不准改
+
+- 可以新增或修改：`actions/validate.py`、`actions/cli.py`、`actions/io_utils.py`（新檔）。
+- 不准改：`tests/` 底下任何檔案、`actions/llm.py` 的既有類別名稱、`meetings.jsonl`、`requirements.txt`、`pytest.ini`。
+- 不准新增第三方依賴；只用標準函式庫。**必須相容 Python 3.9**（不可用 `match`、`X | Y` 型別語法等 3.10+ 功能）。
+
+## 介面與細節決定（照做）
+
+`actions/validate.py`（簽名已在檔案裡，不准改簽名）：
+
+- `validate_record(obj) -> List[str]`：不含 `DUPLICATE_ID`。`obj` 不是 dict（陣列、字串、數字、null、布林）→ `["INVALID_JSON"]`。
+  - 先列 `MISSING_FIELD`（依 id、date、title、attendees、notes 順序），再列 `TYPE_ERROR`（同順序），再 `INVALID_DATE`、`EMPTY_NOTES`、`EMPTY_ATTENDEES`、`DUPLICATE_ATTENDEE`。
+  - 欄位存在但值為 null／錯型別 → `TYPE_ERROR:<欄位>`（不是 MISSING）。注意 Python `bool` 不是字串也不是 list。
+  - `id`：必須是 str 且 `re.fullmatch(r"M[0-9]{3}", id)`（只接受 ASCII 數字，`"M001\n"`、全形、阿拉伯數字都不行），否則 `TYPE_ERROR:id`。
+  - `date`：非 str → `TYPE_ERROR:date`；str 但不符 `[0-9]{4}-[0-9]{2}-[0-9]{2}`（fullmatch）或日期不存在 → `INVALID_DATE`。
+  - `title`：非 str，或 strip 後長度不在 1–80 → `TYPE_ERROR:title`（題目沒有專屬代碼）。
+  - `notes`：非 str → `TYPE_ERROR:notes`；strip 後空 → `EMPTY_NOTES`；strip 後 > 2000 → `TYPE_ERROR:notes`。
+  - `attendees`：非 list → `TYPE_ERROR:attendees`；空 list → `EMPTY_ATTENDEES`；任一元素非 str 或 strip 後為空 → `TYPE_ERROR:attendees`（只報一次）；元素 strip 後有重複 → `DUPLICATE_ATTENDEE`（有 TYPE_ERROR 時不必再檢查重複）。
+  - 長度以 Python `len()`（碼位）計。
+- `validate_lines(lines) -> ValidationResult`：`lines[i]` 是第 i+1 行字串（不含換行），`None` 代表該行無法以 UTF-8 解碼 → `INVALID_JSON`。
+  - 空字串或只有空白的行跳過，不計入 `total`；`total` = 非空白行數。
+  - 每行 `json.loads`，失敗 → `INVALID_JSON`、id 為 null。
+  - `DUPLICATE_ID`：若 id 是 str 且已在「先前零錯誤紀錄的 id 集合」裡，附加在錯誤清單最後。只有零錯誤的紀錄才加入集合並進 `valid_records`。
+  - `invalid` 每項 `{"line", "id", "errors"}`；id：obj 是 dict 且有 `id` 鍵就填原值（任何型別），否則 null。
+- `actions/io_utils.py`：
+  - `read_lines(path) -> List[Optional[str]]`：二進位讀檔，依 `b"\n"` 切開，每段去掉結尾 `\r`，逐段 UTF-8 解碼（失敗為 None）；第一段若有 UTF-8 BOM 要去掉；檔尾換行產生的最後一個空段要丟掉。檔案不存在、是資料夾或無法讀取時丟出 `OSError`（不要攔下）。
+  - `print_json(obj)`：`json.dumps(obj, ensure_ascii=False)` 加換行，以 UTF-8 bytes 寫到 `sys.stdout.buffer` 並 flush。
+- `actions/cli.py`：`main(argv=None) -> int`，用 argparse 建子指令。這次只需 `validate <input>`；請保留之後再加 `extract`、`report`、`serve` 子指令的結構。CLI 只做接線：讀檔（OSError → stderr 一行 `error: cannot read <path>: <原因>`，回傳 1）、呼叫 `validate_lines`、`print_json(summary)`、回傳 0 或 2。不可印出 Traceback；日誌一律寫 stderr。
+- `python -m actions` 已經會呼叫 `cli.main()`。
+
+## 完成條件
+
+```bash
+.venv/bin/python -m pytest tests/test_validate.py -q
+```
+
+全綠。一律用 `.venv/bin/python` 執行，不要用系統 Python、不要 pip install。實作不准依特定 id 或特定內文寫死分支。
+
+不要 commit，完成後回報改了哪些檔案與測試輸出。
+
+codex
+我會先查看現有介面與測試，再實作驗證邏輯、讀檔與 CLI 接線，最後用指定的 `.venv/bin/python` 執行測試。
+
+exec
+/bin/zsh -lc "pwd; rg --files -g 'AGENTS.md' -g 'actions/**' -g 'tests/test_validate.py' -g 'pytest.ini' -g 'requirements.txt' -g '.venv/pyvenv.cfg'" in /Users/tateru/Desktop/光寶
+ succeeded in 261ms:
+/Users/tateru/Desktop/光寶
+actions/__main__.py
+actions/cli.py
+actions/validate.py
+actions/llm.py
+actions/__init__.py
+tests/test_validate.py
+requirements.txt
+pytest.ini
+
+exec
+/bin/zsh -lc 'for path in /AGENTS.md /Users/AGENTS.md /Users/tateru/AGENTS.md /Users/tateru/Desktop/AGENTS.md /Users/tateru/Desktop/光寶/AGENTS.md; do if [ -f "$path" ]; then cat "$path"; fi; done; rg --files --hidden actions tests -g '"'AGENTS.md'" in /Users/tateru/Desktop/光寶
+ exited 127 in 0ms:
+zsh:1: command not found: rg
+
+exec
+/bin/zsh -lc 'cat actions/validate.py actions/cli.py actions/__main__.py actions/__init__.py tests/test_validate.py' in /Users/tateru/Desktop/光寶
+ succeeded in 0ms:
+"""功能 1：欄位驗證（介面樁，待實作）。"""
+from dataclasses import dataclass, field
+from typing import Any, Dict, List, Optional
+
+
+@dataclass
+class ValidationResult:
+    summary: Dict[str, Any]                      # {"total", "valid", "invalid"}，即 stdout JSON
+    valid_records: List[Dict[str, Any]] = field(default_factory=list)  # 依輸入順序
+
+
+def validate_record(obj: Any) -> List[str]:
+    """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+    raise NotImplementedError
+
+
+def validate_lines(lines: List[Optional[str]]) -> ValidationResult:
+    """lines[i] 是第 i+1 行文字；None 表示該行無法以 UTF-8 解碼。"""
+    raise NotImplementedError
+"""CLI 入口（介面樁，待實作）：只讀參數、組物件、呼叫核心。"""
+from typing import List, Optional
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    raise NotImplementedError
+import sys
+
+from actions.cli import main
+
+sys.exit(main())
+"""actions：會議紀錄待辦事項抽取工具。"""
+"""功能 1：CMD validate <input.jsonl>"""
+import json
+
+import pytest
+
+from conftest import MEETINGS, good, run_cli, stdout_json, write_jsonl
+from actions.validate import validate_lines, validate_record
+
+
+# ---------- validate_record：單筆欄位規則 ----------
+
+def test_valid_record_has_no_errors():
+    assert validate_record(good()) == []
+
+
+def test_extra_fields_ignored():
+    assert validate_record(good(location="台北")) == []
+
+
+@pytest.mark.parametrize("value", [[1, 2], "str", 3, None, True])
+def test_non_object_is_invalid_json(value):
+    assert validate_record(value) == ["INVALID_JSON"]
+
+
+def test_missing_fields_listed_in_field_order():
+    assert validate_record({"title": "x"}) == [
+        "MISSING_FIELD:id", "MISSING_FIELD:date", "MISSING_FIELD:attendees", "MISSING_FIELD:notes"]
+
+
+@pytest.mark.parametrize("bad_id", ["M1000", "m001", "M01", "M0011", "M001\n", 27, None, True, "Ｍ001", "M٠٠١"])
+def test_bad_id_is_type_error(bad_id):
+    assert validate_record(good(id=bad_id)) == ["TYPE_ERROR:id"]
+
+
+@pytest.mark.parametrize("value,expected", [
+    ("2026/11/06", ["INVALID_DATE"]),
+    ("2026-02-30", ["INVALID_DATE"]),
+    ("2026-02-29", ["INVALID_DATE"]),
+    ("2026-1-05", ["INVALID_DATE"]),
+    ("", ["INVALID_DATE"]),
+    (20261106, ["TYPE_ERROR:date"]),
+    (None, ["TYPE_ERROR:date"]),
+])
+def test_bad_date(value, expected):
+    assert validate_record(good(date=value)) == expected
+
+
+def test_leap_day_valid():
+    assert validate_record(good(date="2028-02-29")) == []
+
+
+@pytest.mark.parametrize("title,ok", [("a" * 80, True), ("a" * 81, False), ("  " + "a" * 80 + "  ", True),
+                                      ("   ", False), (12345, False), (None, False), ({"a": 1}, False)])
+def test_title_bounds(title, ok):
+    assert validate_record(good(title=title)) == ([] if ok else ["TYPE_ERROR:title"])
+
+
+@pytest.mark.parametrize("notes,expected", [
+    ("字" * 2000, []),
+    ("字" * 2001, ["TYPE_ERROR:notes"]),
+    ("   ", ["EMPTY_NOTES"]),
+    ("", ["EMPTY_NOTES"]),
+    (None, ["TYPE_ERROR:notes"]),
+    (False, ["TYPE_ERROR:notes"]),
+])
+def test_notes_bounds(notes, expected):
+    assert validate_record(good(notes=notes)) == expected
+
+
+@pytest.mark.parametrize("attendees,expected", [
+    ([], ["EMPTY_ATTENDEES"]),
+    ("王小明, 李佳穎", ["TYPE_ERROR:attendees"]),
+    (["王小明", 3], ["TYPE_ERROR:attendees"]),
+    (["王小明", "  "], ["TYPE_ERROR:attendees"]),
+    (["王小明", ""], ["TYPE_ERROR:attendees"]),
+    (None, ["TYPE_ERROR:attendees"]),
+    (["周子涵", "吳建宏", "周子涵"], ["DUPLICATE_ATTENDEE"]),
+    (["周子涵", " 周子涵 "], ["DUPLICATE_ATTENDEE"]),
+])
+def test_attendees(attendees, expected):
+    assert validate_record(good(attendees=attendees)) == expected
+
+
+def test_multiple_errors_in_table_order():
+    rec = {"id": 5, "date": "2026-13-01", "title": "x", "attendees": [], "notes": " "}
+    assert validate_record(rec) == ["TYPE_ERROR:id", "INVALID_DATE", "EMPTY_NOTES", "EMPTY_ATTENDEES"]
+
+
+# ---------- validate_lines：整檔、行號、重複 id ----------
+
+def lines_of(*rows):
+    return [r if (r is None or isinstance(r, str)) else json.dumps(r, ensure_ascii=False) for r in rows]
+
+
+def test_blank_lines_skipped_but_counted():
+    res = validate_lines(lines_of(good(), "", "   ", "{bad"))
+    assert res.summary == {"total": 2, "valid": 1,
+                           "invalid": [{"line": 4, "id": None, "errors": ["INVALID_JSON"]}]}
+    assert [r["id"] for r in res.valid_records] == ["M001"]
+
+
+def test_undecodable_line_is_invalid_json():
+    res = validate_lines([None])
+    assert res.summary["invalid"] == [{"line": 1, "id": None, "errors": ["INVALID_JSON"]}]
+
+
+def test_duplicate_id_keeps_first_valid():
+    res = validate_lines(lines_of(good(), good(), good()))
+    assert res.summary["valid"] == 1
+    assert res.summary["invalid"] == [
+        {"line": 2, "id": "M001", "errors": ["DUPLICATE_ID"]},
+        {"line": 3, "id": "M001", "errors": ["DUPLICATE_ID"]},
+    ]
+
+
+def test_duplicate_of_invalid_record_is_valid():
+    res = validate_lines(lines_of(good(notes=" "), good()))
+    assert res.summary["valid"] == 1
+    assert res.summary["invalid"] == [{"line": 1, "id": "M001", "errors": ["EMPTY_NOTES"]}]
+    assert res.valid_records[0]["notes"] == good()["notes"]
+
+
+def test_id_null_when_missing_and_raw_when_wrong_type():
+    res = validate_lines(lines_of({"date": "2026-11-02"}, good(id=27)))
+    assert res.summary["invalid"][0]["id"] is None
+    assert res.summary["invalid"][1] == {"line": 2, "id": 27, "errors": ["TYPE_ERROR:id"]}
+
+
+# ---------- CLI ----------
+
+EXPECTED_MEETINGS_INVALID = [
+    {"line": 8, "id": "M003", "errors": ["DUPLICATE_ID"]},
+    {"line": 9, "id": "M009", "errors": ["MISSING_FIELD:notes"]},
+    {"line": 10, "id": "M010", "errors": ["TYPE_ERROR:attendees"]},
+    {"line": 11, "id": "M011", "errors": ["INVALID_DATE"]},
+    {"line": 12, "id": "M012", "errors": ["EMPTY_NOTES"]},
+    {"line": 15, "id": "M015", "errors": ["TYPE_ERROR:title"]},
+    {"line": 16, "id": None, "errors": ["INVALID_JSON"]},
+    {"line": 19, "id": "M019", "errors": ["INVALID_DATE"]},
+    {"line": 20, "id": "M020", "errors": ["MISSING_FIELD:attendees"]},
+    {"line": 23, "id": "M023", "errors": ["EMPTY_ATTENDEES"]},
+    {"line": 24, "id": "M024", "errors": ["DUPLICATE_ATTENDEE"]},
+    {"line": 27, "id": 27, "errors": ["TYPE_ERROR:id"]},
+    {"line": 28, "id": "M013", "errors": ["DUPLICATE_ID"]},
+]
+
+
+def test_cli_meetings_jsonl():
+    before = MEETINGS.read_bytes()
+    p = run_cli("validate", MEETINGS)
+    assert p.returncode == 2
+    assert stdout_json(p) == {"total": 28, "valid": 15, "invalid": EXPECTED_MEETINGS_INVALID}
+    assert MEETINGS.read_bytes() == before, "輸入檔不得被修改"
+
+
+def test_cli_all_valid_exit_0(tmp_path):
+    f = write_jsonl(tmp_path / "a.jsonl", [good(), good(id="M002")])
+    p = run_cli("validate", f)
+    assert p.returncode == 0
+    assert stdout_json(p) == {"total": 2, "valid": 2, "invalid": []}
+
+
+def test_cli_missing_file_exit_1(tmp_path):
+    p = run_cli("validate", tmp_path / "nope.jsonl")
+    assert p.returncode == 1
+    assert p.stdout == b""
+    assert p.stderr.strip() != b""
+    assert b"Traceback" not in p.stderr
+
+
+def test_cli_directory_exit_1(tmp_path):
+    p = run_cli("validate", tmp_path)
+    assert p.returncode == 1 and p.stdout == b"" and b"Traceback" not in p.stderr
+
+
+@pytest.mark.parametrize("content", [b"", b"\n\n  \n"])
+def test_cli_empty_or_blank_file(tmp_path, content):
+    f = tmp_path / "e.jsonl"
+    f.write_bytes(content)
+    p = run_cli("validate", f)
+    assert p.returncode == 0
+    assert stdout_json(p) == {"total": 0, "valid": 0, "invalid": []}
+
+
+def test_cli_non_utf8_and_no_trailing_newline(tmp_path):
+    f = tmp_path / "b.jsonl"
+    f.write_bytes(json.dumps(good(), ensure_ascii=False).encode() + b"\n" + "{\"id\": \"M002\"}".encode("big5") + b"\xff\xfe\n"
+                  + json.dumps(good(id="M003"), ensure_ascii=False).encode())
+    p = run_cli("validate", f)
+    assert p.returncode == 2
+    out = stdout_json(p)
+    assert out["total"] == 3 and out["valid"] == 2
+    assert out["invalid"] == [{"line": 2, "id": None, "errors": ["INVALID_JSON"]}]
+
+
+def test_cli_utf8_bom_first_line(tmp_path):
+    f = tmp_path / "bom.jsonl"
+    f.write_bytes(b"\xef\xbb\xbf" + json.dumps(good(), ensure_ascii=False).encode() + b"\n")
+    p = run_cli("validate", f)
+    assert p.returncode == 0 and stdout_json(p)["valid"] == 1
+
+
+def test_cli_huge_line(tmp_path):
+    f = write_jsonl(tmp_path / "h.jsonl", [good(notes="字" * 600_000)])
+    p = run_cli("validate", f)
+    assert p.returncode == 2
+    assert stdout_json(p)["invalid"] == [{"line": 1, "id": "M001", "errors": ["TYPE_ERROR:notes"]}]
+
+exec
+/bin/zsh -lc 'git status --short; ls -l .venv/bin/python' in /Users/tateru/Desktop/光寶
+ succeeded in 0ms:
+?? handoff/
+?? logs/codex-01-stdout.txt
+?? logs/codex-01.md
+lrwxr-xr-x@ 1 tateru  staff  7 Nov 17 21:12 .venv/bin/python -> python3
+
+exec
+/bin/zsh -lc 'find actions tests -name AGENTS.md -print; cat tests/conftest.py; cat pytest.ini; command -v rg' in /Users/tateru/Desktop/光寶
+ succeeded in 0ms:
+"""共用工具：用子行程跑 CLI，保證 stdout 只有 JSON。"""
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+MEETINGS = ROOT / "meetings.jsonl"
+
+
+def run_cli(*args, env_extra=None, cwd=None):
+    env = {k: v for k, v in os.environ.items()
+           if not k.startswith("LLM_") and not k.startswith("ACTIONS_")}
+    env["PYTHONPATH"] = str(ROOT)
+    if env_extra:
+        env.update(env_extra)
+    return subprocess.run(
+        [sys.executable, "-m", "actions", *[str(a) for a in args]],
+        capture_output=True, env=env, cwd=cwd or ROOT, timeout=60,
+    )
+
+
+def stdout_json(proc):
+    text = proc.stdout.decode("utf-8")
+    assert "\\u" not in text, "中文不得轉成 \\uXXXX"
+    return json.loads(text)
+
+
+def write_jsonl(path, rows):
+    with open(path, "w", encoding="utf-8") as f:
+        for r in rows:
+            f.write(r if isinstance(r, str) else json.dumps(r, ensure_ascii=False))
+            f.write("\n")
+    return path
+
+
+def good(**over):
+    rec = {"id": "M001", "date": "2026-11-02", "title": "週會",
+           "attendees": ["王小明", "李佳穎"], "notes": "李佳穎負責在 11/06 前交付切版。"}
+    rec.update(over)
+    return rec
+
+
+class FakeLLM:
+    """依序回傳預先準備的字串；字串是 Exception 時就丟出。"""
+
+    def __init__(self, responses):
+        self.responses = list(responses)
+        self.calls = []
+
+    def complete(self, meeting_id, system, user):
+        self.calls.append((meeting_id, system, user))
+        from actions.llm import LLMError
+        if not self.responses:
+            raise LLMError("no more fake responses")
+        r = self.responses.pop(0)
+        if isinstance(r, Exception):
+            raise r
+        return r
+
+
+@pytest.fixture
+def fake_llm():
+    return FakeLLM
+[pytest]
+testpaths = tests
+markers =
+    real: 需要真實 LLM API（預設不跑，用 -m real 執行）
+addopts = -m "not real"
+/Users/tateru/.codex/packages/standalone/releases/0.169.0-aarch64-apple-darwin/codex-path/rg
+
+apply patch
+patch: completed
+/Users/tateru/Desktop/光寶/actions/cli.py
+/Users/tateru/Desktop/光寶/actions/io_utils.py
+/Users/tateru/Desktop/光寶/actions/validate.py
+diff --git a/actions/cli.py b/actions/cli.py
+index 425203aae4901b35995f65dd778027d879c2045c..3c9c466335d375f59f343b9891c5f1455ea4b96b
+--- a/actions/cli.py
++++ b/actions/cli.py
+@@ -1,6 +1,33 @@
+-"""CLI 入口（介面樁，待實作）：只讀參數、組物件、呼叫核心。"""
++"""CLI 入口：解析子指令並接線至核心功能。"""
++import argparse
++import sys
+ from typing import List, Optional
+ 
++from actions.io_utils import print_json, read_lines
++from actions.validate import validate_lines
++
++
++def _run_validate(args: argparse.Namespace) -> int:
++    try:
++        lines = read_lines(args.input)
++    except OSError as exc:
++        message = "error: cannot read {}: {}".format(args.input, exc)
++        print(message.replace("\r", " ").replace("\n", " "), file=sys.stderr)
++        return 1
+ 
++    result = validate_lines(lines)
++    print_json(result.summary)
++    return 2 if result.summary["invalid"] else 0
++
++
+ def main(argv: Optional[List[str]] = None) -> int:
+-    raise NotImplementedError
++    parser = argparse.ArgumentParser(prog="CMD")
++    commands = parser.add_subparsers(dest="command", required=True)
++
++    validate_parser = commands.add_parser("validate", help="驗證 JSONL 會議紀錄")
++    validate_parser.add_argument("input", help="輸入 JSONL 檔案")
++    validate_parser.set_defaults(handler=_run_validate)
++
++    # 後續 extract、report、serve 可在此註冊各自的 parser 與 handler。
++    args = parser.parse_args(argv)
++    return args.handler(args)
+diff --git a/actions/io_utils.py b/actions/io_utils.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..3df5f1b6c2b776e4220546dd519515270c6bdd4a
+--- /dev/null
++++ b/actions/io_utils.py
+@@ -0,0 +1,30 @@
++"""共用的 UTF-8 行讀取及 JSON 輸出。"""
++import json
++import sys
++from typing import Any, List, Optional
++
++
++def read_lines(path: str) -> List[Optional[str]]:
++    """保留行號，將各行獨立解碼；無法解碼的行以 None 表示。"""
++    with open(path, "rb") as source:
++        parts = source.read().split(b"\n")
++    if parts[-1] == b"":
++        parts.pop()
++
++    lines = []
++    for index, part in enumerate(parts):
++        if index == 0 and part.startswith(b"\xef\xbb\xbf"):
++            part = part[3:]
++        if part.endswith(b"\r"):
++            part = part[:-1]
++        try:
++            lines.append(part.decode("utf-8"))
++        except UnicodeDecodeError:
++            lines.append(None)
++    return lines
++
++
++def print_json(obj: Any) -> None:
++    """以 UTF-8 輸出一行 JSON，不受終端機文字編碼影響。"""
++    sys.stdout.buffer.write((json.dumps(obj, ensure_ascii=False) + "\n").encode("utf-8"))
++    sys.stdout.buffer.flush()
+diff --git a/actions/validate.py b/actions/validate.py
+index e76636e2c013911477de1cde2238d6f073676cd7..7bfd583ffd42d7cc3800f7e5ee1d373c5c40ae40
+--- a/actions/validate.py
++++ b/actions/validate.py
+@@ -1,8 +1,14 @@
+-"""功能 1：欄位驗證（介面樁，待實作）。"""
++"""功能 1：逐筆及逐行驗證會議紀錄。"""
++import json
++import re
+ from dataclasses import dataclass, field
++from datetime import date
+ from typing import Any, Dict, List, Optional
+ 
+ 
++FIELDS = ("id", "date", "title", "attendees", "notes")
++
++
+ @dataclass
+ class ValidationResult:
+     summary: Dict[str, Any]                      # {"total", "valid", "invalid"}，即 stdout JSON
+@@ -11,9 +17,102 @@
+ 
+ def validate_record(obj: Any) -> List[str]:
+     """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+-    raise NotImplementedError
++    if not isinstance(obj, dict):
++        return ["INVALID_JSON"]
+ 
++    errors = ["MISSING_FIELD:" + name for name in FIELDS if name not in obj]
++    type_errors = set()
++    invalid_date = False
++    empty_notes = False
++    empty_attendees = False
++    duplicate_attendee = False
+ 
++    if "id" in obj:
++        value = obj["id"]
++        if not isinstance(value, str) or re.fullmatch(r"M[0-9]{3}", value) is None:
++            type_errors.add("id")
++
++    if "date" in obj:
++        value = obj["date"]
++        if not isinstance(value, str):
++            type_errors.add("date")
++        elif re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value) is None:
++            invalid_date = True
++        else:
++            try:
++                date.fromisoformat(value)
++            except ValueError:
++                invalid_date = True
++
++    if "title" in obj:
++        value = obj["title"]
++        if not isinstance(value, str) or not 1 <= len(value.strip()) <= 80:
++            type_errors.add("title")
++
++    if "attendees" in obj:
++        value = obj["attendees"]
++        if not isinstance(value, list):
++            type_errors.add("attendees")
++        elif not value:
++            empty_attendees = True
++        elif any(not isinstance(item, str) or not item.strip() for item in value):
++            type_errors.add("attendees")
++        else:
++            names = [item.strip() for item in value]
++            duplicate_attendee = len(set(names)) != len(names)
++
++    if "notes" in obj:
++        value = obj["notes"]
++        if not isinstance(value, str):
++            type_errors.add("notes")
++        else:
++            length = len(value.strip())
++            empty_notes = length == 0
++            if length > 2000:
++                type_errors.add("notes")
++
++    errors.extend("TYPE_ERROR:" + name for name in FIELDS if name in type_errors)
++    for code, present in (
++        ("INVALID_DATE", invalid_date),
++        ("EMPTY_NOTES", empty_notes),
++        ("EMPTY_ATTENDEES", empty_attendees),
++        ("DUPLICATE_ATTENDEE", duplicate_attendee),
++    ):
++        if present:
++            errors.append(code)
++    return errors
++
++
+ def validate_lines(lines: List[Optional[str]]) -> ValidationResult:
+     """lines[i] 是第 i+1 行文字；None 表示該行無法以 UTF-8 解碼。"""
+-    raise NotImplementedError
++    total = 0
++    invalid = []
++    valid_records = []
++    seen_ids = set()
++
++    for line_number, line in enumerate(lines, start=1):
++        if line is not None and not line.strip():
++            continue
++        total += 1
++        obj = None
++        if line is not None:
++            try:
++                obj = json.loads(line)
++            except ValueError:
++                pass
++
++        errors = validate_record(obj)
++        record_id = obj.get("id") if isinstance(obj, dict) else None
++        if isinstance(record_id, str) and record_id in seen_ids:
++            errors.append("DUPLICATE_ID")
++
++        if errors:
++            invalid.append({"line": line_number, "id": record_id, "errors": errors})
++        else:
++            seen_ids.add(record_id)
++            valid_records.append(obj)
++
++    return ValidationResult(
++        summary={"total": total, "valid": len(valid_records), "invalid": invalid},
++        valid_records=valid_records,
++    )
+
+exec
+/bin/zsh -lc '.venv/bin/python -m pytest tests/test_validate.py -q' in /Users/tateru/Desktop/光寶
+ succeeded in 612ms:
+..............................................................           [100%]
+62 passed in 0.44s
+
+codex
+指定測試已全部通過：`62 passed`。我會再確認差異範圍與 Python 3.9 語法相容性，確保只修改允許的三個檔案。
+
+exec
+/bin/zsh -lc ".venv/bin/python - <<'PY'
+import ast
+from pathlib import Path
+
+for name in ('actions/validate.py', 'actions/cli.py', 'actions/io_utils.py'):
+    ast.parse(Path(name).read_text(encoding='utf-8'), filename=name, feature_version=(3, 9))
+print('Python 3.9 syntax check: passed (3 files)')
+PY" in /Users/tateru/Desktop/光寶
+ succeeded in 0ms:
+Python 3.9 syntax check: passed (3 files)
+
+exec
+/bin/zsh -lc 'git diff --check; git diff --stat; git status --short; git diff -- actions/validate.py actions/cli.py' in /Users/tateru/Desktop/光寶
+ succeeded in 0ms:
+ actions/cli.py      |  31 +++++++++++++++-
+ actions/validate.py | 105 ++++++++++++++++++++++++++++++++++++++++++++++++++--
+ 2 files changed, 131 insertions(+), 5 deletions(-)
+ M actions/cli.py
+ M actions/validate.py
+?? actions/io_utils.py
+?? handoff/
+?? logs/codex-01-stdout.txt
+?? logs/codex-01.md
+?? mock/
+diff --git a/actions/cli.py b/actions/cli.py
+index 425203a..3c9c466 100644
+--- a/actions/cli.py
++++ b/actions/cli.py
+@@ -1,6 +1,33 @@
+-"""CLI 入口（介面樁，待實作）：只讀參數、組物件、呼叫核心。"""
++"""CLI 入口：解析子指令並接線至核心功能。"""
++import argparse
++import sys
+ from typing import List, Optional
+ 
++from actions.io_utils import print_json, read_lines
++from actions.validate import validate_lines
++
++
++def _run_validate(args: argparse.Namespace) -> int:
++    try:
++        lines = read_lines(args.input)
++    except OSError as exc:
++        message = "error: cannot read {}: {}".format(args.input, exc)
++        print(message.replace("\r", " ").replace("\n", " "), file=sys.stderr)
++        return 1
++
++    result = validate_lines(lines)
++    print_json(result.summary)
++    return 2 if result.summary["invalid"] else 0
++
+ 
+ def main(argv: Optional[List[str]] = None) -> int:
+-    raise NotImplementedError
++    parser = argparse.ArgumentParser(prog="CMD")
++    commands = parser.add_subparsers(dest="command", required=True)
++
++    validate_parser = commands.add_parser("validate", help="驗證 JSONL 會議紀錄")
++    validate_parser.add_argument("input", help="輸入 JSONL 檔案")
++    validate_parser.set_defaults(handler=_run_validate)
++
++    # 後續 extract、report、serve 可在此註冊各自的 parser 與 handler。
++    args = parser.parse_args(argv)
++    return args.handler(args)
+diff --git a/actions/validate.py b/actions/validate.py
+index e76636e..7bfd583 100644
+--- a/actions/validate.py
++++ b/actions/validate.py
+@@ -1,8 +1,14 @@
+-"""功能 1：欄位驗證（介面樁，待實作）。"""
++"""功能 1：逐筆及逐行驗證會議紀錄。"""
++import json
++import re
+ from dataclasses import dataclass, field
++from datetime import date
+ from typing import Any, Dict, List, Optional
+ 
+ 
++FIELDS = ("id", "date", "title", "attendees", "notes")
++
++
+ @dataclass
+ class ValidationResult:
+     summary: Dict[str, Any]                      # {"total", "valid", "invalid"}，即 stdout JSON
+@@ -11,9 +17,102 @@ class ValidationResult:
+ 
+ def validate_record(obj: Any) -> List[str]:
+     """回傳單筆錯誤代碼（不含 DUPLICATE_ID），依題目表格順序。"""
+-    raise NotImplementedError
++    if not isinstance(obj, dict):
++        return ["INVALID_JSON"]
++
++    errors = ["MISSING_FIELD:" + name for name in FIELDS if name not in obj]
++    type_errors = set()
++    invalid_date = False
++    empty_notes = False
++    empty_attendees = False
++    duplicate_attendee = False
++
++    if "id" in obj:
++        value = obj["id"]
++        if not isinstance(value, str) or re.fullmatch(r"M[0-9]{3}", value) is None:
++            type_errors.add("id")
++
++    if "date" in obj:
++        value = obj["date"]
++        if not isinstance(value, str):
++            type_errors.add("date")
++        elif re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value) is None:
++            invalid_date = True
++        else:
++            try:
++                date.fromisoformat(value)
++            except ValueError:
++                invalid_date = True
++
++    if "title" in obj:
++        value = obj["title"]
++        if not isinstance(value, str) or not 1 <= len(value.strip()) <= 80:
++            type_errors.add("title")
++
++    if "attendees" in obj:
++        value = obj["attendees"]
++        if not isinstance(value, list):
++            type_errors.add("attendees")
++        elif not value:
++            empty_attendees = True
++        elif any(not isinstance(item, str) or not item.strip() for item in value):
++            type_errors.add("attendees")
++        else:
++            names = [item.strip() for item in value]
++            duplicate_attendee = len(set(names)) != len(names)
++
++    if "notes" in obj:
++        value = obj["notes"]
++        if not isinstance(value, str):
++            type_errors.add("notes")
++        else:
++            length = len(value.strip())
++            empty_notes = length == 0
++            if length > 2000:
++                type_errors.add("notes")
++
++    errors.extend("TYPE_ERROR:" + name for name in FIELDS if name in type_errors)
++    for code, present in (
++        ("INVALID_DATE", invalid_date),
++        ("EMPTY_NOTES", empty_notes),
++        ("EMPTY_ATTENDEES", empty_attendees),
++        ("DUPLICATE_ATTENDEE", duplicate_attendee),
++    ):
++        if present:
++            errors.append(code)
++    return errors
+ 
+ 
+ def validate_lines(lines: List[Optional[str]]) -> ValidationResult:
+     """lines[i] 是第 i+1 行文字；None 表示該行無法以 UTF-8 解碼。"""
+-    raise NotImplementedError
++    total = 0
++    invalid = []
++    valid_records = []
++    seen_ids = set()
++
++    for line_number, line in enumerate(lines, start=1):
++        if line is not None and not line.strip():
++            continue
++        total += 1
++        obj = None
++        if line is not None:
++            try:
++                obj = json.loads(line)
++            except ValueError:
++                pass
++
++        errors = validate_record(obj)
++        record_id = obj.get("id") if isinstance(obj, dict) else None
++        if isinstance(record_id, str) and record_id in seen_ids:
++            errors.append("DUPLICATE_ID")
++
++        if errors:
++            invalid.append({"line": line_number, "id": record_id, "errors": errors})
++        else:
++            seen_ids.add(record_id)
++            valid_records.append(obj)
++
++    return ValidationResult(
++        summary={"total": total, "valid": len(valid_records), "invalid": invalid},
++        valid_records=valid_records,
++    )
+
+codex
+已完成，未 commit。
+
+- [actions/validate.py](/Users/tateru/Desktop/光寶/actions/validate.py)：實作欄位驗證、錯誤排序、行號與重複 ID 判定。
+- [actions/io_utils.py](/Users/tateru/Desktop/光寶/actions/io_utils.py)：新增逐行 UTF-8 解碼、BOM 處理與 JSON 輸出。
+- [actions/cli.py](/Users/tateru/Desktop/光寶/actions/cli.py)：完成 argparse 子指令、讀檔錯誤處理及結束碼。
+
+測試指令：
+```bash
+.venv/bin/python -m pytest tests/test_validate.py -q
+```
+
+輸出：
+```text
+..............................................................           [100%]
+62 passed in 0.44s
+```
+
+Python 3.9 語法檢查與 `git diff --check` 均通過。
+tokens used
+15,502
+已完成，未 commit。
+
+- [actions/validate.py](/Users/tateru/Desktop/光寶/actions/validate.py)：實作欄位驗證、錯誤排序、行號與重複 ID 判定。
+- [actions/io_utils.py](/Users/tateru/Desktop/光寶/actions/io_utils.py)：新增逐行 UTF-8 解碼、BOM 處理與 JSON 輸出。
+- [actions/cli.py](/Users/tateru/Desktop/光寶/actions/cli.py)：完成 argparse 子指令、讀檔錯誤處理及結束碼。
+
+測試指令：
+```bash
+.venv/bin/python -m pytest tests/test_validate.py -q
+```
+
+輸出：
+```text
+..............................................................           [100%]
+62 passed in 0.44s
+```
+
+Python 3.9 語法檢查與 `git diff --check` 均通過。

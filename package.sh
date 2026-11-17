@@ -23,7 +23,7 @@ for f in "${OPTIONAL[@]}"; do
   [ -e "$f" ] && cp -R "$f" "${STAGE}/"
 done
 mkdir -p "${STAGE}/logs"
-cp logs/test-*.txt "${STAGE}/logs/" 2>/dev/null || true
+cp logs/test-*.txt logs/real-api-01.txt logs/real-result.jsonl logs/real-extract-stdout.json logs/serve-demo.txt "${STAGE}/logs/" 2>/dev/null || true
 
 # 清掉快取與建置產物
 find "${STAGE}" \( -name '__pycache__' -o -name '.pytest_cache' -o -name '.actions-cache' \) -prune -exec rm -rf {} +
