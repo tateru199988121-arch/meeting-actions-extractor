@@ -1,7 +1,7 @@
 Reading additional input from stdin...
 OpenAI Codex v0.169.0
 --------
-workdir: /Users/tateru/Desktop/光寶
+workdir: ~/Desktop/光寶
 model: gpt-6.1-sol
 provider: openai
 approval: never

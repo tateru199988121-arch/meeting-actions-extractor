@@ -3244,7 +3244,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         p = run_cli("extract", MEETINGS, "--out", out, env_extra=MOCK_ENV)
 >       assert p.returncode == 3
 E       assert 2 == 3
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/Users/tateru/Desktop...=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'extract' (choose from 'validate')\n").returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '~/Desktop...=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'extract' (choose from 'validate')\n").returncode
 
 tests/test_extract.py:273: AssertionError
 ____________________________ test_cli_all_ok_exit_0 ____________________________
@@ -3259,7 +3259,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         p = run_cli("extract", inp, "--out", out, env_extra={"ACTIONS_LLM": "mock", "ACTIONS_MOCK_FILE": str(mock)})
 >       assert p.returncode == 0
 E       assert 2 == 0
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/private/var/folders/...=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'extract' (choose from 'validate')\n").returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/private/var/folders/...=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'extract' (choose from 'validate')\n").returncode
 
 tests/test_extract.py:303: AssertionError
 __________________ test_cli_mock_id_missing_and_file_missing ___________________
@@ -3273,7 +3273,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
                     env_extra={"ACTIONS_LLM": "mock", "ACTIONS_MOCK_FILE": str(tmp_path / "none.json")})
 >       assert p.returncode == 3 and b"Traceback" not in p.stderr
 E       assert (2 == 3)
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/private/var/folders/...=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'extract' (choose from 'validate')\n").returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/private/var/folders/...=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'extract' (choose from 'validate')\n").returncode
 
 tests/test_extract.py:313: AssertionError
 ________________________ test_cli_missing_input_exit_1 _________________________
@@ -3285,7 +3285,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         p = run_cli("extract", tmp_path / "nope.jsonl", "--out", out, env_extra=MOCK_ENV)
 >       assert p.returncode == 1 and p.stdout == b"" and not out.exists() and b"Traceback" not in p.stderr
 E       assert (2 == 1)
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/private/var/folders/...=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'extract' (choose from 'validate')\n").returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/private/var/folders/...=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'extract' (choose from 'validate')\n").returncode
 
 tests/test_extract.py:321: AssertionError
 _________________________ test_cli_no_key_exit_4[env0] _________________________
@@ -3299,7 +3299,7 @@ env = {}
         p = run_cli("extract", MEETINGS, "--out", out, env_extra=env, cwd=tmp_path)
 >       assert p.returncode == 4 and p.stdout == b"" and not out.exists()
 E       assert (2 == 4)
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/Users/tateru/Desktop...=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'extract' (choose from 'validate')\n").returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '~/Desktop...=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'extract' (choose from 'validate')\n").returncode
 
 tests/test_extract.py:328: AssertionError
 _________________________ test_cli_no_key_exit_4[env1] _________________________
@@ -3313,7 +3313,7 @@ env = {'LLM_API_KEY': 'k'}
         p = run_cli("extract", MEETINGS, "--out", out, env_extra=env, cwd=tmp_path)
 >       assert p.returncode == 4 and p.stdout == b"" and not out.exists()
 E       assert (2 == 4)
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/Users/tateru/Desktop...=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'extract' (choose from 'validate')\n").returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '~/Desktop...=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'extract' (choose from 'validate')\n").returncode
 
 tests/test_extract.py:328: AssertionError
 _________________________ test_cli_no_key_exit_4[env2] _________________________
@@ -3327,7 +3327,7 @@ env = {'LLM_MODEL': 'm'}
         p = run_cli("extract", MEETINGS, "--out", out, env_extra=env, cwd=tmp_path)
 >       assert p.returncode == 4 and p.stdout == b"" and not out.exists()
 E       assert (2 == 4)
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/Users/tateru/Desktop...=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'extract' (choose from 'validate')\n").returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '~/Desktop...=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'extract' (choose from 'validate')\n").returncode
 
 tests/test_extract.py:328: AssertionError
 _____________________________ test_cli_empty_input _____________________________
@@ -3341,7 +3341,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         p = run_cli("extract", inp, "--out", out, env_extra=MOCK_ENV)
 >       assert p.returncode == 0
 E       assert 2 == 0
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/private/var/folders/...=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'extract' (choose from 'validate')\n").returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/private/var/folders/...=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'extract' (choose from 'validate')\n").returncode
 
 tests/test_extract.py:337: AssertionError
 =========================== short test summary info ============================

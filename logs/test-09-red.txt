@@ -41,7 +41,7 @@ flag = '--out'
         p = run_cli(*args, env_extra=MOCK_ENV)
 >       assert p.returncode == 2 and p.stdout == b"" and b"Traceback" not in p.stderr
 E       assert (0 == 2)
-E        +  where 0 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/private/var/folders/...'], returncode=0, stdout=b'{"processed": 1, "ok": 1, "failed": 0, "skipped_invalid": 0, "llm_calls": 1}\n', stderr=b'').returncode
+E        +  where 0 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/private/var/folders/...'], returncode=0, stdout=b'{"processed": 1, "ok": 1, "failed": 0, "skipped_invalid": 0, "llm_calls": 1}\n', stderr=b'').returncode
 
 tests/test_extract.py:458: AssertionError
 __________________ test_cli_refuses_to_overwrite_input[--log] __________________
@@ -58,7 +58,7 @@ flag = '--log'
         p = run_cli(*args, env_extra=MOCK_ENV)
 >       assert p.returncode == 2 and p.stdout == b"" and b"Traceback" not in p.stderr
 E       assert (0 == 2)
-E        +  where 0 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/private/var/folders/...'], returncode=0, stdout=b'{"processed": 1, "ok": 1, "failed": 0, "skipped_invalid": 0, "llm_calls": 1}\n', stderr=b'').returncode
+E        +  where 0 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/private/var/folders/...'], returncode=0, stdout=b'{"processed": 1, "ok": 1, "failed": 0, "skipped_invalid": 0, "llm_calls": 1}\n', stderr=b'').returncode
 
 tests/test_extract.py:458: AssertionError
 _____________________ test_short_body_times_out_with_json ______________________

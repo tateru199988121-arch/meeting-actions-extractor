@@ -1,10 +1,10 @@
 已完成 `extract`，未 commit。修改檔案：
 
-- [deadline.py](/Users/tateru/Desktop/光寶/actions/deadline.py)：期限換算。
-- [extract.py](/Users/tateru/Desktop/光寶/actions/extract.py)：提示詞、回應驗證、後處理與重試。
-- [llm.py](/Users/tateru/Desktop/光寶/actions/llm.py)：Anthropic、OpenAI、執行緒安全 mock。
-- [cli.py](/Users/tateru/Desktop/光寶/actions/cli.py)：指令接線、原子寫檔與結束碼。
-- [validate.py](/Users/tateru/Desktop/光寶/actions/validate.py)：僅新增攔截 `RecursionError`。
+- [deadline.py](~/Desktop/光寶/actions/deadline.py)：期限換算。
+- [extract.py](~/Desktop/光寶/actions/extract.py)：提示詞、回應驗證、後處理與重試。
+- [llm.py](~/Desktop/光寶/actions/llm.py)：Anthropic、OpenAI、執行緒安全 mock。
+- [cli.py](~/Desktop/光寶/actions/cli.py)：指令接線、原子寫檔與結束碼。
+- [validate.py](~/Desktop/光寶/actions/validate.py)：僅新增攔截 `RecursionError`。
 
 指定測試：
 

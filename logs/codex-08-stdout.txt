@@ -1,6 +1,6 @@
 OpenAI Codex v0.169.0
 --------
-workdir: /Users/tateru/Desktop/光寶
+workdir: ~/Desktop/光寶
 model: gpt-6.1-sol
 provider: openai
 approval: never
@@ -61,9 +61,9 @@ codex
 我會先檢查四個允許修改的檔案與現有測試，依指定規則修正，再用 `.venv/bin/python` 跑驗收；不會修改測試或 commit。
 
 exec
-/bin/zsh -lc "pwd && rg --files -g AGENTS.md -g 'actions/*.py' -g 'tests/test_extract.py' -g 'tests/test_server.py' -g 'pyproject.toml' -g 'pytest.ini'" in /Users/tateru/Desktop/光寶
+/bin/zsh -lc "pwd && rg --files -g AGENTS.md -g 'actions/*.py' -g 'tests/test_extract.py' -g 'tests/test_server.py' -g 'pyproject.toml' -g 'pytest.ini'" in ~/Desktop/光寶
  succeeded in 0ms:
-/Users/tateru/Desktop/光寶
+~/Desktop/光寶
 actions/report.py
 actions/__main__.py
 actions/extract.py
@@ -82,7 +82,7 @@ tests/test_server.py
 pytest.ini
 
 exec
-/bin/zsh -lc 'git status --short' in /Users/tateru/Desktop/光寶
+/bin/zsh -lc 'git status --short' in ~/Desktop/光寶
  succeeded in 0ms:
 ?? handoff/codex-task-08.md
 ?? logs/codex-08-stdout.txt
@@ -90,7 +90,7 @@ exec
 ?? logs/serve-web-stderr.txt
 
 exec
-/bin/zsh -lc 'cat actions/cli.py actions/server.py' in /Users/tateru/Desktop/光寶
+/bin/zsh -lc 'cat actions/cli.py actions/server.py' in ~/Desktop/光寶
  succeeded in 0ms:
 """CLI 入口：解析子指令並接線至核心功能。"""
 import argparse
@@ -458,12 +458,12 @@ def create_server(host: str, port: int, client: Any) -> ThreadingHTTPServer:
     return server
 
 exec
-/bin/zsh -lc 'cat actions/deadline.py actions/extract.py' in /Users/tateru/Desktop/光寶
+/bin/zsh -lc 'cat actions/deadline.py actions/extract.py' in ~/Desktop/光寶
 exec
-/bin/zsh -lc 'cat tests/test_extract.py tests/test_server.py pytest.ini' in /Users/tateru/Desktop/光寶
+/bin/zsh -lc 'cat tests/test_extract.py tests/test_server.py pytest.ini' in ~/Desktop/光寶
 exec
-/bin/zsh -lc 'for p in /AGENTS.md /Users/AGENTS.md /Users/tateru/AGENTS.md /Users/tateru/Desktop/AGENTS.md /Users/tateru/Desktop/光寶/AGENTS.md; do if [ -f "$p" ]; then cat "$p"; fi; done
-rg --files -g AGENTS.md actions tests .agents .codex 2>/dev/null' in /Users/tateru/Desktop/光寶
+/bin/zsh -lc 'for p in /AGENTS.md ~ ~/AGENTS.md ~/Desktop/AGENTS.md ~/Desktop/光寶/AGENTS.md; do if [ -f "$p" ]; then cat "$p"; fi; done
+rg --files -g AGENTS.md actions tests .agents .codex 2>/dev/null' in ~/Desktop/光寶
  succeeded in 0ms:
 """依會議日期換算內文中最左邊的期限。"""
 import calendar
@@ -1507,7 +1507,7 @@ addopts = -m "not real"
 exec
 /bin/zsh -lc "cat actions/server.py
 sed -n '130,280p' actions/cli.py
-rg -n 'resolve_due|deadline|due_text|two_dates' tests" in /Users/tateru/Desktop/光寶
+rg -n 'resolve_due|deadline|due_text|two_dates' tests" in ~/Desktop/光寶
  succeeded in 0ms:
 """功能 4：使用標準函式庫提供會議待辦擷取 HTTP API。"""
 import json
@@ -1764,10 +1764,10 @@ codex
 
 apply patch
 patch: completed
-/Users/tateru/Desktop/光寶/actions/cli.py
-/Users/tateru/Desktop/光寶/actions/deadline.py
-/Users/tateru/Desktop/光寶/actions/extract.py
-/Users/tateru/Desktop/光寶/actions/server.py
+~/Desktop/光寶/actions/cli.py
+~/Desktop/光寶/actions/deadline.py
+~/Desktop/光寶/actions/extract.py
+~/Desktop/光寶/actions/server.py
 diff --git a/actions/cli.py b/actions/cli.py
 index e7e7a614a68bfd0b573f1ec6693922c0432355f4..153e460d34cf27cfacc48d783f46f00400080192
 --- a/actions/cli.py
@@ -1892,7 +1892,7 @@ index ff4a4d1035829e7d2d506feaec823d8fa0023645..fb6231fefb4eb7ac9c335e5b417275c1
              self._send_json(400, {"errors": ["INVALID_JSON"]})
 
 exec
-/bin/zsh -lc '.venv/bin/python -m pytest -q tests/test_deadline.py tests/test_extract.py' in /Users/tateru/Desktop/光寶
+/bin/zsh -lc '.venv/bin/python -m pytest -q tests/test_deadline.py tests/test_extract.py' in ~/Desktop/光寶
  exited 1 in 1190ms:
 ........................................................................ [ 61%]
 ...........................................F..                           [100%]
@@ -1916,7 +1916,7 @@ FAILED tests/test_extract.py::test_two_dates_wrong_llm_due_uses_nearest_to_task
 exec
 /bin/zsh -lc 'git diff --check
  git diff --stat
- rg --files tests' in /Users/tateru/Desktop/光寶
+ rg --files tests' in ~/Desktop/光寶
  succeeded in 0ms:
  actions/cli.py      |  6 ++++++
  actions/deadline.py | 14 ++++++++++++--
@@ -1942,7 +1942,7 @@ print(list(enumerate(text)))
 print(find_dues(text, date(2026, 11, 2)), (text.index(task), text.index(task) + len(task)))
 PY
 sed -n '1,170p' tests/test_extract.py
-cat tests/test_bonus_web_diff.py" in /Users/tateru/Desktop/光寶
+cat tests/test_bonus_web_diff.py" in ~/Desktop/光寶
  succeeded in 0ms:
 [(0, '王'), (1, '小'), (2, '明'), (3, ' '), (4, '1'), (5, '1'), (6, '/'), (7, '1'), (8, '0'), (9, ' '), (10, '前'), (11, '完'), (12, '成'), (13, '初'), (14, '稿'), (15, '，'), (16, '1'), (17, '1'), (18, '/'), (19, '2'), (20, '0'), (21, ' '), (22, '前'), (23, '定'), (24, '稿'), (25, '。')]
 [(4, 9, '2026-11-10', None), (16, 21, '2026-11-20', None)] (11, 15)
@@ -2248,7 +2248,7 @@ codex
 - 改用 task 起點距離，符合指定測試
 - 維持 task 整段區間距離，保留此測試失敗
 exec
-/bin/zsh -lc '.venv/bin/python -m pytest -q' in /Users/tateru/Desktop/光寶
+/bin/zsh -lc '.venv/bin/python -m pytest -q' in ~/Desktop/光寶
  exited 1 in 6227ms:
 .......................EEE.............................................. [ 26%]
 .....................................................................F.. [ 53%]
@@ -3529,7 +3529,7 @@ for source in (io.BytesIO(b'{}'), Mock(), Mock()):
     assert handler.close_connection
 assert _Handler.timeout == 5
 print('No-port HTTP checks: short body and timeout return 408 JSON and close the connection.')
-PY" in /Users/tateru/Desktop/光寶
+PY" in ~/Desktop/光寶
  succeeded in 0ms:
 No-port HTTP checks: short body and timeout return 408 JSON and close the connection.
 
@@ -3571,12 +3571,12 @@ with tempfile.TemporaryDirectory() as directory:
         assert source.read_bytes() == b'original input\\n'
         assert not output.exists()
 print('CLI collision checks: 6 path/symlink cases passed before dotenv/client, without writes.')
-PY" in /Users/tateru/Desktop/光寶
+PY" in ~/Desktop/光寶
  succeeded in 0ms:
 CLI collision checks: 6 path/symlink cases passed before dotenv/client, without writes.
 
 exec
-/bin/zsh -lc ".venv/bin/python -m pytest -q --ignore=tests/test_server.py -k 'not test_index_html and not test_index_with_query_string and not test_other_paths_still_json_404 and not test_two_dates_wrong_llm_due_uses_nearest_to_task'" in /Users/tateru/Desktop/光寶
+/bin/zsh -lc ".venv/bin/python -m pytest -q --ignore=tests/test_server.py -k 'not test_index_html and not test_index_with_query_string and not test_other_paths_still_json_404 and not test_two_dates_wrong_llm_due_uses_nearest_to_task'" in ~/Desktop/光寶
  succeeded in 5315ms:
 ........................................................................ [ 32%]
 ........................................................................ [ 64%]
@@ -3588,7 +3588,7 @@ codex
 CLI 的六種路徑／符號連結衝突檢查均通過；不綁 port 的檢查也確認 body 不足與讀取逾時會回 408 JSON 並關閉連線。完整測試已跑過，綁 port 的案例受沙箱限制；另有一個期限測試因前述距離公式衝突而失敗，正在等你的選擇。
 
 exec
-/bin/zsh -lc 'git diff -- actions/deadline.py actions/extract.py actions/cli.py actions/server.py' in /Users/tateru/Desktop/光寶
+/bin/zsh -lc 'git diff -- actions/deadline.py actions/extract.py actions/cli.py actions/server.py' in ~/Desktop/光寶
  succeeded in 0ms:
 diff --git a/actions/cli.py b/actions/cli.py
 index e7e7a61..153e460 100644
@@ -3743,7 +3743,7 @@ handler.handle_one_request()
 assert handler.close_connection
 handler.send_error.assert_not_called()
 print('Idle connection check: timeout closes silently without an error response or exception.')
-PY" in /Users/tateru/Desktop/光寶
+PY" in ~/Desktop/光寶
  succeeded in 0ms:
 Deadline checks: ordered candidates match resolve_due, including invalid dates.
 Idle connection check: timeout closes silently without an error response or exception.
@@ -3753,7 +3753,7 @@ codex
 
 apply patch
 patch: completed
-/Users/tateru/Desktop/光寶/actions/extract.py
+~/Desktop/光寶/actions/extract.py
 diff --git a/actions/cli.py b/actions/cli.py
 index e7e7a614a68bfd0b573f1ec6693922c0432355f4..153e460d34cf27cfacc48d783f46f00400080192
 --- a/actions/cli.py
@@ -3878,12 +3878,12 @@ index ff4a4d1035829e7d2d506feaec823d8fa0023645..fb6231fefb4eb7ac9c335e5b417275c1
              self._send_json(400, {"errors": ["INVALID_JSON"]})
 
 exec
-/bin/zsh -lc ".venv/bin/python -m pytest -q --ignore=tests/test_server.py -k 'not test_index_html and not test_index_with_query_string and not test_other_paths_still_json_404'" in /Users/tateru/Desktop/光寶
+/bin/zsh -lc ".venv/bin/python -m pytest -q --ignore=tests/test_server.py -k 'not test_index_html and not test_index_with_query_string and not test_other_paths_still_json_404'" in ~/Desktop/光寶
 exec
 /bin/zsh -lc '.venv/bin/python -m pytest -q > /tmp/codex-task08-pytest.txt 2>&1
 pytest_status=$?
 tail -n 1 /tmp/codex-task08-pytest.txt
-exit "$pytest_status"' in /Users/tateru/Desktop/光寶
+exit "$pytest_status"' in ~/Desktop/光寶
  succeeded in 5704ms:
 ........................................................................ [ 31%]
 ........................................................................ [ 63%]
@@ -3904,7 +3904,7 @@ for line in log.splitlines():
     if line.startswith('FAILED '):
         print(line)
 print('PermissionError count:', log.count('E       PermissionError: [Errno 1] Operation not permitted'))
-PY" in /Users/tateru/Desktop/光寶
+PY" in ~/Desktop/光寶
  succeeded in 0ms:
  M actions/cli.py
  M actions/deadline.py
@@ -3921,9 +3921,9 @@ PermissionError count: 39
 codex
 已修改，未動 `tests/`、未 commit：
 
-- [deadline.py](/Users/tateru/Desktop/光寶/actions/deadline.py)、[extract.py](/Users/tateru/Desktop/光寶/actions/extract.py)：新增期限候選與選擇邏輯。
-- [cli.py](/Users/tateru/Desktop/光寶/actions/cli.py)：提前拒絕輸入、輸出、log 路徑衝突。
-- [server.py](/Users/tateru/Desktop/光寶/actions/server.py)：5 秒逾時；body 不足或逾時回 408 JSON。
+- [deadline.py](~/Desktop/光寶/actions/deadline.py)、[extract.py](~/Desktop/光寶/actions/extract.py)：新增期限候選與選擇邏輯。
+- [cli.py](~/Desktop/光寶/actions/cli.py)：提前拒絕輸入、輸出、log 路徑衝突。
+- [server.py](~/Desktop/光寶/actions/server.py)：5 秒逾時；body 不足或逾時回 408 JSON。
 
 完整 `.venv/bin/python -m pytest -q` 輸出：
 ```text
@@ -3941,9 +3941,9 @@ tokens used
 42,011
 已修改，未動 `tests/`、未 commit：
 
-- [deadline.py](/Users/tateru/Desktop/光寶/actions/deadline.py)、[extract.py](/Users/tateru/Desktop/光寶/actions/extract.py)：新增期限候選與選擇邏輯。
-- [cli.py](/Users/tateru/Desktop/光寶/actions/cli.py)：提前拒絕輸入、輸出、log 路徑衝突。
-- [server.py](/Users/tateru/Desktop/光寶/actions/server.py)：5 秒逾時；body 不足或逾時回 408 JSON。
+- [deadline.py](~/Desktop/光寶/actions/deadline.py)、[extract.py](~/Desktop/光寶/actions/extract.py)：新增期限候選與選擇邏輯。
+- [cli.py](~/Desktop/光寶/actions/cli.py)：提前拒絕輸入、輸出、log 路徑衝突。
+- [server.py](~/Desktop/光寶/actions/server.py)：5 秒逾時；body 不足或逾時回 408 JSON。
 
 完整 `.venv/bin/python -m pytest -q` 輸出：
 ```text

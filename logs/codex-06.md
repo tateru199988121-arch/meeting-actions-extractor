@@ -2,9 +2,9 @@
 
 修改檔案：
 
-- [actions/diff.py](/Users/tateru/Desktop/光寶/actions/diff.py)、[actions/cli.py](/Users/tateru/Desktop/光寶/actions/cli.py)：實作 B5 比對、去重排序、錯誤訊息與結束碼。
-- [actions/server.py](/Users/tateru/Desktop/光寶/actions/server.py)、新增 [actions/web.py](/Users/tateru/Desktop/光寶/actions/web.py)：實作離線網頁、GET／HEAD、結果表格及錯誤顯示，使用 `textContent` 防止 XSS。
-- [actions/cache.py](/Users/tateru/Desktop/光寶/actions/cache.py)：快取不存在時不印警告。
+- [actions/diff.py](~/Desktop/光寶/actions/diff.py)、[actions/cli.py](~/Desktop/光寶/actions/cli.py)：實作 B5 比對、去重排序、錯誤訊息與結束碼。
+- [actions/server.py](~/Desktop/光寶/actions/server.py)、新增 [actions/web.py](~/Desktop/光寶/actions/web.py)：實作離線網頁、GET／HEAD、結果表格及錯誤顯示，使用 `textContent` 防止 XSS。
+- [actions/cache.py](~/Desktop/光寶/actions/cache.py)：快取不存在時不印警告。
 
 執行 `.venv/bin/python -m pytest -q`：
 

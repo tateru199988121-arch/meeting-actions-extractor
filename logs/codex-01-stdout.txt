@@ -1,6 +1,6 @@
 OpenAI Codex v0.169.0
 --------
-workdir: /Users/tateru/Desktop/光寶
+workdir: ~/Desktop/光寶
 model: gpt-6.1-sol
 provider: openai
 approval: never
@@ -81,9 +81,9 @@ codex
 我會先查看現有介面與測試，再實作驗證邏輯、讀檔與 CLI 接線，最後用指定的 `.venv/bin/python` 執行測試。
 
 exec
-/bin/zsh -lc "pwd; rg --files -g 'AGENTS.md' -g 'actions/**' -g 'tests/test_validate.py' -g 'pytest.ini' -g 'requirements.txt' -g '.venv/pyvenv.cfg'" in /Users/tateru/Desktop/光寶
+/bin/zsh -lc "pwd; rg --files -g 'AGENTS.md' -g 'actions/**' -g 'tests/test_validate.py' -g 'pytest.ini' -g 'requirements.txt' -g '.venv/pyvenv.cfg'" in ~/Desktop/光寶
  succeeded in 261ms:
-/Users/tateru/Desktop/光寶
+~/Desktop/光寶
 actions/__main__.py
 actions/cli.py
 actions/validate.py
@@ -94,12 +94,12 @@ requirements.txt
 pytest.ini
 
 exec
-/bin/zsh -lc 'for path in /AGENTS.md /Users/AGENTS.md /Users/tateru/AGENTS.md /Users/tateru/Desktop/AGENTS.md /Users/tateru/Desktop/光寶/AGENTS.md; do if [ -f "$path" ]; then cat "$path"; fi; done; rg --files --hidden actions tests -g '"'AGENTS.md'" in /Users/tateru/Desktop/光寶
+/bin/zsh -lc 'for path in /AGENTS.md ~ ~/AGENTS.md ~/Desktop/AGENTS.md ~/Desktop/光寶/AGENTS.md; do if [ -f "$path" ]; then cat "$path"; fi; done; rg --files --hidden actions tests -g '"'AGENTS.md'" in ~/Desktop/光寶
  exited 127 in 0ms:
 zsh:1: command not found: rg
 
 exec
-/bin/zsh -lc 'cat actions/validate.py actions/cli.py actions/__main__.py actions/__init__.py tests/test_validate.py' in /Users/tateru/Desktop/光寶
+/bin/zsh -lc 'cat actions/validate.py actions/cli.py actions/__main__.py actions/__init__.py tests/test_validate.py' in ~/Desktop/光寶
  succeeded in 0ms:
 """功能 1：欄位驗證（介面樁，待實作）。"""
 from dataclasses import dataclass, field
@@ -341,7 +341,7 @@ def test_cli_huge_line(tmp_path):
     assert stdout_json(p)["invalid"] == [{"line": 1, "id": "M001", "errors": ["TYPE_ERROR:notes"]}]
 
 exec
-/bin/zsh -lc 'git status --short; ls -l .venv/bin/python' in /Users/tateru/Desktop/光寶
+/bin/zsh -lc 'git status --short; ls -l .venv/bin/python' in ~/Desktop/光寶
  succeeded in 0ms:
 ?? handoff/
 ?? logs/codex-01-stdout.txt
@@ -349,7 +349,7 @@ exec
 lrwxr-xr-x@ 1 tateru  staff  7 Nov 17 21:12 .venv/bin/python -> python3
 
 exec
-/bin/zsh -lc 'find actions tests -name AGENTS.md -print; cat tests/conftest.py; cat pytest.ini; command -v rg' in /Users/tateru/Desktop/光寶
+/bin/zsh -lc 'find actions tests -name AGENTS.md -print; cat tests/conftest.py; cat pytest.ini; command -v rg' in ~/Desktop/光寶
  succeeded in 0ms:
 """共用工具：用子行程跑 CLI，保證 stdout 只有 JSON。"""
 import json
@@ -423,13 +423,13 @@ testpaths = tests
 markers =
     real: 需要真實 LLM API（預設不跑，用 -m real 執行）
 addopts = -m "not real"
-/Users/tateru/.codex/packages/standalone/releases/0.169.0-aarch64-apple-darwin/codex-path/rg
+~/.codex/packages/standalone/releases/0.169.0-aarch64-apple-darwin/codex-path/rg
 
 apply patch
 patch: completed
-/Users/tateru/Desktop/光寶/actions/cli.py
-/Users/tateru/Desktop/光寶/actions/io_utils.py
-/Users/tateru/Desktop/光寶/actions/validate.py
+~/Desktop/光寶/actions/cli.py
+~/Desktop/光寶/actions/io_utils.py
+~/Desktop/光寶/actions/validate.py
 diff --git a/actions/cli.py b/actions/cli.py
 index 425203aae4901b35995f65dd778027d879c2045c..3c9c466335d375f59f343b9891c5f1455ea4b96b
 --- a/actions/cli.py
@@ -633,7 +633,7 @@ index e76636e2c013911477de1cde2238d6f073676cd7..7bfd583ffd42d7cc3800f7e5ee1d373c
 +    )
 
 exec
-/bin/zsh -lc '.venv/bin/python -m pytest tests/test_validate.py -q' in /Users/tateru/Desktop/光寶
+/bin/zsh -lc '.venv/bin/python -m pytest tests/test_validate.py -q' in ~/Desktop/光寶
  succeeded in 612ms:
 ..............................................................           [100%]
 62 passed in 0.44s
@@ -649,12 +649,12 @@ from pathlib import Path
 for name in ('actions/validate.py', 'actions/cli.py', 'actions/io_utils.py'):
     ast.parse(Path(name).read_text(encoding='utf-8'), filename=name, feature_version=(3, 9))
 print('Python 3.9 syntax check: passed (3 files)')
-PY" in /Users/tateru/Desktop/光寶
+PY" in ~/Desktop/光寶
  succeeded in 0ms:
 Python 3.9 syntax check: passed (3 files)
 
 exec
-/bin/zsh -lc 'git diff --check; git diff --stat; git status --short; git diff -- actions/validate.py actions/cli.py' in /Users/tateru/Desktop/光寶
+/bin/zsh -lc 'git diff --check; git diff --stat; git status --short; git diff -- actions/validate.py actions/cli.py' in ~/Desktop/光寶
  succeeded in 0ms:
  actions/cli.py      |  31 +++++++++++++++-
  actions/validate.py | 105 ++++++++++++++++++++++++++++++++++++++++++++++++++--
@@ -835,9 +835,9 @@ index e76636e..7bfd583 100644
 codex
 已完成，未 commit。
 
-- [actions/validate.py](/Users/tateru/Desktop/光寶/actions/validate.py)：實作欄位驗證、錯誤排序、行號與重複 ID 判定。
-- [actions/io_utils.py](/Users/tateru/Desktop/光寶/actions/io_utils.py)：新增逐行 UTF-8 解碼、BOM 處理與 JSON 輸出。
-- [actions/cli.py](/Users/tateru/Desktop/光寶/actions/cli.py)：完成 argparse 子指令、讀檔錯誤處理及結束碼。
+- [actions/validate.py](~/Desktop/光寶/actions/validate.py)：實作欄位驗證、錯誤排序、行號與重複 ID 判定。
+- [actions/io_utils.py](~/Desktop/光寶/actions/io_utils.py)：新增逐行 UTF-8 解碼、BOM 處理與 JSON 輸出。
+- [actions/cli.py](~/Desktop/光寶/actions/cli.py)：完成 argparse 子指令、讀檔錯誤處理及結束碼。
 
 測試指令：
 ```bash
@@ -855,9 +855,9 @@ tokens used
 15,502
 已完成，未 commit。
 
-- [actions/validate.py](/Users/tateru/Desktop/光寶/actions/validate.py)：實作欄位驗證、錯誤排序、行號與重複 ID 判定。
-- [actions/io_utils.py](/Users/tateru/Desktop/光寶/actions/io_utils.py)：新增逐行 UTF-8 解碼、BOM 處理與 JSON 輸出。
-- [actions/cli.py](/Users/tateru/Desktop/光寶/actions/cli.py)：完成 argparse 子指令、讀檔錯誤處理及結束碼。
+- [actions/validate.py](~/Desktop/光寶/actions/validate.py)：實作欄位驗證、錯誤排序、行號與重複 ID 判定。
+- [actions/io_utils.py](~/Desktop/光寶/actions/io_utils.py)：新增逐行 UTF-8 解碼、BOM 處理與 JSON 輸出。
+- [actions/cli.py](~/Desktop/光寶/actions/cli.py)：完成 argparse 子指令、讀檔錯誤處理及結束碼。
 
 測試指令：
 ```bash

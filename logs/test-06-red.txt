@@ -92,7 +92,7 @@ n = 2
         p = run_cli("extract", MEETINGS, "--out", tmp_path / "n.jsonl", "--workers", str(n), "--no-cache", env_extra=env)
 >       assert p.returncode == 3
 E       AssertionError: assert 2 == 3
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/Users/tateru/Desktop...r=b'usage: CMD [-h] {validate,extract,report,serve} ...\nCMD: error: unrecognized arguments: --workers 2 --no-cache\n').returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '~/Desktop...r=b'usage: CMD [-h] {validate,extract,report,serve} ...\nCMD: error: unrecognized arguments: --workers 2 --no-cache\n').returncode
 
 tests/test_bonus_extract.py:79: AssertionError
 ______________________ test_workers_same_output_as_one[4] ______________________
@@ -107,7 +107,7 @@ n = 4
         p = run_cli("extract", MEETINGS, "--out", tmp_path / "n.jsonl", "--workers", str(n), "--no-cache", env_extra=env)
 >       assert p.returncode == 3
 E       AssertionError: assert 2 == 3
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/Users/tateru/Desktop...r=b'usage: CMD [-h] {validate,extract,report,serve} ...\nCMD: error: unrecognized arguments: --workers 4 --no-cache\n').returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '~/Desktop...r=b'usage: CMD [-h] {validate,extract,report,serve} ...\nCMD: error: unrecognized arguments: --workers 4 --no-cache\n').returncode
 
 tests/test_bonus_extract.py:79: AssertionError
 ______________________ test_workers_same_output_as_one[8] ______________________
@@ -122,7 +122,7 @@ n = 8
         p = run_cli("extract", MEETINGS, "--out", tmp_path / "n.jsonl", "--workers", str(n), "--no-cache", env_extra=env)
 >       assert p.returncode == 3
 E       AssertionError: assert 2 == 3
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/Users/tateru/Desktop...r=b'usage: CMD [-h] {validate,extract,report,serve} ...\nCMD: error: unrecognized arguments: --workers 8 --no-cache\n').returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '~/Desktop...r=b'usage: CMD [-h] {validate,extract,report,serve} ...\nCMD: error: unrecognized arguments: --workers 8 --no-cache\n').returncode
 
 tests/test_bonus_extract.py:79: AssertionError
 ______________________________ test_usage_log[1] _______________________________
@@ -137,7 +137,7 @@ workers = '1'
                     "--no-cache", env_extra=env_with_cache(tmp_path))
 >       assert p.returncode == 3
 E       AssertionError: assert 2 == 3
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/Users/tateru/Desktop...k/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-30/test_usage_log_1_0/usage.jsonl --workers 1 --no-cache\n').returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '~/Desktop...k/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-30/test_usage_log_1_0/usage.jsonl --workers 1 --no-cache\n').returncode
 
 tests/test_bonus_extract.py:102: AssertionError
 ______________________________ test_usage_log[4] _______________________________
@@ -152,7 +152,7 @@ workers = '4'
                     "--no-cache", env_extra=env_with_cache(tmp_path))
 >       assert p.returncode == 3
 E       AssertionError: assert 2 == 3
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/Users/tateru/Desktop...k/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-30/test_usage_log_4_0/usage.jsonl --workers 4 --no-cache\n').returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '~/Desktop...k/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-30/test_usage_log_4_0/usage.jsonl --workers 4 --no-cache\n').returncode
 
 tests/test_bonus_extract.py:102: AssertionError
 ___________________ test_usage_log_cache_hit_writes_nothing ____________________
@@ -195,7 +195,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
                     env_extra=env_with_cache(tmp_path))
 >       assert p.returncode == 1 and p.stdout == b"" and b"Traceback" not in p.stderr
 E       AssertionError: assert (2 == 1)
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/Users/tateru/Desktop...olders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-30/test_usage_log_unwritable_exit0/nodir/u.jsonl\n').returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '~/Desktop...olders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-30/test_usage_log_unwritable_exit0/nodir/u.jsonl\n').returncode
 
 tests/test_bonus_extract.py:126: AssertionError
 ____________________________ test_cli_meetings_mock ____________________________

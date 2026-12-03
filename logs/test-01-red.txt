@@ -1168,7 +1168,7 @@ ___________________________ test_cli_meetings_jsonl ____________________________
         p = run_cli("validate", MEETINGS)
 >       assert p.returncode == 2
 E       assert 1 == 2
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'validate', '/Users/tateru/Deskto...sktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'validate', '~/Deskto...sktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/test_validate.py:151: AssertionError
 __________________________ test_cli_all_valid_exit_0 ___________________________
@@ -1180,7 +1180,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         p = run_cli("validate", f)
 >       assert p.returncode == 0
 E       assert 1 == 0
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'validate', '/private/var/folders...sktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'validate', '/private/var/folders...sktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/test_validate.py:159: AssertionError
 _________________________ test_cli_missing_file_exit_1 _________________________
@@ -1194,7 +1194,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         assert p.stderr.strip() != b""
 >       assert b"Traceback" not in p.stderr
 E       assert b'Traceback' not in b'Traceback (most recent call last):\n  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework...esktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n'
-E        +  where b'Traceback (most recent call last):\n  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework...esktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n' = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'validate', '/private/var/folders...sktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n').stderr
+E        +  where b'Traceback (most recent call last):\n  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework...esktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n' = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'validate', '/private/var/folders...sktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n').stderr
 
 tests/test_validate.py:168: AssertionError
 __________________________ test_cli_directory_exit_1 ___________________________
@@ -1205,10 +1205,10 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         p = run_cli("validate", tmp_path)
 >       assert p.returncode == 1 and p.stdout == b"" and b"Traceback" not in p.stderr
 E       assert (1 == 1 and b'' == b''
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'validate', '/private/var/folders...sktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'validate', '/private/var/folders...sktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 E         )
 E         Use -v to get more diff and b'Traceback' not in b'Traceback (most recent call last):\n  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework...esktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n'
-E        +  and   b'Traceback (most recent call last):\n  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework...esktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n' = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'validate', '/private/var/folders...sktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n').stderr
+E        +  and   b'Traceback (most recent call last):\n  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework...esktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n' = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'validate', '/private/var/folders...sktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n').stderr
 
 tests/test_validate.py:173: AssertionError
 ________________________ test_cli_empty_or_blank_file[] ________________________
@@ -1223,7 +1223,7 @@ content = b''
         p = run_cli("validate", f)
 >       assert p.returncode == 0
 E       assert 1 == 0
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'validate', '/private/var/folders...sktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'validate', '/private/var/folders...sktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/test_validate.py:181: AssertionError
 ____________________ test_cli_empty_or_blank_file[\n\n  \n] ____________________
@@ -1238,7 +1238,7 @@ content = b'\n\n  \n'
         p = run_cli("validate", f)
 >       assert p.returncode == 0
 E       assert 1 == 0
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'validate', '/private/var/folders...sktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'validate', '/private/var/folders...sktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/test_validate.py:181: AssertionError
 __________________ test_cli_non_utf8_and_no_trailing_newline ___________________
@@ -1252,7 +1252,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         p = run_cli("validate", f)
 >       assert p.returncode == 2
 E       assert 1 == 2
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'validate', '/private/var/folders...sktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'validate', '/private/var/folders...sktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/test_validate.py:190: AssertionError
 _________________________ test_cli_utf8_bom_first_line _________________________
@@ -1265,7 +1265,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         p = run_cli("validate", f)
 >       assert p.returncode == 0 and stdout_json(p)["valid"] == 1
 E       assert (1 == 0)
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'validate', '/private/var/folders...sktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'validate', '/private/var/folders...sktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/test_validate.py:200: AssertionError
 ______________________________ test_cli_huge_line ______________________________
@@ -1277,7 +1277,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         p = run_cli("validate", f)
 >       assert p.returncode == 2
 E       assert 1 == 2
-E        +  where 1 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'validate', '/private/var/folders...sktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
+E        +  where 1 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'validate', '/private/var/folders...sktop/\xe5\x85\x89\xe5\xaf\xb6/actions/cli.py", line 6, in main\n    raise NotImplementedError\nNotImplementedError\n').returncode
 
 tests/test_validate.py:206: AssertionError
 =========================== short test summary info ============================

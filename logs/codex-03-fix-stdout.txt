@@ -1,6 +1,6 @@
 OpenAI Codex v0.169.0
 --------
-workdir: /Users/tateru/Desktop/光寶
+workdir: ~/Desktop/光寶
 model: gpt-6.1-sol
 provider: openai
 approval: never
@@ -27,7 +27,7 @@ codex
 我會先確認 `server.py`；目前環境為唯讀，可能無法套用修改。我會檢查現況並執行指定的回歸測試。
 
 exec
-/bin/zsh -lc 'cat actions/server.py; git status --short' in /Users/tateru/Desktop/光寶
+/bin/zsh -lc 'cat actions/server.py; git status --short' in ~/Desktop/光寶
  succeeded in 0ms:
 """功能 4：使用標準函式庫提供會議待辦擷取 HTTP API。"""
 import json
@@ -160,58 +160,58 @@ git: error: couldn't create cache file '/tmp/xcrun_db-lIwV4ENM' (errno=Operation
 ?? logs/real-api-01.txt
 
 exec
-/bin/zsh -lc '.venv/bin/python -B -m pytest tests/test_report.py tests/test_validate.py tests/test_extract.py tests/test_deadline.py -q -p no:cacheprovider' in /Users/tateru/Desktop/光寶
+/bin/zsh -lc '.venv/bin/python -B -m pytest tests/test_report.py tests/test_validate.py tests/test_extract.py tests/test_deadline.py -q -p no:cacheprovider' in ~/Desktop/光寶
  exited 1 in 103ms:
 Traceback (most recent call last):
   File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 197, in _run_module_as_main
     return _run_code(code, main_globals, None,
   File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
     exec(code, run_globals)
-  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/pytest/__main__.py", line 9, in <module>
+  File "~/Desktop/光寶/.venv/lib/python3.9/site-packages/pytest/__main__.py", line 9, in <module>
     raise SystemExit(pytest.console_main())
-  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/config/__init__.py", line 201, in console_main
+  File "~/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/config/__init__.py", line 201, in console_main
     code = main()
-  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/config/__init__.py", line 156, in main
+  File "~/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/config/__init__.py", line 156, in main
     config = _prepareconfig(args, plugins)
-  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/config/__init__.py", line 342, in _prepareconfig
+  File "~/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/config/__init__.py", line 342, in _prepareconfig
     config = pluginmanager.hook.pytest_cmdline_parse(
-  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/pluggy/_hooks.py", line 512, in __call__
+  File "~/Desktop/光寶/.venv/lib/python3.9/site-packages/pluggy/_hooks.py", line 512, in __call__
     return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
-  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/pluggy/_manager.py", line 120, in _hookexec
+  File "~/Desktop/光寶/.venv/lib/python3.9/site-packages/pluggy/_manager.py", line 120, in _hookexec
     return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
-  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/pluggy/_callers.py", line 167, in _multicall
+  File "~/Desktop/光寶/.venv/lib/python3.9/site-packages/pluggy/_callers.py", line 167, in _multicall
     raise exception
-  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/pluggy/_callers.py", line 139, in _multicall
+  File "~/Desktop/光寶/.venv/lib/python3.9/site-packages/pluggy/_callers.py", line 139, in _multicall
     teardown.throw(exception)
-  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/helpconfig.py", line 112, in pytest_cmdline_parse
+  File "~/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/helpconfig.py", line 112, in pytest_cmdline_parse
     config = yield
-  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/pluggy/_callers.py", line 121, in _multicall
+  File "~/Desktop/光寶/.venv/lib/python3.9/site-packages/pluggy/_callers.py", line 121, in _multicall
     res = hook_impl.function(*args)
-  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/config/__init__.py", line 1146, in pytest_cmdline_parse
+  File "~/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/config/__init__.py", line 1146, in pytest_cmdline_parse
     self.parse(args)
-  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/config/__init__.py", line 1527, in parse
+  File "~/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/config/__init__.py", line 1527, in parse
     self._preparse(args, addopts=addopts)
-  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/config/__init__.py", line 1431, in _preparse
+  File "~/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/config/__init__.py", line 1431, in _preparse
     self.hook.pytest_load_initial_conftests(
-  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/pluggy/_hooks.py", line 512, in __call__
+  File "~/Desktop/光寶/.venv/lib/python3.9/site-packages/pluggy/_hooks.py", line 512, in __call__
     return self._hookexec(self.name, self._hookimpls.copy(), kwargs, firstresult)
-  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/pluggy/_manager.py", line 120, in _hookexec
+  File "~/Desktop/光寶/.venv/lib/python3.9/site-packages/pluggy/_manager.py", line 120, in _hookexec
     return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
-  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/pluggy/_callers.py", line 167, in _multicall
+  File "~/Desktop/光寶/.venv/lib/python3.9/site-packages/pluggy/_callers.py", line 167, in _multicall
     raise exception
-  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/pluggy/_callers.py", line 139, in _multicall
+  File "~/Desktop/光寶/.venv/lib/python3.9/site-packages/pluggy/_callers.py", line 139, in _multicall
     teardown.throw(exception)
-  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/warnings.py", line 129, in pytest_load_initial_conftests
+  File "~/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/warnings.py", line 129, in pytest_load_initial_conftests
     return (yield)
-  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/pluggy/_callers.py", line 116, in _multicall
+  File "~/Desktop/光寶/.venv/lib/python3.9/site-packages/pluggy/_callers.py", line 116, in _multicall
     next(function_gen)  # first yield
-  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/capture.py", line 170, in pytest_load_initial_conftests
+  File "~/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/capture.py", line 170, in pytest_load_initial_conftests
     capman.start_global_capturing()
-  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/capture.py", line 773, in start_global_capturing
+  File "~/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/capture.py", line 773, in start_global_capturing
     self._global_capturing = _get_multicapture(self._method)
-  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/capture.py", line 714, in _get_multicapture
+  File "~/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/capture.py", line 714, in _get_multicapture
     return MultiCapture(in_=FDCapture(0), out=FDCapture(1), err=FDCapture(2))
-  File "/Users/tateru/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/capture.py", line 493, in __init__
+  File "~/Desktop/光寶/.venv/lib/python3.9/site-packages/_pytest/capture.py", line 493, in __init__
     TemporaryFile(buffering=0),
   File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/tempfile.py", line 581, in TemporaryFile
     prefix, suffix, dir, output_type = _sanitize_params(prefix, suffix, dir)
@@ -221,7 +221,7 @@ Traceback (most recent call last):
     tempdir = _get_default_tempdir()
   File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/tempfile.py", line 219, in _get_default_tempdir
     raise FileNotFoundError(_errno.ENOENT,
-FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '/Users/tateru/Desktop/光寶']
+FileNotFoundError: [Errno 2] No usable temporary directory found in ['/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/', '/tmp', '/var/tmp', '/usr/tmp', '~/Desktop/光寶']
 
 exec
 /bin/zsh -lc ".venv/bin/python -B -c 'from pathlib import Path
@@ -236,7 +236,7 @@ assert server_class.request_queue_size == 128
 assert server_class.daemon_threads is True
 assert server_class.allow_reuse_address is True
 print(\"Python 3.9 syntax and class attributes: PASS (in memory only)\")
-'" in /Users/tateru/Desktop/光寶
+'" in ~/Desktop/光寶
  succeeded in 0ms:
 Python 3.9 syntax and class attributes: PASS (in memory only)
 

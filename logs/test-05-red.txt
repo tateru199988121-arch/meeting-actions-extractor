@@ -236,7 +236,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         err = p.stderr.decode("utf-8")
 >       assert p.returncode == 4 and err.count("LLM_API_KEY") == 1
 E       AssertionError: assert (4 == 4 and 2 == 1)
-E        +  where 4 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/Users/tateru/Desktop...ror: set LLM_API_KEY and LLM_MODEL, or use ACTIONS_LLM=mock; set LLM_API_KEY and LLM_MODEL, or use ACTIONS_LLM=mock\n').returncode
+E        +  where 4 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '~/Desktop...ror: set LLM_API_KEY and LLM_MODEL, or use ACTIONS_LLM=mock; set LLM_API_KEY and LLM_MODEL, or use ACTIONS_LLM=mock\n').returncode
 E        +  and   2 = <built-in method count of str object at 0x10a759240>('LLM_API_KEY')
 E        +    where <built-in method count of str object at 0x10a759240> = 'error: set LLM_API_KEY and LLM_MODEL, or use ACTIONS_LLM=mock; set LLM_API_KEY and LLM_MODEL, or use ACTIONS_LLM=mock\n'.count
 
@@ -253,7 +253,7 @@ bad = '{"meeting_id": "M001", "status": "ok", "items": [], "x": NaN}'
         p = run_cli("report", f, "--today", "2026-11-16")
 >       assert p.returncode == 2 and p.stdout == b"" and b"1" in p.stderr and b"Traceback" not in p.stderr
 E       assert (0 == 2)
-E        +  where 0 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...y', '2026-11-16'], returncode=0, stdout=b'{"today": "2026-11-16", "excluded_meetings": 0, "owners": []}\n', stderr=b'').returncode
+E        +  where 0 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...y', '2026-11-16'], returncode=0, stdout=b'{"today": "2026-11-16", "excluded_meetings": 0, "owners": []}\n', stderr=b'').returncode
 
 tests/test_report.py:107: AssertionError
 _____________ test_undefined_methods_return_json[FOO-/extract-405] _____________

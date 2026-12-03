@@ -567,7 +567,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         p = run_cli("report", f, "--today", "2026-11-16")
 >       assert p.returncode == 0
 E       assert 2 == 0
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...r=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n").returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...r=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n").returncode
 
 tests/test_report.py:63: AssertionError
 _____________________________ test_cli_empty_file ______________________________
@@ -580,7 +580,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         p = run_cli("report", f, "--today", "2026-11-16")
 >       assert p.returncode == 0
 E       assert 2 == 0
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...r=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n").returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...r=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n").returncode
 
 tests/test_report.py:72: AssertionError
 ___________________________ test_cli_blank_lines_ok ____________________________
@@ -593,7 +593,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         p = run_cli("report", f, "--today", "2026-11-16")
 >       assert p.returncode == 0 and stdout_json(p)["owners"][0]["no_due"] == 1
 E       assert (2 == 0)
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...r=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n").returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...r=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n").returncode
 
 tests/test_report.py:80: AssertionError
 _________________________ test_cli_missing_file_exit_1 _________________________
@@ -604,7 +604,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         p = run_cli("report", tmp_path / "nope.jsonl", "--today", "2026-11-16")
 >       assert p.returncode == 1 and p.stdout == b"" and p.stderr.strip() and b"Traceback" not in p.stderr
 E       assert (2 == 1)
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...r=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n").returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...r=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n").returncode
 
 tests/test_report.py:85: AssertionError
 __________________ test_cli_bad_json_line_exit_2_reports_line __________________
@@ -617,7 +617,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         assert p.returncode == 2 and p.stdout == b""
 >       assert b"3" in p.stderr and b"Traceback" not in p.stderr
 E       assert (b'3' in b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n")
-E        +  where b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n" = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...r=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n").stderr
+E        +  where b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n" = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...r=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n").stderr
 
 tests/test_report.py:99: AssertionError
 _____________________ test_cli_bad_structure_exit_2[[1,2]] _____________________
@@ -632,10 +632,10 @@ bad = '[1,2]'
         p = run_cli("report", f, "--today", "2026-11-16")
 >       assert p.returncode == 2 and p.stdout == b"" and b"1" in p.stderr and b"Traceback" not in p.stderr
 E       assert (2 == 2 and b'' == b''
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...r=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n").returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...r=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n").returncode
 E         )
 E         Use -v to get more diff and b'1' in b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n"
-E        +  and   b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n" = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...r=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n").stderr
+E        +  and   b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n" = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...r=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n").stderr
 
 tests/test_report.py:107: AssertionError
 _ test_cli_bad_structure_exit_2[{"meeting_id": "M001", "status": "ok", "items": "x"}] _
@@ -650,10 +650,10 @@ bad = '{"meeting_id": "M001", "status": "ok", "items": "x"}'
         p = run_cli("report", f, "--today", "2026-11-16")
 >       assert p.returncode == 2 and p.stdout == b"" and b"1" in p.stderr and b"Traceback" not in p.stderr
 E       assert (2 == 2 and b'' == b''
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...r=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n").returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...r=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n").returncode
 E         )
 E         Use -v to get more diff and b'1' in b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n"
-E        +  and   b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n" = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...r=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n").stderr
+E        +  and   b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n" = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...r=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n").stderr
 
 tests/test_report.py:107: AssertionError
 _ test_cli_bad_structure_exit_2[{"meeting_id": "M001", "status": "ok", "items": [{"owner": "\\u7532", "due": "11/06"}]}] _
@@ -668,10 +668,10 @@ bad = '{"meeting_id": "M001", "status": "ok", "items": [{"owner": "\\u7532", "du
         p = run_cli("report", f, "--today", "2026-11-16")
 >       assert p.returncode == 2 and p.stdout == b"" and b"1" in p.stderr and b"Traceback" not in p.stderr
 E       assert (2 == 2 and b'' == b''
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...r=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n").returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...r=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n").returncode
 E         )
 E         Use -v to get more diff and b'1' in b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n"
-E        +  and   b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n" = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...r=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n").stderr
+E        +  and   b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n" = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z...r=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate')\n").stderr
 
 tests/test_report.py:107: AssertionError
 _______________________ test_cli_end_to_end_with_extract _______________________
@@ -684,8 +684,8 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         env = {"ACTIONS_LLM": "mock", "ACTIONS_MOCK_FILE": str(ROOT / "mock" / "mock-llm.json")}
 >       assert run_cli("extract", MEETINGS, "--out", out, env_extra=env).returncode == 3
 E       assert 2 == 3
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/Users/tateru/Desktop...=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'extract' (choose from 'validate')\n").returncode
-E        +    where CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '/Users/tateru/Desktop...=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'extract' (choose from 'validate')\n") = run_cli('extract', PosixPath('/Users/tateru/Desktop/光寶/meetings.jsonl'), '--out', PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-5/test_cli_end_to_end_with_extra0/result.jsonl'), env_extra={'ACTIONS_LLM': 'mock', 'ACTIONS_MOCK_FILE': '/Users/tateru/Desktop/光寶/mock/mock-llm.json'})
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '~/Desktop...=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'extract' (choose from 'validate')\n").returncode
+E        +    where CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'extract', '~/Desktop...=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'extract' (choose from 'validate')\n") = run_cli('extract', PosixPath('~/Desktop/光寶/meetings.jsonl'), '--out', PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/pytest-of-tateru/pytest-5/test_cli_end_to_end_with_extra0/result.jsonl'), env_extra={'ACTIONS_LLM': 'mock', 'ACTIONS_MOCK_FILE': '~/Desktop/光寶/mock/mock-llm.json'})
 
 tests/test_report.py:114: AssertionError
 _____________________________ test_cli_serve_mock ______________________________
@@ -721,7 +721,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         p = run_cli("serve", "--port", str(free_port()), cwd=tmp_path)
 >       assert p.returncode == 4 and p.stdout == b"" and b"Traceback" not in p.stderr
 E       assert (2 == 4)
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'serve', '--port', '58803'], retu...rr=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'serve' (choose from 'validate')\n").returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'serve', '--port', '58803'], retu...rr=b"usage: CMD [-h] {validate} ...\nCMD: error: argument command: invalid choice: 'serve' (choose from 'validate')\n").returncode
 
 tests/test_server.py:192: AssertionError
 =========================== short test summary info ============================

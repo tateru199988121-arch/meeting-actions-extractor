@@ -1,6 +1,6 @@
 OpenAI Codex v0.169.0
 --------
-workdir: /Users/tateru/Desktop/光寶
+workdir: ~/Desktop/光寶
 model: gpt-6.1-sol
 provider: openai
 approval: never
@@ -110,9 +110,9 @@ codex
 我會先檢查現有程式與測試，再依指定介面實作期限換算、LLM client 和 `extract` 接線，最後用 `.venv/bin/python` 執行完整測試。
 
 exec
-/bin/zsh -lc "pwd && rg --files -g 'AGENTS.md' -g 'actions/**' -g 'tests/**' -g 'pytest.ini' -g 'requirements.txt' -g 'pyproject.toml' -g 'setup.cfg' -g 'setup.py'" in /Users/tateru/Desktop/光寶
+/bin/zsh -lc "pwd && rg --files -g 'AGENTS.md' -g 'actions/**' -g 'tests/**' -g 'pytest.ini' -g 'requirements.txt' -g 'pyproject.toml' -g 'setup.cfg' -g 'setup.py'" in ~/Desktop/光寶
  succeeded in 0ms:
-/Users/tateru/Desktop/光寶
+~/Desktop/光寶
 actions/__main__.py
 actions/extract.py
 actions/deadline.py
@@ -129,7 +129,7 @@ requirements.txt
 pytest.ini
 
 exec
-/bin/zsh -lc "ls -la && rg --files -g 'AGENTS.md' /Users/tateru/Desktop /Users/tateru/.codex 2>/dev/null" in /Users/tateru/Desktop/光寶
+/bin/zsh -lc "ls -la && rg --files -g 'AGENTS.md' ~/Desktop ~/.codex 2>/dev/null" in ~/Desktop/光寶
  exited 1 in 0ms:
 total 128
 drwxr-xr-x@ 20 tateru  staff    640 Nov 17 21:17 .
@@ -154,7 +154,7 @@ drwxr-xr-x@  6 tateru  staff    192 Nov 17 21:19 tests
 -rw-r--r--@  1 tateru  staff   4638 Nov 17 21:19 todo.md
 
 exec
-/bin/zsh -lc 'cat actions/deadline.py actions/extract.py actions/llm.py actions/cli.py actions/validate.py actions/io_utils.py actions/__main__.py tests/conftest.py pytest.ini requirements.txt' in /Users/tateru/Desktop/光寶
+/bin/zsh -lc 'cat actions/deadline.py actions/extract.py actions/llm.py actions/cli.py actions/validate.py actions/io_utils.py actions/__main__.py tests/conftest.py pytest.ini requirements.txt' in ~/Desktop/光寶
  succeeded in 0ms:
 """功能 2：期限換算（介面樁，待實作）。"""
 from datetime import date
@@ -481,7 +481,7 @@ typing-inspection==0.4.2
 typing_extensions==4.16.0
 
 exec
-/bin/zsh -lc 'cat tests/test_deadline.py tests/test_extract.py' in /Users/tateru/Desktop/光寶
+/bin/zsh -lc 'cat tests/test_deadline.py tests/test_extract.py' in ~/Desktop/光寶
  succeeded in 0ms:
 """功能 2：期限換算規則（純函式，不需 LLM）。"""
 from datetime import date
@@ -919,7 +919,7 @@ def test_real_llm_extract():
     assert {"李佳穎", "陳志豪"} <= owners
 
 exec
-/bin/zsh -lc 'git status --short && for p in /AGENTS.md /Users/AGENTS.md /Users/tateru/AGENTS.md /Users/tateru/Desktop/AGENTS.md; do if test -f "$p"; then cat "$p"; fi; done' in /Users/tateru/Desktop/光寶
+/bin/zsh -lc 'git status --short && for p in /AGENTS.md ~ ~/AGENTS.md ~/Desktop/AGENTS.md; do if test -f "$p"; then cat "$p"; fi; done' in ~/Desktop/光寶
  succeeded in 0ms:
 ?? handoff/codex-task-02.md
 ?? logs/codex-01-stdout.txt
@@ -931,9 +931,9 @@ codex
 
 apply patch
 patch: completed
-/Users/tateru/Desktop/光寶/actions/deadline.py
-/Users/tateru/Desktop/光寶/actions/llm.py
-/Users/tateru/Desktop/光寶/actions/validate.py
+~/Desktop/光寶/actions/deadline.py
+~/Desktop/光寶/actions/llm.py
+~/Desktop/光寶/actions/validate.py
 diff --git a/actions/deadline.py b/actions/deadline.py
 index a7ea156d35c9843d17267389f771857cca06c2e8..eb62ea144cde8239dcd073d054c063b929752f6d
 --- a/actions/deadline.py
@@ -1159,8 +1159,8 @@ index 7bfd583ffd42d7cc3800f7e5ee1d373c5c40ae40..f6afecd56b2f6504e99c3dcb608ec401
 
 apply patch
 patch: completed
-/Users/tateru/Desktop/光寶/actions/cli.py
-/Users/tateru/Desktop/光寶/actions/extract.py
+~/Desktop/光寶/actions/cli.py
+~/Desktop/光寶/actions/extract.py
 diff --git a/actions/cli.py b/actions/cli.py
 index 3c9c466335d375f59f343b9891c5f1455ea4b96b..57c5b25b6f41f8f6aa201ee6d5bcda56c5fda9eb
 --- a/actions/cli.py
@@ -1653,7 +1653,7 @@ index 7bfd583ffd42d7cc3800f7e5ee1d373c5c40ae40..f6afecd56b2f6504e99c3dcb608ec401
          errors = validate_record(obj)
 
 exec
-/bin/zsh -lc '.venv/bin/python -m pytest -q' in /Users/tateru/Desktop/光寶
+/bin/zsh -lc '.venv/bin/python -m pytest -q' in ~/Desktop/光寶
  exited 1 in 2349ms:
 ........................................................................ [ 34%]
 ............................FFFFFFFF.....FFFFFEEEEEEEEEEEEEEEEEEEEEEEEEF [ 68%]
@@ -2226,7 +2226,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         p = run_cli("report", f, "--today", "2026-11-16")
 >       assert p.returncode == 0
 E       assert 2 == 0
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z... {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n").returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z... {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n").returncode
 
 tests/test_report.py:63: AssertionError
 _____________________________ test_cli_empty_file ______________________________
@@ -2239,7 +2239,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         p = run_cli("report", f, "--today", "2026-11-16")
 >       assert p.returncode == 0
 E       assert 2 == 0
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z... {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n").returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z... {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n").returncode
 
 tests/test_report.py:72: AssertionError
 ___________________________ test_cli_blank_lines_ok ____________________________
@@ -2252,7 +2252,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         p = run_cli("report", f, "--today", "2026-11-16")
 >       assert p.returncode == 0 and stdout_json(p)["owners"][0]["no_due"] == 1
 E       assert (2 == 0)
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z... {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n").returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z... {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n").returncode
 
 tests/test_report.py:80: AssertionError
 _________________________ test_cli_missing_file_exit_1 _________________________
@@ -2263,7 +2263,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         p = run_cli("report", tmp_path / "nope.jsonl", "--today", "2026-11-16")
 >       assert p.returncode == 1 and p.stdout == b"" and p.stderr.strip() and b"Traceback" not in p.stderr
 E       assert (2 == 1)
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z... {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n").returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z... {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n").returncode
 
 tests/test_report.py:85: AssertionError
 __________________ test_cli_bad_json_line_exit_2_reports_line __________________
@@ -2276,7 +2276,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         assert p.returncode == 2 and p.stdout == b""
 >       assert b"3" in p.stderr and b"Traceback" not in p.stderr
 E       assert (b'3' in b"usage: CMD [-h] {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n")
-E        +  where b"usage: CMD [-h] {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n" = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z... {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n").stderr
+E        +  where b"usage: CMD [-h] {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n" = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z... {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n").stderr
 
 tests/test_report.py:99: AssertionError
 _____________________ test_cli_bad_structure_exit_2[[1,2]] _____________________
@@ -2291,10 +2291,10 @@ bad = '[1,2]'
         p = run_cli("report", f, "--today", "2026-11-16")
 >       assert p.returncode == 2 and p.stdout == b"" and b"1" in p.stderr and b"Traceback" not in p.stderr
 E       assert (2 == 2 and b'' == b''
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z... {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n").returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z... {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n").returncode
 E         )
 E         Use -v to get more diff and b'1' in b"usage: CMD [-h] {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n"
-E        +  and   b"usage: CMD [-h] {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n" = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z... {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n").stderr
+E        +  and   b"usage: CMD [-h] {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n" = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z... {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n").stderr
 
 tests/test_report.py:107: AssertionError
 _ test_cli_bad_structure_exit_2[{"meeting_id": "M001", "status": "ok", "items": "x"}] _
@@ -2309,10 +2309,10 @@ bad = '{"meeting_id": "M001", "status": "ok", "items": "x"}'
         p = run_cli("report", f, "--today", "2026-11-16")
 >       assert p.returncode == 2 and p.stdout == b"" and b"1" in p.stderr and b"Traceback" not in p.stderr
 E       assert (2 == 2 and b'' == b''
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z... {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n").returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z... {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n").returncode
 E         )
 E         Use -v to get more diff and b'1' in b"usage: CMD [-h] {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n"
-E        +  and   b"usage: CMD [-h] {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n" = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z... {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n").stderr
+E        +  and   b"usage: CMD [-h] {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n" = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z... {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n").stderr
 
 tests/test_report.py:107: AssertionError
 _ test_cli_bad_structure_exit_2[{"meeting_id": "M001", "status": "ok", "items": [{"owner": "\\u7532", "due": "11/06"}]}] _
@@ -2327,10 +2327,10 @@ bad = '{"meeting_id": "M001", "status": "ok", "items": [{"owner": "\\u7532", "du
         p = run_cli("report", f, "--today", "2026-11-16")
 >       assert p.returncode == 2 and p.stdout == b"" and b"1" in p.stderr and b"Traceback" not in p.stderr
 E       assert (2 == 2 and b'' == b''
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z... {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n").returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z... {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n").returncode
 E         )
 E         Use -v to get more diff and b'1' in b"usage: CMD [-h] {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n"
-E        +  and   b"usage: CMD [-h] {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n" = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z... {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n").stderr
+E        +  and   b"usage: CMD [-h] {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n" = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z... {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n").stderr
 
 tests/test_report.py:107: AssertionError
 _______________________ test_cli_end_to_end_with_extract _______________________
@@ -2345,7 +2345,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         p = run_cli("report", out, "--today", "2026-11-16")
 >       assert p.returncode == 0
 E       assert 2 == 0
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z... {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n").returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'report', '/private/var/folders/z... {validate,extract} ...\nCMD: error: argument command: invalid choice: 'report' (choose from 'validate', 'extract')\n").returncode
 
 tests/test_report.py:116: AssertionError
 _____________________________ test_cli_serve_mock ______________________________
@@ -2426,7 +2426,7 @@ ERROR tests/test_server.py::test_concurrent_requests - NotImplementedError
 15 failed, 170 passed, 1 deselected, 25 errors in 2.18s
 
 exec
-/bin/zsh -lc 'git diff --check && git status --short && git diff --stat && ls -l actions tests' in /Users/tateru/Desktop/光寶
+/bin/zsh -lc 'git diff --check && git status --short && git diff --stat && ls -l actions tests' in ~/Desktop/光寶
  succeeded in 0ms:
  M actions/cli.py
  M actions/deadline.py
@@ -2469,7 +2469,7 @@ total 104
 -rw-r--r--@ 1 tateru  staff   7703 Nov 17 21:15 test_validate.py
 
 exec
-/bin/zsh -lc '.venv/bin/python -m pytest -q tests/test_validate.py tests/test_deadline.py tests/test_extract.py' in /Users/tateru/Desktop/光寶
+/bin/zsh -lc '.venv/bin/python -m pytest -q tests/test_validate.py tests/test_deadline.py tests/test_extract.py' in ~/Desktop/光寶
  succeeded in 1197ms:
 ........................................................................ [ 44%]
 ........................................................................ [ 88%]
@@ -2519,12 +2519,12 @@ for raw in ('[' * 5000 + ']' * 5000, '{\"items\":[{\"owner\":null,\"task\":\"t\"
     else:
         raise AssertionError('bad response accepted')
 print('Python 3.9 syntax and additional deadline/response edge checks passed')
-PY" in /Users/tateru/Desktop/光寶
+PY" in ~/Desktop/光寶
  succeeded in 0ms:
 Python 3.9 syntax and additional deadline/response edge checks passed
 
 exec
-/bin/zsh -lc 'git diff -- actions/cli.py actions/deadline.py actions/extract.py actions/llm.py actions/validate.py' in /Users/tateru/Desktop/光寶
+/bin/zsh -lc 'git diff -- actions/cli.py actions/deadline.py actions/extract.py actions/llm.py actions/validate.py' in ~/Desktop/光寶
  succeeded in 0ms:
 diff --git a/actions/cli.py b/actions/cli.py
 index 3c9c466..57c5b25 100644
@@ -3092,7 +3092,7 @@ with tempfile.TemporaryDirectory() as directory:
     assert output.read_text(encoding='utf-8') == 'existing contents'
     assert not list(root.glob('.actions-extract-*.tmp'))
 print('SDK adapters, mock concurrency, and atomic output failure checks passed (no network calls)')
-PY" in /Users/tateru/Desktop/光寶
+PY" in ~/Desktop/光寶
  succeeded in 1946ms:
 SDK adapters, mock concurrency, and atomic output failure checks passed (no network calls)
 
@@ -3100,7 +3100,7 @@ codex
 指定的三個測試檔結果為 `162 passed, 1 deselected`，其中排除的是預設不跑的真實 API 測試。Python 3.9 語法檢查，以及深層 JSON、英文期限縮寫、閏日與日期邊界檢查也已通過；最後正在確認 SDK 錯誤轉換、mock 執行緒安全和寫檔失敗時的暫存檔清理。
 
 exec
-/bin/zsh -lc 'git diff --check && git diff --name-only && git status --short' in /Users/tateru/Desktop/光寶
+/bin/zsh -lc 'git diff --check && git diff --name-only && git status --short' in ~/Desktop/光寶
  succeeded in 0ms:
 actions/cli.py
 actions/deadline.py
@@ -3123,11 +3123,11 @@ actions/validate.py
 codex
 已完成 `extract`，未 commit。修改檔案：
 
-- [deadline.py](/Users/tateru/Desktop/光寶/actions/deadline.py)：期限換算。
-- [extract.py](/Users/tateru/Desktop/光寶/actions/extract.py)：提示詞、回應驗證、後處理與重試。
-- [llm.py](/Users/tateru/Desktop/光寶/actions/llm.py)：Anthropic、OpenAI、執行緒安全 mock。
-- [cli.py](/Users/tateru/Desktop/光寶/actions/cli.py)：指令接線、原子寫檔與結束碼。
-- [validate.py](/Users/tateru/Desktop/光寶/actions/validate.py)：僅新增攔截 `RecursionError`。
+- [deadline.py](~/Desktop/光寶/actions/deadline.py)：期限換算。
+- [extract.py](~/Desktop/光寶/actions/extract.py)：提示詞、回應驗證、後處理與重試。
+- [llm.py](~/Desktop/光寶/actions/llm.py)：Anthropic、OpenAI、執行緒安全 mock。
+- [cli.py](~/Desktop/光寶/actions/cli.py)：指令接線、原子寫檔與結束碼。
+- [validate.py](~/Desktop/光寶/actions/validate.py)：僅新增攔截 `RecursionError`。
 
 指定測試：
 
@@ -3149,11 +3149,11 @@ tokens used
 63,299
 已完成 `extract`，未 commit。修改檔案：
 
-- [deadline.py](/Users/tateru/Desktop/光寶/actions/deadline.py)：期限換算。
-- [extract.py](/Users/tateru/Desktop/光寶/actions/extract.py)：提示詞、回應驗證、後處理與重試。
-- [llm.py](/Users/tateru/Desktop/光寶/actions/llm.py)：Anthropic、OpenAI、執行緒安全 mock。
-- [cli.py](/Users/tateru/Desktop/光寶/actions/cli.py)：指令接線、原子寫檔與結束碼。
-- [validate.py](/Users/tateru/Desktop/光寶/actions/validate.py)：僅新增攔截 `RecursionError`。
+- [deadline.py](~/Desktop/光寶/actions/deadline.py)：期限換算。
+- [extract.py](~/Desktop/光寶/actions/extract.py)：提示詞、回應驗證、後處理與重試。
+- [llm.py](~/Desktop/光寶/actions/llm.py)：Anthropic、OpenAI、執行緒安全 mock。
+- [cli.py](~/Desktop/光寶/actions/cli.py)：指令接線、原子寫檔與結束碼。
+- [validate.py](~/Desktop/光寶/actions/validate.py)：僅新增攔截 `RecursionError`。
 
 指定測試：
 

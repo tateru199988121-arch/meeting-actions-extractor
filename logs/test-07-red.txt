@@ -64,7 +64,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         p = run_cli("diff", a, a)
 >       assert p.returncode == 0 and stdout_json(p) == {"added": [], "removed": []}
 E       assert (2 == 0)
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'diff', '/private/var/folders/zk/...e} ...\nCMD: error: argument command: invalid choice: 'diff' (choose from 'validate', 'extract', 'report', 'serve')\n").returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'diff', '/private/var/folders/zk/...e} ...\nCMD: error: argument command: invalid choice: 'diff' (choose from 'validate', 'extract', 'report', 'serve')\n").returncode
 
 tests/test_bonus_web_diff.py:55: AssertionError
 __________________________ test_cli_diff_empty_files ___________________________
@@ -78,7 +78,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         p = run_cli("diff", a, a)
 >       assert p.returncode == 0 and stdout_json(p) == {"added": [], "removed": []}
 E       assert (2 == 0)
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'diff', '/private/var/folders/zk/...e} ...\nCMD: error: argument command: invalid choice: 'diff' (choose from 'validate', 'extract', 'report', 'serve')\n").returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'diff', '/private/var/folders/zk/...e} ...\nCMD: error: argument command: invalid choice: 'diff' (choose from 'validate', 'extract', 'report', 'serve')\n").returncode
 
 tests/test_bonus_web_diff.py:67: AssertionError
 ______________________ test_cli_diff_missing_file_exit_1 _______________________
@@ -90,7 +90,7 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         p = run_cli("diff", a, tmp_path / "nope.jsonl")
 >       assert p.returncode == 1 and p.stdout == b"" and p.stderr.strip() and b"Traceback" not in p.stderr
 E       assert (2 == 1)
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'diff', '/private/var/folders/zk/...e} ...\nCMD: error: argument command: invalid choice: 'diff' (choose from 'validate', 'extract', 'report', 'serve')\n").returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'diff', '/private/var/folders/zk/...e} ...\nCMD: error: argument command: invalid choice: 'diff' (choose from 'validate', 'extract', 'report', 'serve')\n").returncode
 
 tests/test_bonus_web_diff.py:75: AssertionError
 ________________________ test_cli_diff_bad_json_exit_2 _________________________
@@ -103,10 +103,10 @@ tmp_path = PosixPath('/private/var/folders/zk/mngnn2zx08z6y7rxjlsb7tgh0000gn/T/p
         p = run_cli("diff", a, b)
 >       assert p.returncode == 2 and p.stdout == b"" and b"1" in p.stderr and b"Traceback" not in p.stderr
 E       assert (2 == 2 and b'' == b''
-E        +  where 2 = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'diff', '/private/var/folders/zk/...e} ...\nCMD: error: argument command: invalid choice: 'diff' (choose from 'validate', 'extract', 'report', 'serve')\n").returncode
+E        +  where 2 = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'diff', '/private/var/folders/zk/...e} ...\nCMD: error: argument command: invalid choice: 'diff' (choose from 'validate', 'extract', 'report', 'serve')\n").returncode
 E         )
 E         Use -v to get more diff and b'1' in b"usage: CMD [-h] {validate,extract,report,serve} ...\nCMD: error: argument command: invalid choice: 'diff' (choose from 'validate', 'extract', 'report', 'serve')\n"
-E        +  and   b"usage: CMD [-h] {validate,extract,report,serve} ...\nCMD: error: argument command: invalid choice: 'diff' (choose from 'validate', 'extract', 'report', 'serve')\n" = CompletedProcess(args=['/Users/tateru/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'diff', '/private/var/folders/zk/...e} ...\nCMD: error: argument command: invalid choice: 'diff' (choose from 'validate', 'extract', 'report', 'serve')\n").stderr
+E        +  and   b"usage: CMD [-h] {validate,extract,report,serve} ...\nCMD: error: argument command: invalid choice: 'diff' (choose from 'validate', 'extract', 'report', 'serve')\n" = CompletedProcess(args=['~/Desktop/光寶/.venv/bin/python', '-m', 'actions', 'diff', '/private/var/folders/zk/...e} ...\nCMD: error: argument command: invalid choice: 'diff' (choose from 'validate', 'extract', 'report', 'serve')\n").stderr
 
 tests/test_bonus_web_diff.py:82: AssertionError
 _______________________________ test_index_html ________________________________

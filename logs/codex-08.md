@@ -1,8 +1,8 @@
 已修改，未動 `tests/`、未 commit：
 
-- [deadline.py](/Users/tateru/Desktop/光寶/actions/deadline.py)、[extract.py](/Users/tateru/Desktop/光寶/actions/extract.py)：新增期限候選與選擇邏輯。
-- [cli.py](/Users/tateru/Desktop/光寶/actions/cli.py)：提前拒絕輸入、輸出、log 路徑衝突。
-- [server.py](/Users/tateru/Desktop/光寶/actions/server.py)：5 秒逾時；body 不足或逾時回 408 JSON。
+- [deadline.py](~/Desktop/光寶/actions/deadline.py)、[extract.py](~/Desktop/光寶/actions/extract.py)：新增期限候選與選擇邏輯。
+- [cli.py](~/Desktop/光寶/actions/cli.py)：提前拒絕輸入、輸出、log 路徑衝突。
+- [server.py](~/Desktop/光寶/actions/server.py)：5 秒逾時；body 不足或逾時回 408 JSON。
 
 完整 `.venv/bin/python -m pytest -q` 輸出：
 ```text

@@ -1,8 +1,8 @@
 已完成，未 commit。本次修改：
 
-- [actions/report.py](/Users/tateru/Desktop/光寶/actions/report.py)：逐行驗證、負責人統計與排序。
-- [actions/server.py](/Users/tateru/Desktop/光寶/actions/server.py)：HTTP 路由、JSON 回應與錯誤處理。
-- [actions/cli.py](/Users/tateru/Desktop/光寶/actions/cli.py)：接上 `report`、`serve`。
+- [actions/report.py](~/Desktop/光寶/actions/report.py)：逐行驗證、負責人統計與排序。
+- [actions/server.py](~/Desktop/光寶/actions/server.py)：HTTP 路由、JSON 回應與錯誤處理。
+- [actions/cli.py](~/Desktop/光寶/actions/cli.py)：接上 `report`、`serve`。
 
 使用 Python 3.9.6 驗證：
 

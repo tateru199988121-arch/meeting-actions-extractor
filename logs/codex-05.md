@@ -2,10 +2,10 @@ B2／B3／B4 已完成，未 commit。
 
 修改檔案：
 
-- [actions/cache.py](/Users/tateru/Desktop/光寶/actions/cache.py)：新增原子寫入的結果快取。
-- [actions/extract.py](/Users/tateru/Desktop/光寶/actions/extract.py)：加入並行、呼叫回呼與次數統計，保留既有呼叫方式。
-- [actions/cli.py](/Users/tateru/Desktop/光寶/actions/cli.py)：加入三個選項及 stdout `llm_calls`。
-- [actions/llm.py](/Users/tateru/Desktop/光寶/actions/llm.py)：僅新增快取身分屬性及其計算。
+- [actions/cache.py](~/Desktop/光寶/actions/cache.py)：新增原子寫入的結果快取。
+- [actions/extract.py](~/Desktop/光寶/actions/extract.py)：加入並行、呼叫回呼與次數統計，保留既有呼叫方式。
+- [actions/cli.py](~/Desktop/光寶/actions/cli.py)：加入三個選項及 stdout `llm_calls`。
+- [actions/llm.py](~/Desktop/光寶/actions/llm.py)：僅新增快取身分屬性及其計算。
 
 測試結果：
 

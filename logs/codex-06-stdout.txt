@@ -1,6 +1,6 @@
 OpenAI Codex v0.169.0
 --------
-workdir: /Users/tateru/Desktop/光寶
+workdir: ~/Desktop/光寶
 model: gpt-6.1-sol
 provider: openai
 approval: never
@@ -70,9 +70,9 @@ codex
 我會先檢查現有 CLI、伺服器、結果驗證與測試，再依指定設計補上 diff、離線網頁及快取修正，最後用 `.venv/bin/python` 跑測試。
 
 exec
-/bin/zsh -lc "pwd; rg --files -g 'AGENTS.md' -g 'actions/**' -g 'tests/**' -g 'pytest.ini' -g 'requirements.txt'" in /Users/tateru/Desktop/光寶
+/bin/zsh -lc "pwd; rg --files -g 'AGENTS.md' -g 'actions/**' -g 'tests/**' -g 'pytest.ini' -g 'requirements.txt'" in ~/Desktop/光寶
  succeeded in 0ms:
-/Users/tateru/Desktop/光寶
+~/Desktop/光寶
 actions/report.py
 actions/__main__.py
 actions/extract.py
@@ -97,9 +97,9 @@ requirements.txt
 pytest.ini
 
 exec
-/bin/zsh -lc 'cat actions/report.py actions/io_utils.py tests/test_bonus_web_diff.py tests/test_server.py' in /Users/tateru/Desktop/光寶
+/bin/zsh -lc 'cat actions/report.py actions/io_utils.py tests/test_bonus_web_diff.py tests/test_server.py' in ~/Desktop/光寶
 exec
-/bin/zsh -lc 'cat actions/diff.py actions/cli.py actions/server.py actions/cache.py' in /Users/tateru/Desktop/光寶
+/bin/zsh -lc 'cat actions/diff.py actions/cli.py actions/server.py actions/cache.py' in ~/Desktop/光寶
  succeeded in 0ms:
 """功能 3：解析擷取結果，依負責人統計待辦事項。"""
 import re
@@ -977,31 +977,31 @@ class ResultCache:
                     self._warn("cannot remove {}: {}".format(temporary_path, exc))
 
 exec
-/bin/zsh -lc "git status --short; rg --files --hidden -g AGENTS.md -g '"'!'"\\.git/**' /Users/tateru/Desktop /Users/tateru/.codex 2>/dev/null" in /Users/tateru/Desktop/光寶
+/bin/zsh -lc "git status --short; rg --files --hidden -g AGENTS.md -g '"'!'"\\.git/**' ~/Desktop ~/.codex 2>/dev/null" in ~/Desktop/光寶
  succeeded in 0ms:
 ?? handoff/codex-task-06.md
 ?? logs/codex-06-stdout.txt
 ?? logs/codex-06.md
-/Users/tateru/.codex/.tmp/plugins/plugins/zoom/AGENTS.md
-/Users/tateru/.codex/.tmp/plugins/plugins/vercel/skills/react-best-practices/AGENTS.md
-/Users/tateru/.codex/.tmp/plugins/plugins/data-analytics/AGENTS.md
-/Users/tateru/.codex/.tmp/plugins/plugins/build-web-apps/skills/react-best-practices/AGENTS.md
-/Users/tateru/.codex/.tmp/plugins/plugins/build-web-apps/skills/supabase-best-practices/AGENTS.md
-/Users/tateru/.codex/.tmp/plugins/plugins/product-design/templates/prototype/AGENTS.md
-/Users/tateru/.codex/.tmp/plugins/plugins/product-design/templates/mobile-app/AGENTS.md
+~/.codex/.tmp/plugins/plugins/zoom/AGENTS.md
+~/.codex/.tmp/plugins/plugins/vercel/skills/react-best-practices/AGENTS.md
+~/.codex/.tmp/plugins/plugins/data-analytics/AGENTS.md
+~/.codex/.tmp/plugins/plugins/build-web-apps/skills/react-best-practices/AGENTS.md
+~/.codex/.tmp/plugins/plugins/build-web-apps/skills/supabase-best-practices/AGENTS.md
+~/.codex/.tmp/plugins/plugins/product-design/templates/prototype/AGENTS.md
+~/.codex/.tmp/plugins/plugins/product-design/templates/mobile-app/AGENTS.md
 
 exec
-/bin/zsh -lc 'for path in /AGENTS.md /Users/AGENTS.md /Users/tateru/AGENTS.md /Users/tateru/Desktop/AGENTS.md; do if [ -f "$path" ]; then cat "$path"; fi; done
+/bin/zsh -lc 'for path in /AGENTS.md ~ ~/AGENTS.md ~/Desktop/AGENTS.md; do if [ -f "$path" ]; then cat "$path"; fi; done
 head -n 1 meetings.jsonl
-cat tests/test_bonus_extract.py pytest.ini' in /Users/tateru/Desktop/光寶
+cat tests/test_bonus_extract.py pytest.ini' in ~/Desktop/光寶
  exited 127 in 0ms:
 zsh:2: command not found: head
 zsh:3: command not found: cat
 
 exec
-/bin/zsh -lc 'for task_instruction in /AGENTS.md /Users/AGENTS.md /Users/tateru/AGENTS.md /Users/tateru/Desktop/AGENTS.md; do if [ -f "$task_instruction" ]; then cat "$task_instruction"; fi; done
+/bin/zsh -lc 'for task_instruction in /AGENTS.md ~ ~/AGENTS.md ~/Desktop/AGENTS.md; do if [ -f "$task_instruction" ]; then cat "$task_instruction"; fi; done
 head -n 1 meetings.jsonl
-cat tests/test_bonus_extract.py pytest.ini' in /Users/tateru/Desktop/光寶
+cat tests/test_bonus_extract.py pytest.ini' in ~/Desktop/光寶
  succeeded in 0ms:
 {"id": "M001", "date": "2026-11-02", "title": "官網改版週會", "attendees": ["王小明", "李佳穎", "陳志豪"], "notes": "首頁橫幅確定改用新版設計。李佳穎負責在 11/06 前交付行動版切版。陳志豪下週三前整理舊頁面轉址清單。王小明會再跟法務確認隱私權條款，時間未定。"}
 """加分項 B2 結果快取、B3 並行處理、B4 呼叫紀錄（都是 extract 的選項）。"""
@@ -1141,11 +1141,11 @@ diff 目前是介面樁，現有結果解析器可直接沿用。接下來會保
 
 apply patch
 patch: completed
-/Users/tateru/Desktop/光寶/actions/cache.py
-/Users/tateru/Desktop/光寶/actions/cli.py
-/Users/tateru/Desktop/光寶/actions/diff.py
-/Users/tateru/Desktop/光寶/actions/server.py
-/Users/tateru/Desktop/光寶/actions/web.py
+~/Desktop/光寶/actions/cache.py
+~/Desktop/光寶/actions/cli.py
+~/Desktop/光寶/actions/diff.py
+~/Desktop/光寶/actions/server.py
+~/Desktop/光寶/actions/web.py
 diff --git a/actions/cache.py b/actions/cache.py
 index fda4a7aed86fe6dc79b6ac31fab744788d1025c5..c46c0902210b3db12011e1e812f82b0f35d5844f
 --- a/actions/cache.py
@@ -1449,7 +1449,7 @@ index 0000000000000000000000000000000000000000..90eb25e8e6d525ea3b26b549863c7b76
 +"""
 
 exec
-/bin/zsh -lc '.venv/bin/python -m pytest -q' in /Users/tateru/Desktop/光寶
+/bin/zsh -lc '.venv/bin/python -m pytest -q' in ~/Desktop/光寶
  exited 1 in 6031ms:
 .......................EEE.............................................. [ 27%]
 ........................................................................ [ 54%]
@@ -2659,7 +2659,7 @@ ERROR tests/test_server.py::test_concurrent_requests - PermissionError: [Errn...
 
 exec
 /bin/zsh -lc 'git diff --check; git diff --stat; git diff -- actions/diff.py actions/cli.py actions/server.py actions/cache.py
-command -v node' in /Users/tateru/Desktop/光寶
+command -v node' in ~/Desktop/光寶
  succeeded in 0ms:
  actions/cache.py  |  2 ++
  actions/cli.py    | 24 ++++++++++++++++++++++++
@@ -2952,7 +2952,7 @@ async function submit(status, payload, raw = false, reject = false) {
 '''
 assert 'innerHTML' not in HTML
 subprocess.run(['node', '-'], input='const SCRIPT = ' + json.dumps(script) + ';\\n' + harness, text=True, check=True)
-PY" in /Users/tateru/Desktop/光寶
+PY" in ~/Desktop/光寶
  succeeded in 104ms:
 Inline JavaScript: 7 scenarios passed (success/XSS, empty, errors, error, non-JSON, network, malformed response)
 In-memory HTTP routes: 9 passed (including HEAD, query string, 405, 404)
@@ -2961,7 +2961,7 @@ Cache missing/corrupt/permission behavior and CLI filename/line diagnostics pass
 
 exec
 /bin/zsh -lc 'git diff --check
-git status --short' in /Users/tateru/Desktop/光寶
+git status --short' in ~/Desktop/光寶
  succeeded in 0ms:
  M actions/cache.py
  M actions/cli.py
@@ -2977,9 +2977,9 @@ codex
 
 修改檔案：
 
-- [actions/diff.py](/Users/tateru/Desktop/光寶/actions/diff.py)、[actions/cli.py](/Users/tateru/Desktop/光寶/actions/cli.py)：實作 B5 比對、去重排序、錯誤訊息與結束碼。
-- [actions/server.py](/Users/tateru/Desktop/光寶/actions/server.py)、新增 [actions/web.py](/Users/tateru/Desktop/光寶/actions/web.py)：實作離線網頁、GET／HEAD、結果表格及錯誤顯示，使用 `textContent` 防止 XSS。
-- [actions/cache.py](/Users/tateru/Desktop/光寶/actions/cache.py)：快取不存在時不印警告。
+- [actions/diff.py](~/Desktop/光寶/actions/diff.py)、[actions/cli.py](~/Desktop/光寶/actions/cli.py)：實作 B5 比對、去重排序、錯誤訊息與結束碼。
+- [actions/server.py](~/Desktop/光寶/actions/server.py)、新增 [actions/web.py](~/Desktop/光寶/actions/web.py)：實作離線網頁、GET／HEAD、結果表格及錯誤顯示，使用 `textContent` 防止 XSS。
+- [actions/cache.py](~/Desktop/光寶/actions/cache.py)：快取不存在時不印警告。
 
 執行 `.venv/bin/python -m pytest -q`：
 
@@ -2994,9 +2994,9 @@ tokens used
 
 修改檔案：
 
-- [actions/diff.py](/Users/tateru/Desktop/光寶/actions/diff.py)、[actions/cli.py](/Users/tateru/Desktop/光寶/actions/cli.py)：實作 B5 比對、去重排序、錯誤訊息與結束碼。
-- [actions/server.py](/Users/tateru/Desktop/光寶/actions/server.py)、新增 [actions/web.py](/Users/tateru/Desktop/光寶/actions/web.py)：實作離線網頁、GET／HEAD、結果表格及錯誤顯示，使用 `textContent` 防止 XSS。
-- [actions/cache.py](/Users/tateru/Desktop/光寶/actions/cache.py)：快取不存在時不印警告。
+- [actions/diff.py](~/Desktop/光寶/actions/diff.py)、[actions/cli.py](~/Desktop/光寶/actions/cli.py)：實作 B5 比對、去重排序、錯誤訊息與結束碼。
+- [actions/server.py](~/Desktop/光寶/actions/server.py)、新增 [actions/web.py](~/Desktop/光寶/actions/web.py)：實作離線網頁、GET／HEAD、結果表格及錯誤顯示，使用 `textContent` 防止 XSS。
+- [actions/cache.py](~/Desktop/光寶/actions/cache.py)：快取不存在時不印警告。
 
 執行 `.venv/bin/python -m pytest -q`：
 
