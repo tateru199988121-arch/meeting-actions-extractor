@@ -17,6 +17,8 @@ HTML = """<!doctype html>
     label { display: block; font-weight: 600; margin-bottom: 8px; }
     textarea { width: 100%; min-height: 280px; padding: 12px; resize: vertical;
                font: 16px/1.5 monospace; border: 1px solid #8795a5; border-radius: 6px; }
+    input[type="password"] { width: 100%; padding: 8px 12px; margin-bottom: 12px;
+                             font: 15px/1.4 monospace; border: 1px solid #8795a5; border-radius: 6px; }
     button { margin-top: 12px; padding: 10px 20px; background: #1857b6; color: white;
              border: 0; border-radius: 6px; font: inherit; cursor: pointer; }
     button:disabled { opacity: .6; cursor: wait; }
@@ -38,6 +40,8 @@ HTML = """<!doctype html>
     <h1>actions：會議待辦抽取</h1>
     <p>貼上單筆會議紀錄 JSON，送出後查看待辦事項與提醒。</p>
     <form id="extract-form">
+      <label for="token">API Token（若伺服器啟用驗證才需填寫）</label>
+      <input id="token" type="password" autocomplete="off" placeholder="留空表示未啟用 Token 驗證">
       <label for="record">會議紀錄 JSON</label>
       <textarea id="record" spellcheck="false">{
   "id": "M001",
@@ -65,6 +69,7 @@ HTML = """<!doctype html>
   <script>
     "use strict";
     const form = document.getElementById("extract-form");
+    const tokenInput = document.getElementById("token");
     const textarea = document.getElementById("record");
     const button = document.getElementById("submit");
     const message = document.getElementById("message");
@@ -112,9 +117,13 @@ HTML = """<!doctype html>
       message.className = "";
       message.textContent = "抽取中…";
       try {
+        const reqHeaders = {"Content-Type": "application/json"};
+        if (tokenInput && tokenInput.value.trim()) {
+          reqHeaders["Authorization"] = "Bearer " + tokenInput.value.trim();
+        }
         const res = await fetch("/extract", {
           method: "POST",
-          headers: {"Content-Type": "application/json"},
+          headers: reqHeaders,
           body: textarea.value
         });
         const text = await res.text();

@@ -88,7 +88,7 @@ def validate_lines(lines: List[Optional[str]]) -> ValidationResult:
     """lines[i] 是第 i+1 行文字；None 表示該行無法以 UTF-8 解碼。"""
     total = 0
     invalid = []
-    valid_records = []
+    valid_records: List[Dict[str, Any]] = []
     seen_ids = set()
 
     for line_number, line in enumerate(lines, start=1):
@@ -109,7 +109,7 @@ def validate_lines(lines: List[Optional[str]]) -> ValidationResult:
 
         if errors:
             invalid.append({"line": line_number, "id": record_id, "errors": errors})
-        else:
+        elif isinstance(obj, dict):
             seen_ids.add(record_id)
             valid_records.append(obj)
 

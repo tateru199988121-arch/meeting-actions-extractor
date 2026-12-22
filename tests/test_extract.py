@@ -337,7 +337,7 @@ def test_build_client_requires_key_and_model():
 # ---------- CLI ----------
 
 def read_rows(path):
-    return [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
 def test_cli_meetings_mock(tmp_path):

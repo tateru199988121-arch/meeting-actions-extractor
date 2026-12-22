@@ -26,7 +26,7 @@ def read_lines(path: str) -> List[Optional[str]]:
     if parts[-1] == b"":
         parts.pop()
 
-    lines = []
+    lines: List[Optional[str]] = []
     for index, part in enumerate(parts):
         if index == 0 and part.startswith(b"\xef\xbb\xbf"):
             part = part[3:]

@@ -92,7 +92,7 @@ def test_workers_out_of_range_exit_2(tmp_path, n):
 # ---------- B4 呼叫紀錄 ----------
 
 def read_log(path):
-    return [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
 @pytest.mark.parametrize("workers", ["1", "4"])

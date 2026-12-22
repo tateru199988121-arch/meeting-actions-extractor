@@ -9,13 +9,13 @@ from contextlib import ExitStack
 from datetime import date
 from typing import List, Optional
 
-from dotenv import load_dotenv
-
 from actions.cache import ResultCache
+from actions.config import AppConfig, load_env_file
 from actions.diff import diff_results
 from actions.extract import run_extract
 from actions.io_utils import print_json, read_lines
 from actions.llm import ConfigError, build_client
+from actions.logging_utils import configure_logging
 from actions.report import ReportInputError, build_report, parse_result_lines
 from actions.server import create_server
 from actions.validate import validate_lines
@@ -41,13 +41,15 @@ def _run_extract(args: argparse.Namespace) -> int:
     if output_path == input_path or (log_path is not None and log_path in (input_path, output_path)):
         _print_error("--out/--log must not be the input file")
         return 2
-    load_dotenv(os.path.join(os.getcwd(), ".env"), override=False)
+    load_env_file()
     try:
         lines = read_lines(args.input)
     except OSError as exc:
         _print_error("cannot read {}: {}".format(args.input, exc))
         return 1
     try:
+        config = AppConfig.from_env(os.environ)
+        configure_logging(config.log_level)
         client = build_client(os.environ)
     except ConfigError as exc:
         _print_error(str(exc))
@@ -70,7 +72,8 @@ def _run_extract(args: argparse.Namespace) -> int:
                 usage_log.flush()
 
         cache = None if args.no_cache else ResultCache(
-            os.environ.get("ACTIONS_CACHE_DIR", os.path.join(os.getcwd(), ".actions-cache")))
+            config.cache_dir, ttl_seconds=config.cache_ttl_seconds
+        )
         rows, llm_calls = run_extract(validation.valid_records, client, workers=args.workers,
                                      cache=cache, on_call=on_call)
     temporary_path = None
@@ -135,7 +138,7 @@ def _run_diff(args: argparse.Namespace) -> int:
             _print_error("cannot read {}: {}".format(path, exc))
             return 1
         try:
-            inputs.append(parse_result_lines(lines))
+            inputs.append(parse_result_lines(lines, require_diff_fields=True))
         except ReportInputError as exc:
             _print_error("{} line {}: {}".format(path, exc.line_no, exc.reason))
             return 2
@@ -145,29 +148,75 @@ def _run_diff(args: argparse.Namespace) -> int:
 
 
 def _run_serve(args: argparse.Namespace) -> int:
-    load_dotenv(os.path.join(os.getcwd(), ".env"), override=False)
+    load_env_file()
     try:
+        config = AppConfig.from_env(os.environ)
+        configure_logging(config.log_level)
         client = build_client(os.environ)
     except ConfigError as exc:
         _print_error(str(exc))
         return 4
-    try:
-        server = create_server("0.0.0.0", args.port, client)
-    except OSError as exc:
-        _print_error("cannot bind port {}: {}".format(args.port, exc))
-        return 1
-    try:
-        print("serving on http://0.0.0.0:{}".format(server.server_address[1]), file=sys.stderr)
-        server.serve_forever()
-    except KeyboardInterrupt:
-        pass
-    finally:
-        server.server_close()
+
+    api_token = args.api_token if args.api_token is not None else config.api_token
+    max_concurrency = (
+        args.max_concurrency if args.max_concurrency is not None else config.max_concurrency
+    )
+    rate_limit = args.rate_limit if args.rate_limit is not None else config.rate_limit_per_minute
+    if max_concurrency < 1:
+        _print_error("--max-concurrency must be at least 1")
+        return 2
+    if rate_limit < 1:
+        _print_error("--rate-limit must be at least 1")
+        return 2
+
+    cache = None if args.no_cache else ResultCache(
+        config.cache_dir, ttl_seconds=config.cache_ttl_seconds
+    )
+
+    with ExitStack() as stack:
+        usage_log = None
+        if args.log is not None:
+            try:
+                usage_log = stack.enter_context(open(args.log, "a", encoding="utf-8"))
+            except OSError as exc:
+                _print_error("cannot write {}: {}".format(args.log, exc))
+                return 1
+
+        def on_call(event):
+            if usage_log is not None:
+                usage_log.write(json.dumps(event, ensure_ascii=False, allow_nan=False) + "\n")
+                usage_log.flush()
+
+        try:
+            server = create_server(
+                args.host,
+                args.port,
+                client,
+                api_token=api_token,
+                rate_limit_per_minute=rate_limit,
+                max_concurrency=max_concurrency,
+                allowed_origins=config.allowed_origins,
+                cache=cache,
+                on_call=on_call if usage_log is not None else None,
+            )
+        except OSError as exc:
+            _print_error("cannot bind {}:{}: {}".format(args.host, args.port, exc))
+            return 1
+        try:
+            print(
+                "serving on http://{}:{}".format(args.host, server.server_address[1]),
+                file=sys.stderr,
+            )
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
+        finally:
+            server.server_close()
     return 0
 
 
-def main(argv: Optional[List[str]] = None) -> int:
-    parser = argparse.ArgumentParser(prog="CMD")
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="python -m actions")
     commands = parser.add_subparsers(dest="command", required=True)
 
     validate_parser = commands.add_parser("validate", help="驗證 JSONL 會議紀錄")
@@ -193,8 +242,20 @@ def main(argv: Optional[List[str]] = None) -> int:
     diff_parser.set_defaults(handler=_run_diff)
 
     serve_parser = commands.add_parser("serve", help="啟動 HTTP API")
+    serve_parser.add_argument("--host", default="127.0.0.1", help="監聽位址（預設 127.0.0.1）")
     serve_parser.add_argument("--port", required=True, type=int, help="監聽連接埠（0–65535）")
+    serve_parser.add_argument("--no-cache", action="store_true", help="停用結果快取")
+    serve_parser.add_argument("--log", help="LLM 呼叫紀錄 JSONL 檔案")
+    serve_parser.add_argument("--api-token", help="可選 Bearer API Token（覆蓋 ACTIONS_API_TOKEN）")
+    serve_parser.add_argument("--max-concurrency", type=int, help="最大同時處理抽取數（預設 8）")
+    serve_parser.add_argument("--rate-limit", type=int, help="每來源每分鐘最大請求數（預設 60）")
     serve_parser.set_defaults(handler=_run_serve)
+
+    return parser
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    parser = build_parser()
 
     args = parser.parse_args(argv)
     if args.command == "extract" and not 1 <= args.workers <= 8:
