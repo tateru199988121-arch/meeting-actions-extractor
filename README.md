@@ -7,7 +7,7 @@
 - **LLM 輸出不信任**：嚴格驗證 JSON 結構，格式錯就重試；「下週五」這類相對期限由程式依會議日期換算，不交給 LLM 猜。
 - **可換廠商、可離線**：LLM 包成單一介面（Anthropic／OpenAI 相容端點），測試用 mock，沒有金鑰也能跑。
 - **加分項**：結果快取、並行抽取（`--workers`）、呼叫與 token 紀錄、結果比對（`diff`）、簡易網頁介面。
-- **成果**：75 分鐘完成；AI 評審另寫的 157 項隱藏測試通過 156 項；本 repo 自帶 268 項測試全過。
+- **成果**：75 分鐘完成；AI 評審另寫的 157 項隱藏測試通過 156 項。本 repo 的預設測試共 268 項，另有 1 項真實 API 測試。
 
 ### 怎麼做出來的
 
@@ -18,12 +18,36 @@
 
 > 我現職是半導體設備工程師，下班後都在用 AI 做東西。這個 repo 是我練習「把模糊需求在時限內做成可測試、可驗收的工具」的紀錄，希望把這個興趣變成職業。
 
-### 三行重現
+### 離線重現
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest -q        # 全部離線，不需要 API 金鑰
-.venv/bin/python -m actions validate meetings.jsonl   # 範例資料故意含錯誤，結束碼 2 是預期結果
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+demo_dir="$(mktemp -d)"
+ACTIONS_LLM=mock ACTIONS_MOCK_FILE=mock/mock-llm.json .venv/bin/python -m actions extract meetings.jsonl --out "$demo_dir/result.jsonl"
+.venv/bin/python -m actions report "$demo_dir/result.jsonl" --today 2026-11-16
+.venv/bin/python -m pytest -q
+```
+
+範例刻意讓 M026 的 mock 三次失敗，所以 `extract` 結束碼為 3，輸出仍有 15 筆有效會議的處理結果，其中 14 筆抽取成功。`report` 會排除失敗結果，再依負責人彙總待辦。
+
+### 架構
+
+```mermaid
+flowchart TD
+    A["meetings.jsonl"] --> B["程式：actions/cli.py、actions/io_utils.py 讀取 JSONL"]
+    H["單筆 HTTP JSON"] --> I["程式：actions/server.py 接收請求"]
+    B --> C["程式：actions/validate.py 驗證會議資料"]
+    I --> C
+    C -->|有效紀錄| D["程式：actions/extract.py 組提示"]
+    D --> E["程式：actions/llm.py 呼叫客戶端"]
+    E --> F["LLM：抽取待辦候選"]
+    E --> M["Mock：mock/mock-llm.json 提供固定回應"]
+    F --> P["程式：actions/extract.py 驗證回應，核對負責人與優先度，透過 actions/deadline.py 重算期限"]
+    M --> P
+    P -->|無效回應且尚可重試| E
+    P --> J["result.jsonl 或 HTTP JSON"]
+    J -->|CLI 結果檔| K["程式：actions/report.py 彙總待辦"]
 ```
 
 ---
@@ -211,7 +235,7 @@ ACTIONS_LLM=mock ACTIONS_MOCK_FILE=mock/mock-llm.json .venv/bin/python -m action
 .venv/bin/python -m pytest -q
 ```
 
-不需網路與金鑰（測試會清掉 `LLM_*`、`ACTIONS_*` 環境變數，全部用 fake／mock LLM）。目前結果：`268 passed, 1 deselected`（見 `logs/test-*.txt`）。被排除的 1 個是真實 API 測試，另外用 `.venv/bin/python -m pytest -m real -q` 執行（需設定 `LLM_API_KEY`、`LLM_MODEL`）。
+測試使用 fake／mock LLM，HTTP 測試需要能在 `127.0.0.1` 監聽。交件紀錄為 `268 passed, 1 deselected`（見 `logs/test-*.txt`）。2026-12-22 在限制本機埠綁定的沙箱重跑，結果為 `2 failed, 229 passed, 1 deselected, 37 errors`。被排除的 1 項是真實 API 測試，可用 `.venv/bin/python -m pytest -m real -q` 執行（需設定 `LLM_API_KEY`、`LLM_MODEL`）。
 
 | 測試檔 | 涵蓋 |
 |---|---|
