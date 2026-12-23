@@ -9,16 +9,26 @@ from actions.logging_utils import get_logger
 
 _LOGGER = get_logger("actions.llm")
 
-# 公開參考單價（每百萬 tokens USD：input, output），未知模型可透過環境變數覆蓋。
+# 單價（每百萬 tokens USD：input, output）。查價日期 2026-12-24，
+# 來源：Anthropic／OpenAI 官方定價頁；Anthropic 價格為 prompt ≤ 100K 的標準價。
+# 比對採「最長前綴優先」，因此更具體的型號（如 claude-opus-4-5、gpt-4.1-nano）
+# 不會被較短的前綴（claude-opus-4、gpt-4.1）吃掉。未知模型可透過環境變數覆蓋。
 MODEL_PRICING_PER_1M: Dict[str, Tuple[float, float]] = {
     "claude-3-5-haiku": (0.80, 4.00),
     "claude-haiku-4-5": (1.00, 5.00),
-    "claude-haiku-5-5": (1.00, 5.00),
+    "claude-haiku-5-5": (0.10, 0.50),
     "claude-3-5-sonnet": (3.00, 15.00),
     "claude-sonnet-4": (3.00, 15.00),
+    "claude-sonnet-5-6": (2.00, 10.00),
     "claude-opus-4": (15.00, 75.00),
+    "claude-opus-4-5": (5.00, 25.00),
+    "claude-opus-4-6": (5.00, 25.00),
+    "claude-opus-4-7": (5.00, 25.00),
+    "claude-opus-4-8": (5.00, 25.00),
+    "claude-opus-5-6": (4.00, 20.00),
     "gpt-4o-mini": (0.15, 0.60),
     "gpt-4o": (2.50, 10.00),
+    "gpt-4.1-nano": (0.10, 0.40),
     "gpt-4.1-mini": (0.40, 1.60),
     "gpt-4.1": (2.00, 8.00),
 }
@@ -85,7 +95,11 @@ def estimate_cost_usd(
             return None
         normalized = model.lower().split("/")[-1]
         matched = next(
-            (rates for prefix, rates in MODEL_PRICING_PER_1M.items() if normalized.startswith(prefix)),
+            (
+                MODEL_PRICING_PER_1M[prefix]
+                for prefix in sorted(MODEL_PRICING_PER_1M, key=len, reverse=True)
+                if normalized.startswith(prefix)
+            ),
             None,
         )
         if matched is None:
