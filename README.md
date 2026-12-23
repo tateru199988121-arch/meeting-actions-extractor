@@ -112,7 +112,7 @@ ACTIONS_LLM=mock ACTIONS_MOCK_FILE=mock/mock-llm.json \
 
 ```bash
 docker build -t meeting-actions-extractor .
-docker run --rm -p 8766:8766 \
+docker run --rm -p 127.0.0.1:8766:8000 \
   -e ACTIONS_LLM=mock -e ACTIONS_MOCK_FILE=mock/mock-llm.json \
   meeting-actions-extractor
 ```
