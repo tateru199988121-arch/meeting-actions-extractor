@@ -152,6 +152,7 @@ def _parse_items(data: Any) -> List[Dict[str, Any]]:
 
 
 _SENTENCE_END = re.compile(r"[。！？!?；;\n]|\.(?=\s|$)")
+_NON_WORD = re.compile(r"[\W_]+")
 _URGENT = re.compile(r"高優先|緊急|urgent", re.IGNORECASE)
 
 
@@ -198,8 +199,12 @@ def _postprocess(record: Dict[str, Any], parsed: List[Dict[str, Any]]) -> Tuple[
             owner = matched
 
         raw_evidence = item.get("evidence")
+        # 去標點後不足 2 字的 evidence 視為未提供（避免只給「，」就當作有原文依據）。
+        if isinstance(raw_evidence, str) and len(_NON_WORD.sub("", raw_evidence)) < 2:
+            raw_evidence = None
         has_provided_evidence = isinstance(raw_evidence, str) and bool(raw_evidence.strip())
         sentence = _sentence(record["notes"], raw_evidence)
+        owner_only_grounding = False
         if sentence is None:
             sentences = [part.strip() for part in _SENTENCE_END.split(record["notes"]) if part.strip()]
             task = item["task"].strip()
@@ -208,10 +213,16 @@ def _postprocess(record: Dict[str, Any], parsed: List[Dict[str, Any]]) -> Tuple[
                 part for part in sentences if owner is not None and (owner in part or raw_owner in part)
             ]
             both_sentences = [part for part in task_sentences if part in owner_sentences]
-            for matches in (both_sentences, task_sentences, owner_sentences):
+            for matches in (both_sentences, task_sentences):
                 if len(matches) == 1:
                     sentence = matches[0]
                     break
+            # 只靠 owner 出現的句子可能借用別件工作的期限與優先度：
+            # 僅在完全沒提供 evidence 時才採用（既有行為），並以警告標示沒有 task 依據；
+            # 有提供卻偽造的 evidence 不得走這條路。
+            if sentence is None and not has_provided_evidence and len(owner_sentences) == 1:
+                sentence = owner_sentences[0]
+                owner_only_grounding = True
 
         due: Optional[str] = item["due"]
         warning: Optional[str] = None
@@ -247,6 +258,8 @@ def _postprocess(record: Dict[str, Any], parsed: List[Dict[str, Any]]) -> Tuple[
                             )
                     due, warning = chosen[2:]
             high = _URGENT.search(sentence) is not None
+            if owner_only_grounding and (due is not None or high):
+                warning = warning or "UNGROUNDED_EVIDENCE"
         elif has_provided_evidence:
             # LLM 提供了不存在於原文的偽造 evidence 且無法唯一回推原句：
             # 禁止無原文依據的 priority=high 與 due，並發出 UNGROUNDED_EVIDENCE 警告。
@@ -255,6 +268,9 @@ def _postprocess(record: Dict[str, Any], parsed: List[Dict[str, Any]]) -> Tuple[
             warning = "UNGROUNDED_EVIDENCE"
         else:
             high = item["priority"] == "high"
+            if due is not None or high:
+                # 無法在原文定位，仍保留 LLM 的 due 或 high：必須讓使用者知道沒有原文依據。
+                warning = "UNGROUNDED_EVIDENCE"
 
         if warning is not None:
             warnings.append(warning)
