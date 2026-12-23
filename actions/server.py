@@ -277,6 +277,7 @@ class _Handler(BaseHTTPRequestHandler):
                 app_server.client,
                 cache=app_server.cache,
                 on_call=on_call,
+                cache_failed=False,
             )
         finally:
             app_server.concurrency_sem.release()

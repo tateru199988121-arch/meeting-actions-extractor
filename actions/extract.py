@@ -307,7 +307,7 @@ def _extract_record_internal(
             error = str(exc) or type(exc).__name__
             if isinstance(exc, LLMError):
                 retryable = exc.retryable
-                is_transient_llm_err = exc.retryable
+                is_transient_llm_err = True  # 任何 LLMError（含 401/403/404/400）都屬環境問題，不快取
             elif isinstance(exc, ResponseError):
                 retryable = True
                 is_transient_llm_err = False
@@ -336,7 +336,7 @@ def _extract_record_internal(
 
         if error is not None:
             last_error = error
-            transient_llm_failure = is_transient_llm_err
+            transient_llm_failure = transient_llm_failure or is_transient_llm_err
             _LOGGER.warning(
                 "%s attempt %s: %s",
                 meeting_id,
@@ -373,7 +373,8 @@ def _extract_record_internal(
         "warnings": [],
         "error": "LLM_FAILED after {} attempts: {}".format(attempts_made, last_error),
     }
-    # 暫時性 LLM API 錯誤（429/5xx/timeout）不寫入快取，避免故障恢復後仍回傳失敗。
+    # 只要任一次嘗試出現 LLMError（429/5xx/timeout/401/403/404/400），就不寫入快取，
+    # 避免修好金鑰或故障恢復後仍回傳失敗。純格式錯誤（ResponseError）才可快取。
     return row, not transient_llm_failure
 
 
@@ -405,6 +406,7 @@ def extract_with_cache(
     cache: Optional[ResultCache] = None,
     on_call: Optional[Callable[[Dict[str, Any]], None]] = None,
     max_attempts: int = 3,
+    cache_failed: bool = True,
 ) -> Dict[str, Any]:
     """結合快取與抽取的單筆共用入口（CLI 與 HTTP API 共用）。"""
     key: Optional[str] = None
@@ -414,7 +416,7 @@ def extract_with_cache(
         if cached is not None:
             return cached
     row, cacheable = _extract_record_internal(record, client, max_attempts=max_attempts, on_call=on_call)
-    if cache is not None and key is not None and cacheable:
+    if cache is not None and key is not None and cacheable and (cache_failed or row["status"] != "failed"):
         cache.put(key, row)
     return row
 
