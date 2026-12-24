@@ -15,7 +15,11 @@ class ReportInputError(ValueError):
         super().__init__("line {}: {}".format(line_no, reason))
 
 
-def parse_result_lines(lines: Iterable[Optional[str]]) -> List[Dict[str, Any]]:
+def parse_result_lines(
+    lines: Iterable[Optional[str]],
+    *,
+    require_diff_fields: bool = False,
+) -> List[Dict[str, Any]]:
     """接受 read_lines 的結果，保留空白行與解碼失敗行的行號。"""
     rows = []
     for line_no, line in enumerate(lines, start=1):
@@ -29,6 +33,10 @@ def parse_result_lines(lines: Iterable[Optional[str]]) -> List[Dict[str, Any]]:
             raise ReportInputError(line_no, "invalid JSON") from exc
         if not isinstance(row, dict):
             raise ReportInputError(line_no, "record must be an object")
+        if require_diff_fields:
+            meeting_id = row.get("meeting_id")
+            if not isinstance(meeting_id, str) or not meeting_id.strip():
+                raise ReportInputError(line_no, "meeting_id must be a non-empty string")
         if not isinstance(row.get("status"), str):
             raise ReportInputError(line_no, "status must be a string")
         if not isinstance(row.get("items"), list):
@@ -50,6 +58,13 @@ def parse_result_lines(lines: Iterable[Optional[str]]) -> List[Dict[str, Any]]:
                         date.fromisoformat(due)
                     except ValueError as exc:
                         raise ReportInputError(line_no, prefix + "due date does not exist") from exc
+                if require_diff_fields:
+                    task = item.get("task")
+                    if not isinstance(task, str) or not task.strip():
+                        raise ReportInputError(line_no, prefix + "task must be a non-empty string")
+                    priority = item.get("priority")
+                    if priority not in ("high", "medium", "low"):
+                        raise ReportInputError(line_no, prefix + "priority must be high, medium or low")
         rows.append(row)
     return rows
 
@@ -57,7 +72,7 @@ def parse_result_lines(lines: Iterable[Optional[str]]) -> List[Dict[str, Any]]:
 def build_report(rows: List[Dict[str, Any]], today: date) -> Dict[str, Any]:
     """rows 是 extract 結果檔每一行；回傳 report 的 stdout JSON。"""
     excluded_meetings = 0
-    by_owner = {}
+    by_owner: Dict[str, Dict[str, Any]] = {}
     for row in rows:
         if row["status"] == "failed":
             excluded_meetings += 1

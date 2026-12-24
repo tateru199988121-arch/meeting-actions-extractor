@@ -11,7 +11,7 @@ STAGE="${DIST}/${PKG}"
 ZIP="${DIST}/${PKG}.zip"
 
 INCLUDE=(README.md requirements.txt pytest.ini .env.example meetings.jsonl actions tests mock sample-output)
-OPTIONAL=(Dockerfile .dockerignore docs)
+OPTIONAL=(Dockerfile .dockerignore docs requirements-dev.txt pyproject.toml eval)
 
 rm -rf "${STAGE}" "${ZIP}"
 mkdir -p "${STAGE}"
@@ -24,7 +24,6 @@ for f in "${OPTIONAL[@]}"; do
 done
 mkdir -p "${STAGE}/logs"
 git log --reverse --format="%h %ad %s" --date=format:"%m-%d %H:%M" > "${STAGE}/logs/git-log.txt" 2>/dev/null || true
-cp logs/test-*.txt logs/real-api-01.txt logs/real-result.jsonl logs/real-extract-stdout.json logs/serve-demo.txt logs/real-usage.jsonl logs/real-report.json "${STAGE}/logs/" 2>/dev/null || true
 
 # 清掉快取與建置產物
 find "${STAGE}" \( -name '__pycache__' -o -name '.pytest_cache' -o -name '.actions-cache' \) -prune -exec rm -rf {} +
@@ -35,7 +34,7 @@ find "${STAGE}" \( -name '*.pyc' -o -name '.DS_Store' \) -delete
 # 檢查：不得含金鑰、.env、venv、準備期文件
 fail=0
 LIST="$(unzip -Z1 "${ZIP}")"
-for bad in '/.env$' '/.venv/' 'node_modules/' '__pycache__/' 'CLAUDE.md' 'todo.md' 'handoff/' 'actions-exam.md'; do
+for bad in '/.env$' '/.venv/' 'node_modules/' '__pycache__/' 'CLAUDE.md' 'todo.md' 'handoff/' 'actions-exam.md' '檢討-.*\.md' 'logs/codex-'; do
   if echo "${LIST}" | grep -Eq "${bad}"; then echo "FAIL: zip 內含 ${bad}" >&2; fail=1; fi
 done
 if grep -rEq '(sk-ant-[A-Za-z0-9_-]{10,}|sk-[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{20,})' "${STAGE}"; then
@@ -53,7 +52,11 @@ if [ "${1:-}" = "--verify" ]; then
   (
     cd "${TMP}/${PKG}"
     python3 -m venv .venv
-    .venv/bin/pip install -q -r requirements.txt
+    if [ -f requirements-dev.txt ]; then
+      .venv/bin/pip install -q -r requirements-dev.txt
+    else
+      .venv/bin/pip install -q -r requirements.txt
+    fi
     env -u LLM_API_KEY -u LLM_MODEL .venv/bin/python -m pytest -q
   )
   rm -rf "${TMP}"

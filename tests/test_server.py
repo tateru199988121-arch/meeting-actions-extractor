@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 
-from conftest import ROOT, FakeLLM, good
+from conftest import ROOT, good
 
 from actions.server import create_server
 
