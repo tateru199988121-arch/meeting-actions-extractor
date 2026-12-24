@@ -5,7 +5,7 @@
 ## 核心特色
 
 - **不盲信 LLM 輸出**：嚴格驗證 JSON 結構，格式錯誤自動重試；「下週五」「本月底」等相對期限與優先度由程式依會議日期重算，不交給模型猜測。
-- **Prompt 注入與幻覺防線**：以隨機 nonce 標籤 `<notes_<hex>>` 包裹會議內容防範 `</notes>` 逃逸；若 LLM 回傳不存在於原文的偽造 `evidence` 且無法唯一回推原句，強制降級（`due=null`、`priority="low"`）並加註 `UNGROUNDED_EVIDENCE` 警告。
+- **Prompt 注入與幻覺防線**：以隨機 nonce 標籤 `<notes_<hex>>` 包裹會議內容防範 `</notes>` 逃逸；若 LLM 回傳不存在於原文的偽造 `evidence` 且無法唯一回推原句，強制降級（`due=null`、`priority="low"`）並加註 `UNGROUNDED_EVIDENCE` 警告。未提供 `evidence`（或去標點後少於 2 字）時可能保留期限與優先度，只加警告。
 - **多廠商切換與完全離線測試**：單一 `LLMClient` 介面支援 Anthropic 與 OpenAI 相容端點；內建 mock 模式與黃金評測集，無金鑰也能執行完整流程與測試。
 - **安全預設與可維運性**：`serve` 預設綁定 `127.0.0.1`（可用 `--host` 調整），提供 Bearer Token 驗證、跨站 `Origin` 檢查、每來源速率限制、併發上限、安全回應標頭、快取 TTL、錯誤分類退避重試，以及含 `input_tokens`、`output_tokens`、`estimated_cost_usd` 的 JSONL 呼叫紀錄。
 - **零外部相依的離線指令**：延遲載入 `python-dotenv`，純離線子指令（`validate`、`report`、`diff`）僅需 Python 標準函式庫即可執行。
@@ -170,6 +170,7 @@ flowchart TD
 
 ## 已知限制
 
+- `evidence` 只比對是否出自原文，不判斷與待辦是否相關：原文中真有但無關的短字串仍會被當成依據，不加警告。
 - 期限解析以明確定義的中英文格式為準（例如「下週五」「本月底」「11/15」）；「tomorrow」「下個月」等非規範說法視為無期限。
 - owner 比對採用 NFKC 正規化與空白壓縮；原文僅提姓氏或暱稱時，是否對應出席者取決於 LLM 是否還原全名。
 - `serve` 單次請求上限 1 MB、讀取 body 逾時 5 秒（回 `408`），不支援 `Transfer-Encoding: chunked`；內建速率限制為單行程記憶體狀態，多副本部署建議交由外層反向代理處理限流與 TLS。
